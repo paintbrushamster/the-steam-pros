@@ -91,6 +91,7 @@ export const PRICE_GROUPS: PriceGroup[] = [
     service: 'tile-and-grout-cleaning',
     intro: 'Grout sealing and showers are extra, on top of the cleaning price. I’ll price a shower when you book.',
     items: [
+      // Confirmed $0.75 on 2026-12-04. The booking page also lists an old $0.60 entry.
       { name: 'Tile and grout cleaning', price: 0.75, unit: 'per sq ft' },
       { name: 'Grout or tile sealing', price: 0.35, unit: 'per sq ft', note: 'extra, added to the cleaning' },
       { name: 'Luxury vinyl plank and laminate tile', price: 0.4, unit: 'per sq ft' },
