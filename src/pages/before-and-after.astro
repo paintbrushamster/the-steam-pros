@@ -2,48 +2,225 @@
 import Base from '../layouts/Base.astro';
 import CtaButtons from '../components/CtaButtons.astro';
 import Photo from '../components/Photo.astro';
-import upholsteryImg from '../assets/images/upholstery-cleaning.jpg';
-import carpetImg from '../assets/images/carpet-cleaning.jpg';
-import tileImg from '../assets/images/tile-cleaning.jpeg';
-import vanCatImg from '../assets/images/van-cat.jpg';
 
-// Work photos from Katrina's jobs. The before/after pairs from the photo
-// batches join this page as Angela confirms the pairings.
-const photos = [
-  { src: upholsteryImg, alt: 'Upholstery cleaning in progress: a sofa cushion with one half cleaned' },
-  { src: carpetImg, alt: 'Steam cleaning a carpet' },
-  { src: tileImg, alt: 'Kitchen tile after cleaning' },
-  { src: vanCatImg, alt: 'The Steam Pros van with a cat on the hood' },
+// Confirmed before/after pairs from Katrina's jobs. Every pairing here was
+// confirmed by Angela from the photo batches (Nov 2026). Photos live in
+// src/assets/images/before-after/ and are imported so Astro builds the
+// responsive AVIF/WebP copies through the Photo component.
+import tilePorch1Before from '../assets/images/before-after/tile-porch-1-before.jpg';
+import tilePorch1After from '../assets/images/before-after/tile-porch-1-after.jpg';
+import tilePorch2Before from '../assets/images/before-after/tile-porch-2-before.jpg';
+import tilePorch2After from '../assets/images/before-after/tile-porch-2-after.jpg';
+import doorTrackBefore from '../assets/images/before-after/door-track-before.jpg';
+import doorTrackAfter from '../assets/images/before-after/door-track-after.jpg';
+import dining1Before from '../assets/images/before-after/dining-chairs-1-before.jpg';
+import dining1After from '../assets/images/before-after/dining-chairs-1-after.jpg';
+import dining2Before from '../assets/images/before-after/dining-chairs-2-before.jpg';
+import dining2After from '../assets/images/before-after/dining-chairs-2-after.jpg';
+import ottomanBefore from '../assets/images/before-after/ottoman-before.jpg';
+import ottomanAfter from '../assets/images/before-after/ottoman-after.jpg';
+import armchairBefore from '../assets/images/before-after/striped-armchair-before.jpg';
+import armchairAfter from '../assets/images/before-after/striped-armchair-after.jpg';
+import rugBefore from '../assets/images/before-after/area-rug-before.jpg';
+import rugAfter from '../assets/images/before-after/area-rug-after.jpg';
+import rustArmBefore from '../assets/images/before-after/rust-chair-arm-before.jpg';
+import rustArmAfter from '../assets/images/before-after/rust-chair-arm-after.jpg';
+import cushionBefore from '../assets/images/before-after/white-sofa-cushion-before.jpg';
+import cushionAfter from '../assets/images/before-after/white-sofa-cushion-after.jpg';
+import chairArmBefore from '../assets/images/before-after/chair-arm-before.jpg';
+import chairArmAfter from '../assets/images/before-after/chair-arm-after.jpg';
+import headboardBefore from '../assets/images/before-after/headboard-before.jpg';
+import headboardAfter from '../assets/images/before-after/headboard-after.jpg';
+
+const pairs = [
+  {
+    title: 'Porch tile and grout',
+    caption: 'Screened porch tile, cleaned with the rotary spinner. The grout lines come back to their real color.',
+    before: tilePorch1Before, after: tilePorch1After,
+    beforeAlt: 'Porch tile before cleaning, grout dark and dull',
+    afterAlt: 'Porch tile after cleaning, bright with clean grout lines',
+  },
+  {
+    title: 'Porch tile, second view',
+    caption: 'Same porch, looking the other way. Hot steam jets and extraction in one pass.',
+    before: tilePorch2Before, after: tilePorch2After,
+    beforeAlt: 'Porch tile before cleaning, dirty at the far edge',
+    afterAlt: 'Porch tile after cleaning, clean and shiny',
+  },
+  {
+    title: 'Sliding door track',
+    caption: 'The track of a sliding door on the same porch, full of sand and debris, then cleaned out.',
+    before: doorTrackBefore, after: doorTrackAfter,
+    beforeAlt: 'Sliding door track before cleaning, full of debris',
+    afterAlt: 'Sliding door track after cleaning',
+  },
+  {
+    title: 'Cream dining chairs',
+    caption: 'A stained dining chair seat, cleaned and bright again at the counter where it lives.',
+    before: dining1Before, after: dining1After,
+    beforeAlt: 'Cream dining chair seat before cleaning, stained',
+    afterAlt: 'Cream dining chair after cleaning, bright and clean',
+  },
+  {
+    title: 'Dining chairs, second set',
+    caption: 'Another chair from a dining set, before and after extraction.',
+    before: dining2Before, after: dining2After,
+    beforeAlt: 'Dining chair before cleaning',
+    afterAlt: 'Dining chair after cleaning',
+  },
+  {
+    title: 'Ottoman',
+    caption: 'A cream ottoman from above: spotted and dull, then clean. Book a couch or loveseat cleaning and the ottoman is free.',
+    before: ottomanBefore, after: ottomanAfter,
+    beforeAlt: 'Ottoman before cleaning, spotted',
+    afterAlt: 'Ottoman after cleaning',
+  },
+  {
+    title: 'Striped armchair',
+    caption: 'The seat of a striped armchair, then the whole chair finished.',
+    before: armchairBefore, after: armchairAfter,
+    beforeAlt: 'Striped armchair seat before cleaning',
+    afterAlt: 'Striped armchair after cleaning',
+  },
+  {
+    title: 'Area rug',
+    caption: 'A large light area rug laid flat. The traffic wear in the middle lifts out with extraction.',
+    before: rugBefore, after: rugAfter,
+    beforeAlt: 'Area rug before cleaning, dirty in the middle',
+    afterAlt: 'Area rug after cleaning',
+  },
+  {
+    title: 'Rust-red chair arm',
+    caption: 'Close on the arm of a rust-red chair, where hands and sunscreen do their work, then cleaned.',
+    before: rustArmBefore, after: rustArmAfter,
+    beforeAlt: 'Rust-red chair arm before cleaning',
+    afterAlt: 'Rust-red chair arm after cleaning',
+  },
+  {
+    title: 'White sofa cushion',
+    caption: 'A marked white sofa cushion, then the clean cushion back in place.',
+    before: cushionBefore, after: cushionAfter,
+    beforeAlt: 'White sofa cushion before cleaning, marked',
+    afterAlt: 'White sofa cushion after cleaning',
+  },
+  {
+    title: 'Chair arm',
+    caption: 'A chair arm with ground-in wear, then extracted clean.',
+    before: chairArmBefore, after: chairArmAfter,
+    beforeAlt: 'Chair arm before cleaning',
+    afterAlt: 'Chair arm after cleaning',
+  },
+  {
+    title: 'Tufted headboard',
+    caption: 'A tufted headboard, cleaned and back against fresh bedding.',
+    before: headboardBefore, after: headboardAfter,
+    beforeAlt: 'Tufted headboard before cleaning',
+    afterAlt: 'Tufted headboard after cleaning',
+  },
 ];
 ---
 
 <Base
   title="Before & After | The Steam Pros, Fernandina Beach"
-  description="Photos from real Steam Pros jobs in Fernandina Beach and Amelia Island: upholstery, carpet, and tile and grout cleaning by the owner herself."
+  description="Before and after photos from real Steam Pros jobs in Fernandina Beach and Amelia Island: tile and grout, upholstery, dining chairs, rugs, and more, cleaned by the owner herself."
 >
   <section class="page-head">
     <div class="wrap">
       <h1>Before &amp; After</h1>
       <p class="lead">
-        Real work, from real jobs around Fernandina Beach and the island. More pairs go up as
-        Katrina sends them.
+        Real work, from real jobs around Fernandina Beach and the island. Every pair below is the
+        same piece, before Katrina started and after she finished.
       </p>
     </div>
   </section>
 
   <section class="block">
     <div class="wrap">
-      <h2 class="sr-only">Photos</h2>
-      <ul class="gallery">
-        {
-          photos.map((p, i) => (
-            <li>
-              <Photo src={p.src} alt={p.alt} sizes="(min-width: 1120px) 260px, (min-width: 600px) 50vw, 100vw" class="photo" eager={i < 2} />
-            </li>
-          ))
-        }
-      </ul>
+      {
+        pairs.map((pair, i) => (
+          <article class="ba-pair">
+            <h2>{pair.title}</h2>
+            <div class="ba-photos">
+              <figure class="ba-photo">
+                <Photo
+                  src={pair.before}
+                  alt={pair.beforeAlt}
+                  sizes="(min-width: 700px) 50vw, 100vw"
+                  class="ba-img"
+                  eager={i === 0}
+                />
+                <span class="ba-label ba-before">Before</span>
+              </figure>
+              <figure class="ba-photo">
+                <Photo
+                  src={pair.after}
+                  alt={pair.afterAlt}
+                  sizes="(min-width: 700px) 50vw, 100vw"
+                  class="ba-img"
+                  eager={i === 0}
+                />
+                <span class="ba-label ba-after">After</span>
+              </figure>
+            </div>
+            <p class="ba-caption">{pair.caption}</p>
+          </article>
+        ))
+      }
       <CtaButtons />
     </div>
   </section>
 </Base>
+
+<style>
+  .ba-pair {
+    margin: 0 0 40px;
+  }
+  .ba-pair h2 {
+    margin-bottom: 10px;
+  }
+  .ba-photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 640px) {
+    .ba-photos {
+      grid-template-columns: 1fr;
+    }
+  }
+  .ba-photo {
+    position: relative;
+    margin: 0;
+  }
+  .ba-photo :global(.ba-img) {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+  }
+  .ba-label {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #fff;
+  }
+  .ba-before {
+    background: #12294d;
+  }
+  .ba-after {
+    background: #c8102e;
+  }
+  .ba-caption {
+    color: var(--muted, #5a6a80);
+    margin-top: 10px;
+    max-width: 760px;
+  }
+</style>
