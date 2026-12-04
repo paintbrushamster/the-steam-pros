@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { BUSINESS } from '../config';
+---
+
+<Base
+  title="My Promise to You | The Steam Pros, Fernandina Beach"
+  description="Katrina Bowser's promise: she does the work herself, the quoted price is the price you pay, no bait and switch, and you are 100% satisfied before she leaves. IICRC certified."
+>
+  <section class="block">
+    <div class="wrap">
+      <h1>My Promise to You</h1>
+      <img
+        src="https://thesteampros.com/wp-content/uploads/2021/04/My-Promise-to-you-2.png"
+        alt="Katrina Bowser, owner of The Steam Pros, at her cleaning van"
+        style="width:100%;max-width:640px;height:320px;object-fit:cover;object-position:center 25%;border-radius:12px;margin:8px 0 18px;"
+      />
+      <div style="max-width:760px;">
+        <p style="font-size:17px;">
+          My name is Katrina Bowser. I own The Steam Pros, and I do the cleaning myself. When you
+          call, I answer. When the van pulls up, I get out. That has been true for over 20 years.
+        </p>
+        <p>
+          What I quote is what you pay when I arrive. No bait and switch, ever. The cleaning
+          industry has a name for the other way of doing it, and customers have told me for years
+          how tired they are of it. The advertised price is the price.
+        </p>
+        <p>
+          You are 100% satisfied before I leave. If something is not right, I make it right. I am
+          IICRC certified, which means the work is done to the standard the carpet and fabric
+          makers themselves set.
+        </p>
+        <p>
+          We are pet spot and odor specialists, and your dog is welcome to supervise. Most of them
+          do.
+        </p>
+      </div>
+      <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:14px;">
+        <a class="btn btn-red" href={BUSINESS.bookingUrl} target="_blank" rel="noopener">Book Online</a>
+        <a class="btn btn-outline" href={`tel:${BUSINESS.phoneTel}`}>Call {BUSINESS.phoneDisplay}</a>
+      </div>
+    </div>
+  </section>
+</Base>

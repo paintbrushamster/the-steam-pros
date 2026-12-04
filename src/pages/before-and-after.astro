@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import { BUSINESS } from '../config';
+
+// Work photos from Katrina's jobs. The before/after pairs from the photo
+// batches join this page as Angela confirms the pairings.
+const photos = [
+  { src: 'https://thesteampros.com/wp-content/uploads/2021/04/UpholsterycleaningSteamPros.jpg', alt: 'Upholstery cleaning in progress' },
+  { src: 'https://thesteampros.com/wp-content/uploads/2021/04/Steamcarpetcleaning.jpg', alt: 'Steam cleaning a carpet' },
+  { src: 'https://thesteampros.com/wp-content/uploads/2021/04/kitchen-tile2-sm-300x200-1.jpeg', alt: 'Kitchen tile after cleaning' },
+  { src: 'https://thesteampros.com/wp-content/uploads/2021/04/Steamprosvanwithcat.jpg', alt: 'The Steam Pros van with a cat on the hood' },
+];
+---
+
+<Base
+  title="Before & After | The Steam Pros, Fernandina Beach"
+  description="Photos from real Steam Pros jobs in Fernandina Beach and Amelia Island: upholstery, carpet, and tile and grout cleaning by the owner herself."
+>
+  <section class="block">
+    <div class="wrap">
+      <h1>Before &amp; After</h1>
+      <p style="font-size:17px;max-width:760px;">
+        Real work, from real jobs around Fernandina Beach and the island. More pairs go up as
+        Katrina sends them.
+      </p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;">
+        {
+          photos.map((p) => (
+            <img src={p.src} alt={p.alt} style="width:100%;height:210px;object-fit:cover;border-radius:10px;" />
+          ))
+        }
+      </div>
+      <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:18px;">
+        <a class="btn btn-red" href={BUSINESS.bookingUrl} target="_blank" rel="noopener">Book Online</a>
+        <a class="btn btn-outline" href={`tel:${BUSINESS.phoneTel}`}>Call {BUSINESS.phoneDisplay}</a>
+      </div>
+    </div>
+  </section>
+</Base>

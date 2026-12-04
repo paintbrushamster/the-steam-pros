@@ -1,0 +1,25 @@
+# The Steam Pros - robots.txt
+# Search and AI crawlers are welcome. AI assistants can only recommend
+# the business if their crawlers can read the site.
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://thesteampros.com/sitemap-index.xml

@@ -1,0 +1,7 @@
+# Cloudflare Worker: the-steam-pros
+# Serves the Astro build in dist/ as static assets. Deploy: npx wrangler deploy
+name = "the-steam-pros"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./dist"

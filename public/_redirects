@@ -1,0 +1,27 @@
+# The Steam Pros - redirects for the move off WordPress.
+# These take effect when the domain points at this site. Nothing 404s.
+/service/* /services/ 301
+/amelia-city/ /areas/amelia-island/ 301
+/yulee-carpet-cleaning/ /areas/yulee/ 301
+/cities-served/ /service-areas/ 301
+/cleaning-pics/ /before-and-after/ 301
+/testimonial/ /reviews/ 301
+/testimonial/* /reviews/ 301
+/residential-carpet-cleaning/ /services/carpet-cleaning/ 301
+/upholstery-cleaning/ /services/upholstery-cleaning/ 301
+/tile-grout-cleaning/ /services/tile-and-grout-cleaning/ 301
+/rug-cleaning/ /services/rug-cleaning/ 301
+/pet-odor-removal/ /services/pet-odor-removal/ 301
+/leather-cleaning/ /services/leather-and-more/ 301
+/mattress-cleaning/ /services/leather-and-more/ 301
+/commercial-floor-cleaning/ /services/leather-and-more/ 301
+/low-moisture-commercial-carpet-cleaning/ /services/leather-and-more/ 301
+/o-neil/ /service-areas/ 301
+/oneil/ /service-areas/ 301
+/nassauville/ /service-areas/ 301
+/american-beach/ /service-areas/ 301
+/callahan/ /service-areas/ 301
+/kingsland/ /service-areas/ 301
+/st-marys/ /service-areas/ 301
+/nassau-village-ratliff/ /service-areas/ 301
+/becker/ /service-areas/ 301

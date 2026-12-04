@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { BUSINESS, AREAS, LOCATIONS } from '../config';
+
+const groups = [
+  { title: 'The island', note: 'Where most of the work is. Home base is Fernandina Beach.', areas: AREAS.island },
+  { title: 'Nassau County', note: 'Up A1A and over the bridge, about 20 to 40 minutes.', areas: AREAS.nassau },
+  { title: 'North Jacksonville', note: 'Home turf in the other direction, from the Heckscher Drive corridor.', areas: AREAS.northJacksonville },
+  { title: 'The Beaches', note: 'Down Heckscher and A1A along the coast.', areas: AREAS.beaches },
+  { title: 'South Georgia edge', note: 'Up I-95, about 35 to 40 minutes.', areas: AREAS.georgia },
+];
+---
+
+<Base
+  title="Service Areas | The Steam Pros"
+  description="The Steam Pros serves Fernandina Beach, Amelia Island, Yulee, North Jacksonville and Oceanway, the Jacksonville Beaches, Ponte Vedra Beach, and St. Marys and Kingsland in Georgia. About 40 minutes in every direction from Heckscher Drive."
+>
+  <section class="block">
+    <div class="wrap">
+      <h1>Service Areas</h1>
+      <p style="font-size:17px;max-width:760px;">
+        The Steam Pros is based at {BUSINESS.street} in {BUSINESS.city} and serves about 40 minutes
+        in every direction. If your town is on this page, Katrina will come to you. If it is not,
+        call {BUSINESS.phoneDisplay} and ask. Close counts.
+      </p>
+      {
+        groups.map((g) => (
+          <div style="margin-top:22px;">
+            <h2 style="font-size:19px;">{g.title}</h2>
+            <p style="color:var(--muted);margin-bottom:8px;">{g.note}</p>
+            <p style="font-size:16px;">{g.areas.join(' · ')}</p>
+          </div>
+        ))
+      }
+      <h2 style="margin-top:30px;">Area pages</h2>
+      <div class="card-grid">
+        {
+          LOCATIONS.map((l) => (
+            <a class="card" href={`/areas/${l.slug}/`}>
+              <h3>{l.name}</h3>
+              <p>{l.headline}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>

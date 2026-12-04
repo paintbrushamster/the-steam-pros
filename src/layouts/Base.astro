@@ -1,0 +1,278 @@
+---
+// Base layout: sticky header with nav and Book Online button, footer,
+// sticky mobile Call/Book bar, and LocalBusiness schema on every page.
+import { BUSINESS, SERVICES, ALL_AREAS } from '../config';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const path = Astro.url.pathname;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: BUSINESS.name,
+  telephone: BUSINESS.phoneDisplay,
+  email: BUSINESS.email,
+  url: 'https://thesteampros.com/',
+  priceRange: '$$',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: BUSINESS.street,
+    addressLocality: BUSINESS.city,
+    addressRegion: BUSINESS.state,
+    postalCode: BUSINESS.zip,
+    addressCountry: 'US',
+  },
+  openingHours: ['Mo-Fr 08:00-17:00', 'Sa 08:00-13:00'],
+  areaServed: ALL_AREAS,
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: BUSINESS.googleRating,
+    reviewCount: BUSINESS.googleReviewCount,
+  },
+  sameAs: [BUSINESS.facebookUrl, BUSINESS.yelpUrl],
+};
+
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/services/upholstery-cleaning/', label: 'Services', menu: true },
+  { href: '/reviews/', label: 'Reviews' },
+  { href: '/before-and-after/', label: 'Before & After' },
+  { href: '/specials/', label: 'Specials' },
+  { href: '/my-promise/', label: 'My Promise' },
+  { href: '/service-areas/', label: 'Service Areas' },
+  { href: '/contact/', label: 'Contact' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <style>
+      :root {
+        --navy: #12294d;
+        --navy-dark: #0d1f3a;
+        --red: #c8102e;
+        --ink: #16283f;
+        --muted: #5a6a80;
+        --line: #d8dee6;
+        --wash: #f4f6f9;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        color: var(--ink);
+        background: #fff;
+        line-height: 1.55;
+        padding-bottom: 56px; /* room for the mobile bar */
+      }
+      @media (min-width: 861px) { body { padding-bottom: 0; } }
+      h1, h2, h3 { color: var(--navy); line-height: 1.2; margin: 0 0 0.5em; }
+      p { margin: 0 0 1em; }
+      a { color: var(--navy); }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+      .btn {
+        display: inline-block; font-weight: 700; text-decoration: none;
+        padding: 10px 18px; border-radius: 8px; font-size: 15px;
+      }
+      .btn-red { background: var(--red); color: #fff; }
+      .btn-outline { border: 2px solid var(--navy); color: var(--navy); padding: 8px 16px; }
+      /* Header: sticky, Book Online always at the top */
+      header.site {
+        position: sticky; top: 0; z-index: 50;
+        background: var(--navy); color: #fff;
+        box-shadow: 0 2px 10px rgba(10, 25, 50, 0.25);
+      }
+      .topbar {
+        display: flex; justify-content: space-between; align-items: center;
+        gap: 12px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px;
+      }
+      .brand { text-decoration: none; color: #fff; }
+      .brand .name { font-weight: 800; letter-spacing: 1px; font-size: 21px; }
+      .brand .sub { font-size: 11px; color: #bcd0ee; letter-spacing: 2px; }
+      .top-actions { display: flex; gap: 12px; align-items: center; }
+      .top-actions .phone { font-weight: 700; color: #fff; text-decoration: none; font-size: 15px; }
+      nav.main { border-top: 1px solid #2c4a75; }
+      nav.main ul {
+        list-style: none; margin: 0; padding: 0;
+        display: flex; flex-wrap: wrap; gap: 2px;
+      }
+      nav.main li { position: relative; }
+      nav.main a {
+        display: block; padding: 10px 12px; color: #d7e2f2;
+        text-decoration: none; font-size: 14px;
+      }
+      nav.main a:hover { color: #fff; }
+      nav.main a[aria-current='page'] { color: #fff; font-weight: 700; box-shadow: inset 0 -3px 0 var(--red); }
+      .dropdown {
+        display: none; position: absolute; left: 0; top: 100%;
+        background: #fff; min-width: 240px; border-radius: 0 0 10px 10px;
+        box-shadow: 0 12px 28px rgba(10, 25, 50, 0.3); overflow: hidden;
+      }
+      .dropdown a { color: var(--navy); padding: 11px 16px; border-top: 1px solid var(--line); }
+      .dropdown a:first-child { border-top: none; }
+      .dropdown a:hover { background: var(--wash); color: var(--navy); }
+      li.has-menu:hover .dropdown, li.has-menu:focus-within .dropdown { display: block; }
+      .menu-btn {
+        display: none; background: none; border: 1px solid #5f7ca6; color: #fff;
+        border-radius: 8px; padding: 8px 12px; font-size: 14px; font-weight: 700;
+      }
+      @media (max-width: 860px) {
+        .menu-btn { display: block; }
+        nav.main { display: none; }
+        nav.main.open { display: block; }
+        nav.main ul { flex-direction: column; }
+        .dropdown { position: static; display: block; box-shadow: none; background: var(--navy-dark); border-radius: 0; }
+        .dropdown a { color: #d7e2f2; border-top: 1px solid #2c4a75; padding-left: 28px; }
+      }
+      /* Footer */
+      footer.site { background: var(--navy-dark); color: #c9d6ea; margin-top: 48px; }
+      footer.site .cols {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 24px; padding: 34px 0 10px;
+      }
+      footer.site h3 { color: #fff; font-size: 15px; }
+      footer.site a { color: #c9d6ea; }
+      footer.site ul { list-style: none; margin: 0; padding: 0; }
+      footer.site li { margin-bottom: 6px; font-size: 14px; }
+      .fineprint { border-top: 1px solid #2c4a75; padding: 14px 0 20px; font-size: 12.5px; color: #8fa5c4; }
+      /* Sticky mobile bar */
+      .mobile-bar {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+        display: flex; border-top: 2px solid var(--navy); background: #fff;
+      }
+      .mobile-bar a {
+        flex: 1; text-align: center; padding: 13px; font-weight: 800;
+        text-decoration: none; font-size: 15px; color: var(--navy);
+      }
+      .mobile-bar a.book { background: var(--red); color: #fff; }
+      @media (min-width: 861px) { .mobile-bar { display: none; } }
+      /* Shared blocks */
+      .offer-strip {
+        background: var(--red); color: #fff; text-align: center;
+        padding: 11px 14px; font-weight: 700; border-radius: 10px; margin: 16px 0;
+      }
+      .card-grid {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 12px; margin: 14px 0;
+      }
+      .card {
+        border: 1px solid var(--line); border-radius: 10px; padding: 14px;
+        text-decoration: none; color: var(--ink); display: block; background: #fff;
+      }
+      .card:hover { border-color: var(--navy); }
+      .card h3 { font-size: 16px; margin-bottom: 4px; }
+      .card p { font-size: 13.5px; color: var(--muted); margin: 0; }
+      .tag {
+        display: inline-block; margin-top: 8px; background: var(--navy); color: #fff;
+        font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 20px;
+        letter-spacing: 0.5px;
+      }
+      section.block { padding: 26px 0 6px; }
+      .faq { border-top: 1px solid var(--line); padding: 12px 0; }
+      .faq h3 { font-size: 15.5px; }
+      .faq p { color: var(--muted); margin: 0; font-size: 14.5px; }
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap topbar">
+        <a class="brand" href="/">
+          <div class="name">THE STEAM PROS</div>
+          <div class="sub">FERNANDINA BEACH, FLORIDA</div>
+        </a>
+        <div class="top-actions">
+          <a class="phone" href={`tel:${BUSINESS.phoneTel}`}>{BUSINESS.phoneDisplay}</a>
+          <a class="btn btn-red" href={BUSINESS.bookingUrl} target="_blank" rel="noopener">Book Online</a>
+          <button class="menu-btn" id="menuBtn" aria-label="Open menu">Menu</button>
+        </div>
+      </div>
+      <nav class="main" id="mainNav" aria-label="Main">
+        <div class="wrap">
+          <ul>
+            {
+              nav.map((item) => (
+                <li class={item.menu ? 'has-menu' : undefined}>
+                  <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                  {item.menu && (
+                    <div class="dropdown">
+                      {SERVICES.map((s) => (
+                        <a href={`/services/${s.slug}/`}>{s.name}</a>
+                      ))}
+                    </div>
+                  )}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <div class="cols">
+          <div>
+            <h3>The Steam Pros</h3>
+            <ul>
+              <li>Local and woman owned. The owner does the cleaning herself.</li>
+              <li>IICRC certified. In business over 20 years.</li>
+              <li>{BUSINESS.googleRating} stars from {BUSINESS.googleReviewCount} Google reviews.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Contact</h3>
+            <ul>
+              <li>{BUSINESS.street}<br />{BUSINESS.city}, {BUSINESS.state} {BUSINESS.zip}</li>
+              <li><a href={`tel:${BUSINESS.phoneTel}`}>{BUSINESS.phoneDisplay}</a></li>
+              <li><a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Hours</h3>
+            <ul>
+              {BUSINESS.hours.map((h) => <li>{h.days}: {h.time}</li>)}
+            </ul>
+          </div>
+          <div>
+            <h3>Services</h3>
+            <ul>
+              {SERVICES.map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}
+            </ul>
+          </div>
+        </div>
+        <div class="fineprint">
+          Serving {ALL_AREAS.slice(0, 8).join(', ')}, and more. See the full
+          <a href="/service-areas/"> service areas</a> list. © {new Date().getFullYear()} The Steam Pros.
+        </div>
+      </div>
+    </footer>
+
+    <div class="mobile-bar">
+      <a href={`tel:${BUSINESS.phoneTel}`}>Call Now</a>
+      <a class="book" href={BUSINESS.bookingUrl} target="_blank" rel="noopener">Book Online</a>
+    </div>
+
+    <script>
+      const btn = document.getElementById('menuBtn');
+      const navEl = document.getElementById('mainNav');
+      btn?.addEventListener('click', () => navEl?.classList.toggle('open'));
+    </script>
+  </body>
+</html>

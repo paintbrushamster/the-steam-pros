@@ -1,0 +1,49 @@
+---
+// One page per real location, generated from LOCATIONS in config.ts.
+// Six pages, each written differently. No template-swapped town pages.
+import Base from '../../layouts/Base.astro';
+import { BUSINESS, LOCATIONS, SERVICES, type LocationPage } from '../../config';
+
+export function getStaticPaths() {
+  return LOCATIONS.map((l) => ({ params: { slug: l.slug }, props: { loc: l } }));
+}
+
+interface Props { loc: LocationPage }
+const { loc } = Astro.props;
+---
+
+<Base
+  title={`${loc.headline} | The Steam Pros`}
+  description={loc.intro}
+>
+  <section class="block">
+    <div class="wrap">
+      <h1>{loc.headline}</h1>
+      <p style="font-size:17px;max-width:760px;">{loc.intro}</p>
+      <div style="max-width:760px;">
+        {loc.body.map((para) => <p>{para}</p>)}
+      </div>
+      <div style="display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 6px;">
+        <a class="btn btn-red" href={BUSINESS.bookingUrl} target="_blank" rel="noopener">Book Online</a>
+        <a class="btn btn-outline" href={`tel:${BUSINESS.phoneTel}`}>Call {BUSINESS.phoneDisplay}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>Services in {loc.name}</h2>
+      <div class="card-grid">
+        {
+          SERVICES.map((s) => (
+            <a class="card" href={`/services/${s.slug}/`}>
+              <h3>{s.name}</h3>
+              <p>{s.card}</p>
+            </a>
+          ))
+        }
+      </div>
+      <p><a href="/service-areas/">See every area we serve</a></p>
+    </div>
+  </section>
+</Base>
