@@ -27,7 +27,7 @@ export const POSTS_A: Post[] = [
       `Old accidents dry invisibly. Humane World suggests using your nose first, then a black light in a dark room. Outline what you find with chalk so you treat the whole area and not just the middle.`,
       `## When it has soaked into the pad`,
       `If urine went through the carpet into the padding underneath, cleaning the surface won't reach it, and the smell keeps coming back. Humane World notes that in some cases part of the carpet and pad has to be replaced.`,
-      `This is where a professional earns the fee. The Carpet and Rug Institute recommends calling a certified carpet cleaner for urine you can't get out yourself. I'm IICRC certified, and pet spots get their own treatment, aimed at the fibers and the pad where the odor lives. If a spot is too far gone to save, I'll tell you before you spend money on it.`,
+      `This is where a professional earns the fee. The Carpet and Rug Institute recommends calling a certified carpet cleaner for urine you can't get out yourself. I'm IICRC certified, and pet spots get their own treatment, aimed at the fibers and the pad where the odor lives. When the pad is heavily soiled, some of it can still wick back up as the carpet dries, so I'll be straight with you about what to expect. If a spot is too far gone to save, I'll tell you before you spend money on it.`,
       `## If the accidents keep happening`,
       `Humane World recommends a vet visit when a pet has regular accidents, to rule out a medical cause. I can take care of the carpet. Your vet can find out why it keeps happening.`,
       `Call me at 904-763-9993. Tell me how old the spot is and whether it's carpet or a rug, and I'll tell you what I can do.`,

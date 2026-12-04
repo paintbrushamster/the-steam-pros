@@ -130,7 +130,7 @@ export const SERVICES: Service[] = [
     intro:
       'I clean carpet in Fernandina Beach, Amelia Island, Yulee and North Jacksonville. Three rooms cost $195, and spot treatment and deodorizer come free with it. I use hot water extraction, the method Shaw recommends for its carpet, and I’m IICRC certified.',
     body: [
-      'Traffic lanes, beach sand ground into the pile, whatever the dog dragged in. Your vacuum picks up the loose dirt. Hot water extraction rinses out the grime stuck to the fibers and pulls it back out with strong suction.',
+      'Traffic lanes, beach sand ground into the pile, whatever the dog dragged in. Your vacuum picks up the loose dirt. Hot water extraction rinses out the grime stuck to the fibers, and the truck mount on my van pulls it all back out with strong suction. No soapy residue is left behind to grab new dirt.',
       'Homes on Heckscher and in Oceanway live with river and marsh humidity, and carpet holds onto it along with everything tracked across it. A deep extraction and a proper dry leave the house smelling like a house again.',
       'The Carpet and Rug Institute recommends a professional deep clean every 12 to 18 months, and Shaw says its carpet needs one at least every 18 months. If it has been longer than that, your carpet is due.',
       'The price I quote is the price you pay when I arrive. No bait and switch, ever.',
@@ -213,13 +213,14 @@ export const SERVICES: Service[] = [
       'I remove pet spots and odor from carpet and upholstery in Fernandina Beach, Amelia Island, Yulee and North Jacksonville. My van says Pet Odor Removal Specialists, and I live with six dogs and six cats, so I take this one personally.',
     body: [
       'Urine soaks through carpet into the pad. Cleaning the surface leaves the source behind, and the smell comes back. My treatment goes after the odor in the fibers and the pad, and then extraction rinses it out.',
+      'When a pad is heavily soiled, some of what’s down there can wick back up into the carpet as it dries. I’ll tell you if I think your spot is one of those.',
       'Before I get there, please skip the steam cleaner and the vinegar. Heat can set a urine stain and its smell for good, and vinegar can invite your pet back to the same spot. Blot up what you can, rinse with cool water, and call me.',
       'Beach dogs are a fact of life here. Sand, salt water and a wet dog on the sofa are all in a day’s work.',
     ],
     faqs: [
       {
         q: 'Can you get pet odor out of carpet for good?',
-        a: 'In most cases, yes. My treatment works on the fibers and the pad where the odor lives. If a spot has gone too deep to save, I’ll tell you before you spend anything.',
+        a: 'In most cases, yes. My treatment works on the fibers and the pad where the odor lives. A heavily soiled pad can wick some of it back up as the carpet dries, and if a spot has gone too deep to save, I’ll tell you before you spend anything.',
       },
       {
         q: 'Is the treatment safe around pets and kids?',
