@@ -3,6 +3,7 @@
 // Six pages, each written differently. No template-swapped town pages.
 import Base from '../../layouts/Base.astro';
 import CtaButtons from '../../components/CtaButtons.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
 import { LOCATIONS, SERVICES, type LocationPage } from '../../config';
 
 export function getStaticPaths() {
@@ -45,14 +46,7 @@ const { loc } = Astro.props;
       </div>
       <ul class="card-grid">
         {
-          SERVICES.map((s) => (
-            <li>
-              <a class="card" href={`/services/${s.slug}/`}>
-                <h3 class="card-title">{s.name}</h3>
-                <p>{s.card}</p>
-              </a>
-            </li>
-          ))
+          SERVICES.map((s) => <ServiceCard service={s} />)
         }
       </ul>
       <p style="margin:20px 0 0;"><a href="/service-areas/">See every area we serve</a></p>

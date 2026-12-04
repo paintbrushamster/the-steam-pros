@@ -3,6 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import CtaButtons from '../../components/CtaButtons.astro';
 import Photo from '../../components/Photo.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
 import { SERVICES, type Service } from '../../config';
 
 export function getStaticPaths() {
@@ -73,14 +74,7 @@ const { service } = Astro.props;
       </div>
       <ul class="card-grid">
         {
-          SERVICES.filter((s) => s.slug !== service.slug).map((s) => (
-            <li>
-              <a class="card" href={`/services/${s.slug}/`}>
-                <h3 class="card-title">{s.name}</h3>
-                <p>{s.card}</p>
-              </a>
-            </li>
-          ))
+          SERVICES.filter((s) => s.slug !== service.slug).map((s) => <ServiceCard service={s} />)
         }
       </ul>
     </div>

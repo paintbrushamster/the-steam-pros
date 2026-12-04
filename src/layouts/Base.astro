@@ -167,8 +167,8 @@ const isActive = (item: (typeof nav)[number]) =>
 
       /* Cards */
       .card-grid {
-        display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 16px; margin: 0; padding: 0; list-style: none;
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+        gap: 20px; margin: 0; padding: 0; list-style: none;
       }
       .card {
         display: flex; flex-direction: column; height: 100%;
@@ -178,6 +178,11 @@ const isActive = (item: (typeof nav)[number]) =>
       a.card:hover { border-color: var(--navy); box-shadow: 0 6px 18px rgba(18, 41, 77, 0.12); color: var(--ink); }
       .card-title { font-size: 1.15rem; color: var(--navy); margin: 0 0 6px; line-height: 1.3; }
       a.card .card-title::after { content: ' →'; color: var(--red); }
+      .card.has-photo { padding: 0; overflow: hidden; }
+      .card.has-photo .card-photo { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform 0.25s ease; }
+      a.card.has-photo:hover .card-photo { transform: scale(1.03); }
+      .card-body { display: flex; flex-direction: column; flex: 1; padding: 16px 20px 20px; }
+      @media (prefers-reduced-motion: reduce) { .card.has-photo .card-photo { transition: none; } a.card.has-photo:hover .card-photo { transform: none; } }
       .card p { font-size: 1rem; color: var(--muted); margin: 0; }
       .card .tag { align-self: flex-start; }
       .tag {

@@ -1,9 +1,10 @@
 import type { ImageMetadata } from 'astro';
-import upholsteryImg from './assets/images/upholstery-cleaning.jpg';
+import armchairImg from './assets/images/before-after/striped-armchair-after.jpg';
 import carpetImg from './assets/images/carpet-cleaning.jpg';
-import tileImg from './assets/images/tile-cleaning.jpeg';
+import tileImg from './assets/images/before-after/tile-porch-1-after.jpg';
+import rugImg from './assets/images/before-after/area-rug-after.jpg';
+import headboardImg from './assets/images/before-after/headboard-after.jpg';
 import dogsImg from './assets/images/owner-with-dogs.jpg';
-import vanSunsetImg from './assets/images/owner-van-sunset.jpg';
 
 // The Steam Pros - single source of truth for business facts.
 // Every page, the schema markup, and the footer read from here.
@@ -114,8 +115,8 @@ export const SERVICES: Service[] = [
         a: 'Most pieces are dry in a few hours. Fans and air conditioning speed it up.',
       },
     ],
-    image: upholsteryImg,
-    imageAlt: 'A sofa cushion half cleaned by The Steam Pros, the clean side next to the dirty side',
+    image: armchairImg,
+    imageAlt: 'A striped armchair and ottoman after cleaning by The Steam Pros',
   },
   {
     slug: 'carpet-cleaning',
@@ -173,7 +174,7 @@ export const SERVICES: Service[] = [
       },
     ],
     image: tileImg,
-    imageAlt: 'Kitchen tile cleaned by The Steam Pros',
+    imageAlt: 'Porch tile and grout after cleaning by The Steam Pros, bright with clean grout lines',
   },
   {
     slug: 'rug-cleaning',
@@ -195,8 +196,8 @@ export const SERVICES: Service[] = [
         a: 'Most do, and odor treatment is part of the job where the rug needs it. Katrina will tell you straight if a spot has set for good.',
       },
     ],
-    image: carpetImg,
-    imageAlt: 'Rug and carpet steam cleaning by The Steam Pros',
+    image: rugImg,
+    imageAlt: 'A large light area rug after cleaning by The Steam Pros',
   },
   {
     slug: 'pet-odor-removal',
@@ -242,9 +243,8 @@ export const SERVICES: Service[] = [
         a: 'Yes: offices, churches, and small businesses across the area, including low moisture carpet cleaning.',
       },
     ],
-    image: vanSunsetImg,
-    imageAlt: 'Katrina Bowser of The Steam Pros at her cleaning van',
-    imagePosition: 'center 35%',
+    image: headboardImg,
+    imageAlt: 'A tufted upholstered headboard after cleaning by The Steam Pros',
   },
 ];
 

@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro';
 import CtaButtons from '../components/CtaButtons.astro';
 import Photo from '../components/Photo.astro';
 import Stars from '../components/Stars.astro';
+import ServiceCard from '../components/ServiceCard.astro';
 import { BUSINESS, SERVICES } from '../config';
 import heroImg from '../assets/images/owner-van-sunset.jpg';
 import upholsteryImg from '../assets/images/upholstery-cleaning.jpg';
@@ -74,15 +75,7 @@ const work = [
       </div>
       <ul class="card-grid">
         {
-          SERVICES.map((s) => (
-            <li>
-              <a class="card" href={`/services/${s.slug}/`}>
-                <h3 class="card-title">{s.name}</h3>
-                <p>{s.card}</p>
-                {s.offer && <span class="tag">{s.offer}</span>}
-              </a>
-            </li>
-          ))
+          SERVICES.map((s) => <ServiceCard service={s} showOffer />)
         }
       </ul>
       <p class="offer-strip">10% off your service right now, on every service above</p>

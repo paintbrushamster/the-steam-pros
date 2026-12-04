@@ -1,0 +1,33 @@
+---
+// A service card with its photo on top. Used on the home page, the Services
+// page, "Other services", and the area pages. The photo has empty alt text
+// because the card's title already names the link; screen readers hear the
+// service name once instead of twice.
+import Photo from './Photo.astro';
+import type { Service } from '../config';
+
+interface Props {
+  service: Service;
+  showOffer?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}
+const { service: s, showOffer = false, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+---
+
+<li>
+  <a class="card has-photo" href={`/services/${s.slug}/`}>
+    <Photo
+      src={s.image}
+      alt=""
+      sizes="(min-width: 1120px) 360px, (min-width: 600px) 50vw, 100vw"
+      class="card-photo"
+      position={s.imagePosition}
+    />
+    <span class="card-body">
+      <Heading class="card-title">{s.name}</Heading>
+      <p>{s.card}</p>
+      {showOffer && s.offer && <span class="tag">{s.offer}</span>}
+    </span>
+  </a>
+</li>
