@@ -169,12 +169,12 @@ export const SERVICES: Service[] = [
   },
   {
     slug: 'tile-and-grout-cleaning',
-    meta: 'Tile and grout cleaning in Fernandina Beach and Amelia Island. Rotary scrub and extraction, a free bathroom with your tile job, and grout sealing extra.',
+    meta: 'Tile and grout cleaning in Fernandina Beach and Amelia Island. Rotary scrub and extraction, and a free bathroom floor with a larger tile job.',
     name: 'Tile & Grout Cleaning',
     card: 'Grout lines back to their real color. Sealing is available for an extra fee.',
-    offer: 'Book a tile cleaning and I’ll clean a bathroom free. That’s a $50 value.',
+    offer: 'Book a larger tile cleaning and I’ll clean your bathroom floor free. That’s a $50 value.',
     intro:
-      'I clean tile and grout in Fernandina Beach, Amelia Island, Yulee and nearby. Book a tile cleaning and I’ll clean one bathroom free, a $50 value. Hot water and a rotary tool reach down into the grout lines a mop can’t.',
+      'I clean tile and grout in Fernandina Beach, Amelia Island, Yulee and nearby. Book a larger tile cleaning and I’ll clean a bathroom floor free, a $50 value. Hot water and a rotary tool reach down into the grout lines a mop can’t.',
     body: [
       'Grout is porous. Mop water, humidity and beach sand work down into it, and the lines go dark a shade at a time until the whole floor looks tired.',
       'My rotary tool scrubs the grout with hot water and extracts it in the same pass, so the dirt comes out instead of getting spread around. It’s the most satisfying clean in the house to watch.',
@@ -184,7 +184,7 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         q: 'How much does tile and grout cleaning cost?',
-        a: 'Cleaning is $0.75 per square foot. Book a tile cleaning and I’ll clean one bathroom free, a $50 value.',
+        a: 'Cleaning is $0.75 per square foot. On a larger tile job, I’ll clean a bathroom floor free, a $50 value.',
       },
       {
         q: 'Is grout sealing included?',
@@ -192,7 +192,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: 'Do you clean showers?',
-        a: 'Yes, for an extra fee. A shower isn’t part of the floor price or the free bathroom, so tell me about it when you book and I’ll price it.',
+        a: 'Yes, for an extra fee. A shower isn’t part of the floor price or the free bathroom floor, so tell me about it when you book and I’ll price it.',
       },
       {
         q: 'Do I need to move the furniture first?',
