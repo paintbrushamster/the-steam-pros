@@ -1,0 +1,54 @@
+---
+// One before/after pair, side by side at every screen size so the change is
+// easy to compare. Each photo carries a large label (its figcaption), so the
+// Before/After wording is both visible and announced by screen readers.
+import Photo from './Photo.astro';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  title: string;
+  before: ImageMetadata;
+  after: ImageMetadata;
+  beforeAlt: string;
+  afterAlt: string;
+}
+const { title, before, after, beforeAlt, afterAlt } = Astro.props;
+const sizes = '(min-width: 1120px) 175px, (min-width: 700px) 25vw, 50vw';
+---
+
+<li class="pair">
+  <h3 class="pair-title">{title}</h3>
+  <div class="pair-photos">
+    <figure>
+      <Photo src={before} alt={beforeAlt} sizes={sizes} class="pair-img" />
+      <figcaption class="label label-before">Before</figcaption>
+    </figure>
+    <span class="arrow" aria-hidden="true">→</span>
+    <figure>
+      <Photo src={after} alt={afterAlt} sizes={sizes} class="pair-img" />
+      <figcaption class="label label-after">After</figcaption>
+    </figure>
+  </div>
+</li>
+
+<style>
+  .pair {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 16px; list-style: none;
+  }
+  .pair-title { font-size: 1.1rem; margin: 0 0 12px; }
+  .pair-photos { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; }
+  figure { position: relative; margin: 0; }
+  figure :global(.pair-img) {
+    display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px;
+  }
+  .label {
+    position: absolute; left: 6px; bottom: 6px;
+    padding: 4px 10px; border-radius: 6px;
+    font-weight: 800; font-size: 0.85rem; letter-spacing: 1.2px; text-transform: uppercase;
+    color: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  }
+  .label-before { background: var(--navy); }
+  .label-after { background: var(--red); }
+  .arrow { color: var(--red); font-weight: 800; font-size: 1.3rem; }
+</style>

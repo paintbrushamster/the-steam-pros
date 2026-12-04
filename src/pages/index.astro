@@ -8,14 +8,34 @@ import Stars from '../components/Stars.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import { BUSINESS, SERVICES } from '../config';
 import heroImg from '../assets/images/owner-van-sunset.jpg';
-import upholsteryImg from '../assets/images/upholstery-cleaning.jpg';
-import carpetImg from '../assets/images/carpet-cleaning.jpg';
-import tileImg from '../assets/images/tile-cleaning.jpeg';
+import BeforeAfterPair from '../components/BeforeAfterPair.astro';
+import diningBefore from '../assets/images/before-after/dining-chairs-1-before.jpg';
+import diningAfter from '../assets/images/before-after/dining-chairs-1-after.jpg';
+import cushionBefore from '../assets/images/before-after/white-sofa-cushion-before.jpg';
+import cushionAfter from '../assets/images/before-after/white-sofa-cushion-after.jpg';
+import ottomanBefore from '../assets/images/before-after/ottoman-before.jpg';
+import ottomanAfter from '../assets/images/before-after/ottoman-after.jpg';
 
+// Three of the clearest pairs from the Before & After page.
 const work = [
-  { src: upholsteryImg, alt: 'Upholstery cleaning in progress: a sofa cushion with one half cleaned' },
-  { src: carpetImg, alt: 'Steam cleaning a carpet' },
-  { src: tileImg, alt: 'Cleaned kitchen tile' },
+  {
+    title: 'Cream dining chair',
+    before: diningBefore, after: diningAfter,
+    beforeAlt: 'Before: cream dining chair seat with dark stains',
+    afterAlt: 'After: the same dining chair, clean and bright',
+  },
+  {
+    title: 'White sofa cushion',
+    before: cushionBefore, after: cushionAfter,
+    beforeAlt: 'Before: white sofa cushion with marks across the front',
+    afterAlt: 'After: the same cushion, clean',
+  },
+  {
+    title: 'Ottoman',
+    before: ottomanBefore, after: ottomanAfter,
+    beforeAlt: 'Before: cream ottoman covered in spots',
+    afterAlt: 'After: the same ottoman, clean',
+  },
 ];
 ---
 
@@ -87,16 +107,10 @@ const work = [
       <div class="section-head">
         <h2 id="work-title">Recent work</h2>
       </div>
-      <ul class="gallery">
-        {
-          work.map((w) => (
-            <li>
-              <Photo src={w.src} alt={w.alt} sizes="(min-width: 1120px) 360px, (min-width: 600px) 50vw, 100vw" class="photo" />
-            </li>
-          ))
-        }
+      <ul class="pairs">
+        {work.map((w) => <BeforeAfterPair {...w} />)}
       </ul>
-      <p style="margin:20px 0 0;"><a href="/before-and-after/">See before and after photos</a></p>
+      <p style="margin:20px 0 0;"><a href="/before-and-after/">See all 12 before and after pairs</a></p>
     </div>
   </section>
 
@@ -160,6 +174,7 @@ const work = [
   .hero-rating { margin: 16px 0 0; color: var(--muted); font-size: 0.97rem; }
 
   .promise { margin-top: 52px; }
+  .pairs { display: grid; gap: 16px; margin: 0; padding: 0; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); }
   .promise-quote { margin: 0; max-width: 820px; }
   .promise-quote blockquote { margin: 0; }
   .promise-quote p { font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.6rem); font-weight: 700; line-height: 1.4; margin: 0 0 12px; }
