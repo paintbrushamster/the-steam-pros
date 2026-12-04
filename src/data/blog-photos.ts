@@ -12,13 +12,13 @@ import bathroomVanity from '../assets/images/blog/bathroom-vanity.jpg'; // 16508
 import beigeSofa from '../assets/images/blog/beige-sofa.jpg'; // 1775029676739-86443af4010d
 import blueLoveseat from '../assets/images/blog/blue-loveseat.jpg'; // 1484101403633-562f891dc89a
 import carpetCleanerSuit from '../assets/images/blog/carpet-cleaner-suit.jpg'; // 1742483359033-13315b247c74
-import catGrayCarpet from '../assets/images/blog/cat-gray-carpet.jpg'; // 1787392665045-d9cb5a4c7b5d
+import catOnRug from '../assets/images/blog/cat-on-rug.jpg'; // 1790180553542-bc61f18faeb2
 import catPatternedRug from '../assets/images/blog/cat-patterned-rug.jpg'; // 1748882587276-996d393c7883
 import catTanCarpet from '../assets/images/blog/cat-tan-carpet.jpg'; // 1791283638795-def934c4603a
 import chesterfield from '../assets/images/blog/chesterfield.jpg'; // 1573866926487-a1865558a9cf
 import childEating from '../assets/images/blog/child-eating.jpg'; // 1760267982929-b038bf9b82e0
 import dalmatian from '../assets/images/blog/dalmatian.jpg'; // 1544838395-536d74f37082
-import dogBlueRug from '../assets/images/blog/dog-blue-rug.jpg'; // 1593382991128-13119782a537
+import labOnRug from '../assets/images/blog/lab-on-rug.jpg'; // 1759015378755-933cfba32967
 import dogByVacuum from '../assets/images/blog/dog-by-vacuum.jpg'; // 1765970101531-8d116223af49
 import dogColorfulRug from '../assets/images/blog/dog-colorful-rug.jpg'; // 1759693574081-14444549af50
 import gloveSpray from '../assets/images/blog/glove-spray.jpg'; // 1628177142898-93e36e4e3a50
@@ -75,13 +75,13 @@ const bathroomVanityP = p(bathroomVanity, 'A bathroom with stone tile walls and 
 const beigeSofaP = p(beigeSofa, 'A beige fabric sofa with throw pillows');
 const blueLoveseatP = p(blueLoveseat, 'A light blue fabric loveseat with patterned throw pillows');
 const carpetCleanerSuitP = p(carpetCleanerSuit, 'A cleaner in a protective suit cleaning a carpet');
-const catGrayCarpetP = p(catGrayCarpet, 'A tabby cat asleep on a gray carpet');
+const catOnRugP = p(catOnRug, 'A tabby cat walking across a fluffy rug in the sun');
 const catPatternedRugP = p(catPatternedRug, 'A fluffy cat lying on a patterned rug');
 const catTanCarpetP = p(catTanCarpet, 'A tabby cat stretched out on a tan carpet');
 const chesterfieldP = p(chesterfield, 'A brown leather Chesterfield sofa');
 const childEatingP = p(childEating, 'A young child in a high chair eating from a bowl with a spoon');
 const dalmatianP = p(dalmatian, 'A Dalmatian lying on a rug');
-const dogBlueRugP = p(dogBlueRug, 'A white dog lying on a blue and white rug');
+const labOnRugP = p(labOnRug, 'A yellow Labrador resting its head on a gray rug');
 const dogByVacuumP = p(dogByVacuum, 'A dog resting near an upright vacuum');
 const dogColorfulRugP = p(dogColorfulRug, 'A dog lying on a colorful patterned rug');
 const gloveSprayP = p(gloveSpray, 'A hand in a blue glove holding a spray bottle');
@@ -129,7 +129,7 @@ const yellowSprayP = p(yellowSpray, 'A gloved hand holding a yellow spray bottle
 
 export const BLOG_PHOTOS: Record<string, { cover: BlogPhoto; body: BlogPhoto[] }> = {
   'the-benefits-of-professional-tile-cleaning': { cover: tiledKitchenP, body: [whiteTileGroutP] },
-  'why-fast-pet-stain-removal-is-important': { cover: dogBlueRugP, body: [paperTowelSprayP, catPatternedRugP] },
+  'why-fast-pet-stain-removal-is-important': { cover: labOnRugP, body: [paperTowelSprayP, catPatternedRugP] },
   'jacsonville-wwrj-27': { cover: microphoneP, body: [livingRoomP] },
   'the-importance-of-tile-cleaning': { cover: hexTileFloorP, body: [bathroomTileP] },
   'importance-of-regular-carpet-cleaning': { cover: vacuumConfettiP, body: [sofaRedRugP, manVacuumingRugP] },
@@ -153,7 +153,7 @@ export const BLOG_PHOTOS: Record<string, { cover: BlogPhoto; body: BlogPhoto[] }
   'household-items-that-you-can-use-to-clean-your-carpet': { cover: bakingSodaP, body: [lemonsSprayP] },
   'the-perks-of-hiring-a-professional-carpet-cleaning-service': { cover: officeCarpetP, body: [orangeSectionalP] },
   'top-8-tips-for-carpet-care-and-maintenance': { cover: livingRoomRugP, body: [whiteSectionalP] },
-  'pet-stain-removal-tips-for-carpet-cleaning': { cover: catGrayCarpetP, body: [grayCatP] },
+  'pet-stain-removal-tips-for-carpet-cleaning': { cover: catOnRugP, body: [grayCatP] },
   'mans-best-friend': { cover: shibaRugP, body: [dalmatianP] },
   'the-myth-of-the-vacuum': { cover: vacuumDogSofaP, body: [robotVacuumP] },
 };
