@@ -1,0 +1,190 @@
+---
+// Tap-to-enlarge photo viewer for every content photo on the page.
+// Photos inside links (service cards), the home hero and the header logo are
+// left alone. Each photo becomes a real button, so it works with a mouse,
+// touch, keyboard and screen readers. Pages need no changes to opt in.
+//
+// In the viewer: × button, Escape, or a tap outside the photo closes it;
+// arrow buttons, arrow keys, or a swipe move between photos. The caption
+// says Before or After when the photo has that label.
+---
+
+<dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+  <div class="lb-stage">
+    <div class="lb-picture"></div>
+    <p class="lb-caption" aria-live="polite"></p>
+  </div>
+  <button type="button" class="lb-btn lb-close" aria-label="Close photo">×</button>
+  <button type="button" class="lb-btn lb-prev" aria-label="Previous photo">‹</button>
+  <button type="button" class="lb-btn lb-next" aria-label="Next photo">›</button>
+</dialog>
+
+<style is:global>
+  .zoom-btn {
+    position: relative; display: block; width: fit-content; max-width: 100%; margin-inline: auto;
+    padding: 0; border: 0; background: none;
+    cursor: zoom-in; border-radius: inherit; font: inherit; color: inherit; text-align: inherit;
+  }
+  .zoom-btn img { display: block; }
+  .zoom-btn picture { display: block; }
+  .zoom-hint {
+    position: absolute; right: 8px; top: 8px; z-index: 1; pointer-events: none;
+    width: 34px; height: 34px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: rgba(13, 31, 58, 0.78); color: #fff; font-size: 17px; line-height: 1;
+  }
+
+  .lightbox {
+    width: 100vw; height: 100dvh; max-width: none; max-height: none;
+    margin: 0; padding: 0; border: 0; background: rgba(8, 16, 30, 0.94); color: #fff;
+  }
+  .lightbox::backdrop { background: rgba(8, 16, 30, 0.94); }
+  .lightbox[open] { display: block; overflow: hidden; }
+  .lb-stage {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px; width: 100%; height: 100%; padding: 64px 72px 20px;
+  }
+  .lb-picture { flex: 1 1 0; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+  .lb-picture picture { display: contents; }
+  .lb-picture img {
+    max-width: 100%; max-height: 100%; width: auto; height: auto;
+    object-fit: contain; border-radius: 8px; aspect-ratio: auto !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  }
+  .lb-caption {
+    margin: 0; max-width: 60ch; text-align: center; font-size: 1rem; line-height: 1.45; color: #e7eef8;
+  }
+  .lb-caption strong { color: #fff; }
+  .lb-tag {
+    display: inline-block; margin-right: 8px; padding: 2px 9px; border-radius: 5px;
+    font-size: 0.8rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: #fff;
+  }
+  .lb-tag.before { background: #3a5d93; }
+  .lb-tag.after { background: var(--red); }
+  .lb-btn {
+    position: absolute; width: 48px; height: 48px; border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.85); background: rgba(13, 31, 58, 0.85); color: #fff;
+    font-size: 30px; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0 0 3px;
+  }
+  .lb-btn:hover { background: var(--red); border-color: var(--red); }
+  .lightbox .lb-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px var(--navy-dark); }
+  .lb-close { top: 10px; right: 10px; }
+  .lb-prev { left: 10px; top: 50%; transform: translateY(-50%); }
+  .lb-next { right: 10px; top: 50%; transform: translateY(-50%); }
+  .lightbox.single .lb-prev, .lightbox.single .lb-next { display: none; }
+  @media (max-width: 640px) {
+    .lb-stage { padding: 64px 8px 76px; }
+    .lb-prev, .lb-next { top: auto; bottom: 14px; transform: none; }
+    .lb-prev { left: calc(50% - 60px); }
+    .lb-next { right: calc(50% - 60px); }
+    .lb-caption { font-size: 0.95rem; padding: 0 8px; }
+  }
+  html.lb-open { overflow: hidden; }
+</style>
+
+<script>
+  const dialog = document.getElementById('lightbox') as HTMLDialogElement | null;
+  const stage = dialog?.querySelector<HTMLElement>('.lb-picture');
+  const caption = dialog?.querySelector<HTMLElement>('.lb-caption');
+
+  // Content photos only: not in links, not the hero.
+  const imgs = Array.from(document.querySelectorAll<HTMLImageElement>('main img')).filter(
+    (img) => !img.closest('a') && !img.classList.contains('hero-img'),
+  );
+
+  // The Before/After label that sits next to a photo, if any.
+  const labelFor = (img: HTMLImageElement) => {
+    const fig = img.closest('figure');
+    const text = fig?.querySelector('figcaption, .ba-label')?.textContent?.trim().toLowerCase() ?? '';
+    return text === 'before' || text === 'after' ? text : '';
+  };
+  // The heading of the pair or section the photo belongs to.
+  const titleFor = (img: HTMLImageElement) =>
+    img.closest('li, article')?.querySelector('h2, h3')?.textContent?.trim() ?? '';
+
+  let current = -1;
+  let opener: HTMLElement | null = null;
+
+  const show = (i: number) => {
+    if (!dialog || !stage || !caption) return;
+    current = (i + imgs.length) % imgs.length;
+    const img = imgs[current];
+    const pic = (img.closest('picture') ?? img).cloneNode(true) as HTMLElement;
+    pic.querySelectorAll('source, img').forEach((el) => el.setAttribute('sizes', '100vw'));
+    pic.querySelectorAll('img').forEach((el) => {
+      el.removeAttribute('loading');
+      el.removeAttribute('style');
+      el.className = '';
+    });
+    stage.replaceChildren(pic);
+    const label = labelFor(img);
+    const title = titleFor(img);
+    caption.innerHTML = '';
+    if (label) {
+      const tag = document.createElement('span');
+      tag.className = `lb-tag ${label}`;
+      tag.textContent = label;
+      caption.append(tag);
+    }
+    if (title) {
+      const t = document.createElement('strong');
+      t.textContent = title;
+      caption.append(t);
+    }
+    if (!label && !title) caption.append(img.alt);
+    if (imgs.length > 1) caption.append(` (${current + 1} of ${imgs.length})`);
+  };
+
+  const open = (i: number, from: HTMLElement) => {
+    if (!dialog) return;
+    opener = from;
+    dialog.classList.toggle('single', imgs.length < 2);
+    show(i);
+    document.documentElement.classList.add('lb-open');
+    dialog.showModal();
+    dialog.querySelector<HTMLElement>('.lb-close')?.focus();
+  };
+
+  dialog?.addEventListener('close', () => {
+    document.documentElement.classList.remove('lb-open');
+    opener?.focus();
+  });
+
+  imgs.forEach((img, i) => {
+    const pic = (img.closest('picture') ?? img) as HTMLElement;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'zoom-btn';
+    btn.setAttribute('aria-label', `Enlarge photo: ${img.alt || 'photo'}`);
+    pic.replaceWith(btn);
+    btn.append(pic);
+    const hint = document.createElement('span');
+    hint.className = 'zoom-hint';
+    hint.setAttribute('aria-hidden', 'true');
+    hint.textContent = '⤢';
+    btn.append(hint);
+    btn.addEventListener('click', () => open(i, btn));
+  });
+
+  dialog?.querySelector('.lb-close')?.addEventListener('click', () => dialog.close());
+  dialog?.querySelector('.lb-prev')?.addEventListener('click', () => show(current - 1));
+  dialog?.querySelector('.lb-next')?.addEventListener('click', () => show(current + 1));
+  // Tap outside the photo closes the viewer.
+  dialog?.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    if (t === dialog || t.classList.contains('lb-stage') || t.classList.contains('lb-picture')) dialog.close();
+  });
+  dialog?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+  // Swipe left/right on phones.
+  let x0: number | null = null;
+  dialog?.addEventListener('touchstart', (e) => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  dialog?.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    x0 = null;
+    if (Math.abs(dx) > 50 && imgs.length > 1) show(current + (dx < 0 ? 1 : -1));
+  });
+</script>

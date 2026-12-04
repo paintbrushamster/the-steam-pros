@@ -4,6 +4,7 @@
 // Accessibility: skip link, visible focus rings, a labelled menu button
 // that reports open/closed, new-tab warnings, and WCAG AA colour contrast.
 import { Image } from 'astro:assets';
+import Lightbox from '../components/Lightbox.astro';
 import { BUSINESS, SERVICES, ALL_AREAS } from '../config';
 import logo from '../assets/images/logo.png';
 
@@ -441,6 +442,8 @@ const isActive = (item: (typeof nav)[number]) =>
         Book Online<span class="sr-only"> (opens in a new tab)</span>
       </a>
     </nav>
+
+    <Lightbox />
 
     <script>
       // Mobile menu: toggle open/closed and report the state to screen readers.
