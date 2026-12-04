@@ -1,44 +1,79 @@
 ---
 import Base from '../layouts/Base.astro';
-import { BUSINESS } from '../config';
+import CtaButtons from '../components/CtaButtons.astro';
+import Photo from '../components/Photo.astro';
+import dogsImg from '../assets/images/owner-with-dogs.jpg';
 ---
 
 <Base
   title="My Promise to You | The Steam Pros, Fernandina Beach"
   description="Katrina Bowser's promise: she does the work herself, the quoted price is the price you pay, no bait and switch, and you are 100% satisfied before she leaves. IICRC certified."
 >
-  <section class="block">
-    <div class="wrap">
-      <h1>My Promise to You</h1>
-      <img
-        src="/images/owner-with-dogs.jpg"
-        alt="Katrina Bowser, owner of The Steam Pros, on a couch with her four dogs"
-        style="width:100%;max-width:640px;height:320px;object-fit:cover;object-position:center 15%;border-radius:12px;margin:8px 0 18px;"
-      />
-      <div style="max-width:760px;">
-        <p style="font-size:17px;">
+  <section class="page-head">
+    <div class="wrap split promise-head">
+      <div>
+        <h1>My Promise to You</h1>
+        <p class="lead">
           My name is Katrina Bowser. I own The Steam Pros, and I do the cleaning myself. When you
           call, I answer. When the van pulls up, I get out. That has been true for over 20 years.
         </p>
-        <p>
-          What I quote is what you pay when I arrive. No bait and switch, ever. The cleaning
-          industry has a name for the other way of doing it, and customers have told me for years
-          how tired they are of it. The advertised price is the price.
-        </p>
-        <p>
-          You are 100% satisfied before I leave. If something is not right, I make it right. I am
-          IICRC certified, which means the work is done to the standard the carpet and fabric
-          makers themselves set.
-        </p>
-        <p>
-          We are pet spot and odor specialists, and your dog is welcome to supervise. Most of them
-          do.
-        </p>
       </div>
-      <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:14px;">
-        <a class="btn btn-red" href={BUSINESS.bookingUrl} target="_blank" rel="noopener">Book Online</a>
-        <a class="btn btn-outline" href={`tel:${BUSINESS.phoneTel}`}>Call {BUSINESS.phoneDisplay}</a>
-      </div>
+      <Photo
+        src={dogsImg}
+        alt="Katrina Bowser, owner of The Steam Pros, on a couch with her four dogs"
+        sizes="(min-width: 1120px) 530px, (min-width: 861px) 46vw, 100vw"
+        class="photo promise-photo"
+        position="center 20%"
+        eager
+      />
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="promises-title">
+    <div class="wrap">
+      <h2 id="promises-title" class="sr-only">What I promise</h2>
+      <ol class="promises">
+        <li>
+          <h3>The quoted price is the price</h3>
+          <p>
+            What I quote is what you pay when I arrive. No bait and switch, ever. The cleaning
+            industry has a name for the other way of doing it, and customers have told me for years
+            how tired they are of it. The advertised price is the price.
+          </p>
+        </li>
+        <li>
+          <h3>100% satisfied before I leave</h3>
+          <p>
+            You are 100% satisfied before I leave. If something is not right, I make it right. I am
+            IICRC certified, which means the work is done to the standard the carpet and fabric
+            makers themselves set.
+          </p>
+        </li>
+        <li>
+          <h3>Pets welcome</h3>
+          <p>
+            We are pet spot and odor specialists, and your dog is welcome to supervise. Most of them
+            do.
+          </p>
+        </li>
+      </ol>
+      <CtaButtons />
     </div>
   </section>
 </Base>
+
+<style>
+  .promise-head { align-items: center; }
+  .page-head :global(.promise-photo) {
+    width: 100%; aspect-ratio: 4 / 3; box-shadow: 0 10px 26px rgba(10, 25, 50, 0.18);
+  }
+  .promises {
+    list-style: none; margin: 0; padding: 0; counter-reset: promise;
+    display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+  .promises li {
+    counter-increment: promise; border: 1px solid var(--line); border-top: 5px solid var(--red);
+    border-radius: var(--radius); padding: 22px 22px 8px; background: #fff;
+  }
+  .promises h3::before { content: counter(promise) '. '; color: var(--red); }
+</style>

@@ -1,14 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
-import { BUSINESS } from '../config';
+import CtaButtons from '../components/CtaButtons.astro';
+import Photo from '../components/Photo.astro';
+import upholsteryImg from '../assets/images/upholstery-cleaning.jpg';
+import carpetImg from '../assets/images/carpet-cleaning.jpg';
+import tileImg from '../assets/images/tile-cleaning.jpeg';
+import vanCatImg from '../assets/images/van-cat.jpg';
 
 // Work photos from Katrina's jobs. The before/after pairs from the photo
 // batches join this page as Angela confirms the pairings.
 const photos = [
-  { src: '/images/upholstery-cleaning.jpg', alt: 'Upholstery cleaning in progress' },
-  { src: '/images/carpet-cleaning.jpg', alt: 'Steam cleaning a carpet' },
-  { src: '/images/tile-cleaning.jpeg', alt: 'Kitchen tile after cleaning' },
-  { src: '/images/van-cat.jpg', alt: 'The Steam Pros van with a cat on the hood' },
+  { src: upholsteryImg, alt: 'Upholstery cleaning in progress: a sofa cushion with one half cleaned' },
+  { src: carpetImg, alt: 'Steam cleaning a carpet' },
+  { src: tileImg, alt: 'Kitchen tile after cleaning' },
+  { src: vanCatImg, alt: 'The Steam Pros van with a cat on the hood' },
 ];
 ---
 
@@ -16,24 +21,29 @@ const photos = [
   title="Before & After | The Steam Pros, Fernandina Beach"
   description="Photos from real Steam Pros jobs in Fernandina Beach and Amelia Island: upholstery, carpet, and tile and grout cleaning by the owner herself."
 >
-  <section class="block">
+  <section class="page-head">
     <div class="wrap">
       <h1>Before &amp; After</h1>
-      <p style="font-size:17px;max-width:760px;">
+      <p class="lead">
         Real work, from real jobs around Fernandina Beach and the island. More pairs go up as
         Katrina sends them.
       </p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;">
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2 class="sr-only">Photos</h2>
+      <ul class="gallery">
         {
-          photos.map((p) => (
-            <img src={p.src} alt={p.alt} style="width:100%;height:210px;object-fit:cover;border-radius:10px;" />
+          photos.map((p, i) => (
+            <li>
+              <Photo src={p.src} alt={p.alt} sizes="(min-width: 1120px) 260px, (min-width: 600px) 50vw, 100vw" class="photo" eager={i < 2} />
+            </li>
           ))
         }
-      </div>
-      <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:18px;">
-        <a class="btn btn-red" href={BUSINESS.bookingUrl} target="_blank" rel="noopener">Book Online</a>
-        <a class="btn btn-outline" href={`tel:${BUSINESS.phoneTel}`}>Call {BUSINESS.phoneDisplay}</a>
-      </div>
+      </ul>
+      <CtaButtons />
     </div>
   </section>
 </Base>

@@ -1,7 +1,11 @@
 ---
-// Base layout: sticky header with nav and Book Online button, footer,
-// sticky mobile Call/Book bar, and LocalBusiness schema on every page.
+// Base layout: header with nav and Book Online button, footer,
+// mobile Call/Book bar, and LocalBusiness schema on every page.
+// Accessibility: skip link, visible focus rings, a labelled menu button
+// that reports open/closed, new-tab warnings, and WCAG AA colour contrast.
+import { Image } from 'astro:assets';
 import { BUSINESS, SERVICES, ALL_AREAS } from '../config';
+import logo from '../assets/images/logo.png';
 
 interface Props {
   title: string;
@@ -36,17 +40,20 @@ const schema = {
   sameAs: [BUSINESS.facebookUrl, BUSINESS.yelpUrl],
 };
 
+// section: the URL prefix that keeps the item highlighted on its sub-pages.
 const nav = [
   { href: '/', label: 'Home' },
-  { href: '/services/upholstery-cleaning/', label: 'Services', menu: true },
+  { href: '/services/', label: 'Services', menu: true, section: '/services/' },
   { href: '/reviews/', label: 'Reviews' },
   { href: '/before-and-after/', label: 'Before & After' },
   { href: '/specials/', label: 'Specials' },
   { href: '/my-promise/', label: 'My Promise' },
-  { href: '/service-areas/', label: 'Service Areas' },
-  { href: '/blog/', label: 'Blog' },
+  { href: '/service-areas/', label: 'Service Areas', section: '/areas/' },
+  { href: '/blog/', label: 'Blog', section: '/blog/' },
   { href: '/contact/', label: 'Contact' },
 ];
+const isActive = (item: (typeof nav)[number]) =>
+  path === item.href || (item.section !== undefined && path.startsWith(item.section));
 ---
 
 <!doctype html>
@@ -56,150 +63,292 @@ const nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="icon" href="/favicon.png" type="image/png" />
-    <link rel="apple-touch-icon" href="/favicon.png" />
+    <meta name="theme-color" content="#12294d" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-    <style>
+    <style is:global>
       :root {
         --navy: #12294d;
         --navy-dark: #0d1f3a;
         --red: #c8102e;
+        --red-dark: #a00c24;
         --ink: #16283f;
-        --muted: #5a6a80;
-        --line: #d8dee6;
-        --wash: #f4f6f9;
+        --muted: #4f5f75;
+        --line: #d3dae4;
+        --wash: #f3f6fa;
+        --radius: 12px;
       }
       * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
       body {
         margin: 0;
-        font-family: 'Segoe UI', Arial, sans-serif;
+        font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+        font-size: 1.0625rem; /* 17px */
         color: var(--ink);
         background: #fff;
-        line-height: 1.55;
-        padding-bottom: 56px; /* room for the mobile bar */
+        line-height: 1.6;
+        padding-bottom: 64px; /* room for the mobile Call/Book bar */
       }
-      @media (min-width: 861px) { body { padding-bottom: 0; } }
-      h1, h2, h3 { color: var(--navy); line-height: 1.2; margin: 0 0 0.5em; }
+      img { max-width: 100%; height: auto; }
+
+      /* Type scale */
+      h1, h2, h3 { color: var(--navy); line-height: 1.2; margin: 0 0 0.5em; text-wrap: balance; }
+      h1 { font-size: clamp(1.9rem, 1.4rem + 2vw, 2.6rem); }
+      h2 { font-size: clamp(1.5rem, 1.25rem + 1vw, 1.9rem); }
+      h3 { font-size: 1.2rem; }
       p { margin: 0 0 1em; }
-      a { color: var(--navy); }
-      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+      a { color: var(--navy); text-underline-offset: 0.18em; }
+      a:hover { color: var(--red-dark); }
+      strong { color: var(--navy); }
+      .lead { font-size: 1.2rem; line-height: 1.55; color: #2a3a52; max-width: 62ch; }
+      .prose { max-width: 68ch; }
+      .prose p { margin-bottom: 1.1em; }
+      .muted { color: var(--muted); }
+      .small { font-size: 0.94rem; }
+
+      /* Screen-reader-only text and the skip link */
+      .sr-only {
+        position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+        overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+      }
+      .skip-link {
+        position: absolute; left: 12px; top: -100px; z-index: 100;
+        background: var(--navy); color: #fff; font-weight: 700;
+        padding: 12px 18px; border-radius: 8px; text-decoration: none;
+      }
+      .skip-link:focus { top: 12px; color: #fff; }
+      main:focus { outline: none; }
+
+      /* Focus: a navy ring with a white halo, visible on light and dark backgrounds */
+      :focus-visible {
+        outline: 3px solid var(--navy);
+        outline-offset: 2px;
+        box-shadow: 0 0 0 6px #fff;
+        border-radius: 4px;
+      }
+      .on-dark :focus-visible, nav.main :focus-visible, footer.site :focus-visible {
+        outline-color: #fff;
+        box-shadow: 0 0 0 6px var(--navy-dark);
+      }
+
+      /* Layout */
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+      .block { padding: 52px 0; }
+      .block.alt { background: var(--wash); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .block.alt + .block.alt { border-top: none; }
+      .section-head { margin-bottom: 24px; }
+      .section-head p { color: var(--muted); max-width: 62ch; margin: 0; }
+      .page-head { background: var(--wash); border-bottom: 1px solid var(--line); padding: 40px 0 34px; }
+      .page-head h1 { margin-bottom: 0.35em; }
+      .page-head .lead { margin: 0; }
+      .breadcrumb { font-size: 0.94rem; margin-bottom: 10px; color: var(--muted); }
+      .split { display: grid; gap: 32px; align-items: start; }
+      @media (min-width: 861px) { .split { grid-template-columns: 1fr 1fr; } }
+      .on-dark { background: var(--navy); color: #fff; }
+      .on-dark h2, .on-dark h3, .on-dark strong { color: #fff; }
+      .on-dark a { color: #fff; }
+
+      /* Buttons: at least 48px tall for easy tapping */
       .btn {
-        display: inline-block; font-weight: 700; text-decoration: none;
-        padding: 10px 18px; border-radius: 8px; font-size: 15px;
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 48px; padding: 10px 22px; border-radius: 10px;
+        font-weight: 700; font-size: 1rem; line-height: 1.2; text-decoration: none;
+        border: 2px solid transparent; cursor: pointer; font-family: inherit;
       }
       .btn-red { background: var(--red); color: #fff; }
-      .btn-outline { border: 2px solid var(--navy); color: var(--navy); padding: 8px 16px; }
-      /* Header: sticky, Book Online always at the top */
-      header.site {
-        position: sticky; top: 0; z-index: 50;
-        background: #fff; color: var(--ink);
-        box-shadow: 0 2px 10px rgba(10, 25, 50, 0.25);
+      .btn-red:hover { background: var(--red-dark); color: #fff; }
+      .btn-outline { border-color: var(--navy); color: var(--navy); background: #fff; }
+      .btn-outline:hover { background: var(--navy); color: #fff; }
+      .btn-outline-light { border-color: #fff; color: #fff; background: transparent; }
+      .btn-outline-light:hover { background: #fff; color: var(--navy); }
+      .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+
+      /* Cards */
+      .card-grid {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 16px; margin: 0; padding: 0; list-style: none;
+      }
+      .card {
+        display: flex; flex-direction: column; height: 100%;
+        border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 20px 18px;
+        background: #fff; color: var(--ink); text-decoration: none;
+      }
+      a.card:hover { border-color: var(--navy); box-shadow: 0 6px 18px rgba(18, 41, 77, 0.12); color: var(--ink); }
+      .card-title { font-size: 1.15rem; color: var(--navy); margin: 0 0 6px; line-height: 1.3; }
+      a.card .card-title::after { content: ' →'; color: var(--red); }
+      .card p { font-size: 1rem; color: var(--muted); margin: 0; }
+      .card .tag { align-self: flex-start; }
+      .tag {
+        display: inline-block; margin-top: 12px; background: var(--navy); color: #fff;
+        font-size: 0.8rem; font-weight: 700; padding: 5px 11px; border-radius: 20px;
+        letter-spacing: 0.3px; line-height: 1.35;
+      }
+      .offer-strip {
+        background: var(--red); color: #fff; font-weight: 700; font-size: 1.05rem;
+        padding: 14px 18px; border-radius: var(--radius); margin: 24px 0 0;
+      }
+
+      /* Reviews */
+      .stars { color: var(--red); letter-spacing: 2px; font-size: 1.05rem; }
+      .quote-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+      .quote-card {
+        margin: 0; background: #fff; border: 1px solid var(--line); border-left: 5px solid var(--red);
+        border-radius: var(--radius); padding: 18px 20px;
+      }
+      .quote-card blockquote { margin: 8px 0 10px; }
+      .quote-card blockquote p { margin: 0; }
+      .quote-card figcaption { color: var(--muted); font-size: 0.94rem; font-weight: 600; }
+
+      /* Photos */
+      .photo { display: block; width: 100%; object-fit: cover; border-radius: var(--radius); }
+      .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+      .gallery img { aspect-ratio: 4 / 3; }
+
+      /* Lists of places */
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+      .chips li { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 5px 13px; font-size: 0.97rem; }
+
+      /* FAQ */
+      .faq { border-top: 1px solid var(--line); padding: 18px 0; }
+      .faq:last-child { border-bottom: 1px solid var(--line); }
+      .faq h3 { font-size: 1.1rem; margin-bottom: 6px; }
+      .faq p { color: #2a3a52; margin: 0; }
+
+      /* Notes and callouts */
+      .callout { background: var(--wash); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
+
+      /* Forms */
+      .field { display: block; margin-bottom: 18px; font-weight: 700; color: var(--navy); }
+      .field .hint { font-weight: 400; color: var(--muted); }
+      .field input, .field textarea {
+        display: block; width: 100%; margin-top: 6px; padding: 12px; font: inherit; color: var(--ink);
+        border: 2px solid #8796ab; border-radius: 8px; background: #fff;
+      }
+      .field input:focus-visible, .field textarea:focus-visible { border-color: var(--navy); }
+    </style>
+    <style>
+      /* Header. Sticky only on large screens, so it never covers the page on
+         phones or when zoomed in. The mobile bar keeps Call/Book in reach. */
+      header.site { background: #fff; color: var(--ink); box-shadow: 0 2px 10px rgba(10, 25, 50, 0.18); }
+      @media (min-width: 861px) and (min-height: 640px) {
+        header.site { position: sticky; top: 0; z-index: 50; }
+        :global(html) { scroll-padding-top: 150px; }
       }
       .topbar {
         display: flex; justify-content: space-between; align-items: center;
         gap: 12px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px;
       }
-      .brand { display: block; text-decoration: none; }
+      .brand { display: block; text-decoration: none; border-radius: 6px; }
       .brand img { display: block; height: 62px; width: auto; }
-      .top-actions { display: flex; gap: 12px; align-items: center; }
-      .top-actions .phone { font-weight: 700; color: var(--navy); text-decoration: none; font-size: 24px; letter-spacing: 0.5px; }
-      @media (max-width: 480px) { .top-actions .phone { font-size: 19px; } }
+      @media (max-width: 380px) { .brand img { height: 52px; } }
+      .top-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+      .top-actions .phone {
+        font-weight: 700; color: var(--navy); text-decoration: none; font-size: 1.5rem;
+        letter-spacing: 0.5px; padding: 4px 2px;
+      }
+      .top-actions .phone:hover { color: var(--red-dark); }
+      @media (max-width: 480px) {
+        .top-actions .phone { font-size: 1.2rem; }
+        .top-actions { gap: 10px; }
+      }
+      .menu-btn {
+        display: none; background: #fff; border: 2px solid var(--navy); color: var(--navy);
+        border-radius: 10px; min-height: 48px; padding: 8px 14px; font: inherit; font-size: 1rem; font-weight: 700;
+        cursor: pointer;
+      }
+      .menu-btn[aria-expanded='true'] { background: var(--navy); color: #fff; }
+
       nav.main { background: var(--navy); }
       nav.main .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-      .locale { font-size: 11px; color: #bcd0ee; letter-spacing: 2px; white-space: nowrap; }
-      nav.main ul {
-        list-style: none; margin: 0; padding: 0;
-        display: flex; flex-wrap: wrap; gap: 2px;
-      }
+      nav.main ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px; }
       nav.main li { position: relative; }
       nav.main a {
-        display: block; padding: 10px 12px; color: #d7e2f2;
-        text-decoration: none; font-size: 14px;
+        display: flex; align-items: center; min-height: 46px; padding: 8px 12px;
+        color: #e3ebf6; text-decoration: none; font-size: 1rem;
       }
-      nav.main a:hover { color: #fff; }
-      nav.main a[aria-current='page'] { color: #fff; font-weight: 700; box-shadow: inset 0 -3px 0 var(--red); }
-      .dropdown {
-        display: none; position: absolute; left: 0; top: 100%;
-        background: #fff; min-width: 240px; border-radius: 0 0 10px 10px;
-        box-shadow: 0 12px 28px rgba(10, 25, 50, 0.3); overflow: hidden;
+      nav.main a:hover { color: #fff; text-decoration: underline; }
+      nav.main a.active { color: #fff; font-weight: 700; box-shadow: inset 0 -4px 0 var(--red); }
+      .locale { font-size: 0.8rem; color: #c9d8ee; letter-spacing: 2px; white-space: nowrap; }
+
+      nav.main ul.dropdown {
+        display: none; flex-direction: column; gap: 0; position: absolute; left: 0; top: 100%; z-index: 60;
+        background: #fff; min-width: 270px; border-radius: 0 0 10px 10px; padding: 6px 0;
+        box-shadow: 0 12px 28px rgba(10, 25, 50, 0.3); list-style: none; margin: 0;
       }
-      .dropdown a { color: var(--navy); padding: 11px 16px; border-top: 1px solid var(--line); }
-      .dropdown a:first-child { border-top: none; }
-      .dropdown a:hover { background: var(--wash); color: var(--navy); }
-      li.has-menu:hover .dropdown, li.has-menu:focus-within .dropdown { display: block; }
-      .menu-btn {
-        display: none; background: none; border: 1px solid var(--navy); color: var(--navy);
-        border-radius: 8px; padding: 8px 12px; font-size: 14px; font-weight: 700;
-      }
+      nav.main .dropdown a { color: var(--navy); padding: 10px 16px; border-top: 1px solid var(--line); }
+      nav.main .dropdown li:first-child a { border-top: none; }
+      nav.main .dropdown a:hover { background: var(--wash); }
+      nav.main .dropdown :focus-visible { outline-color: var(--navy); box-shadow: none; outline-offset: -3px; }
+      nav.main li.has-menu:hover ul.dropdown, nav.main li.has-menu:focus-within ul.dropdown { display: flex; }
+      nav.main li.has-menu.closed ul.dropdown { display: none; }
+
       @media (max-width: 860px) {
         .menu-btn { display: block; }
+        .top-actions .btn-red { display: none; } /* the bottom bar has Book Online */
         nav.main { display: none; }
         nav.main.open { display: block; }
+        nav.main .wrap { flex-direction: column; align-items: stretch; gap: 0; padding: 0; }
         nav.main ul { flex-direction: column; }
-        nav.main .wrap { flex-direction: column; align-items: stretch; gap: 0; }
-        .locale { padding: 12px; border-top: 1px solid #2c4a75; }
-        .dropdown { position: static; display: block; box-shadow: none; background: var(--navy-dark); border-radius: 0; }
-        .dropdown a { color: #d7e2f2; border-top: 1px solid #2c4a75; padding-left: 28px; }
+        nav.main a { padding: 10px 20px; border-top: 1px solid #2c4a75; }
+        nav.main ul.dropdown, nav.main li.has-menu.closed ul.dropdown {
+          position: static; display: flex; box-shadow: none; background: var(--navy-dark);
+          border-radius: 0; padding: 0; min-width: 0;
+        }
+        nav.main .dropdown a { color: #e3ebf6; border-top: 1px solid #2c4a75; padding-left: 36px; }
+        nav.main .dropdown a:hover { background: transparent; }
+        nav.main .dropdown :focus-visible { outline-color: #fff; }
+        .locale { padding: 14px 20px; border-top: 1px solid #2c4a75; }
       }
+
       /* Footer */
-      footer.site { background: var(--navy-dark); color: #c9d6ea; margin-top: 48px; }
+      footer.site { background: var(--navy-dark); color: #d3deee; }
       footer.site .cols {
         display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 24px; padding: 34px 0 10px;
+        gap: 28px; padding: 44px 0 16px;
       }
-      footer.site h3 { color: #fff; font-size: 15px; }
-      footer.site a { color: #c9d6ea; }
+      footer.site h2 { color: #fff; font-size: 1.05rem; margin-bottom: 10px; letter-spacing: 0.3px; }
+      footer.site a { color: #fff; }
       footer.site ul { list-style: none; margin: 0; padding: 0; }
-      footer.site li { margin-bottom: 6px; font-size: 14px; }
-      .fineprint { border-top: 1px solid #2c4a75; padding: 14px 0 20px; font-size: 12.5px; color: #8fa5c4; }
-      /* Sticky mobile bar */
+      footer.site li { margin-bottom: 8px; font-size: 0.97rem; }
+      .fineprint { border-top: 1px solid #2c4a75; padding: 16px 0 22px; font-size: 0.9rem; color: #b5c6de; }
+
+      /* Mobile Call/Book bar */
       .mobile-bar {
         position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
         display: flex; border-top: 2px solid var(--navy); background: #fff;
       }
       .mobile-bar a {
-        flex: 1; text-align: center; padding: 13px; font-weight: 800;
-        text-decoration: none; font-size: 15px; color: var(--navy);
+        flex: 1; display: flex; align-items: center; justify-content: center; min-height: 56px;
+        font-weight: 800; text-decoration: none; font-size: 1.05rem; color: var(--navy);
       }
       .mobile-bar a.book { background: var(--red); color: #fff; }
-      @media (min-width: 861px) { .mobile-bar { display: none; } }
-      /* Shared blocks */
-      .offer-strip {
-        background: var(--red); color: #fff; text-align: center;
-        padding: 11px 14px; font-weight: 700; border-radius: 10px; margin: 16px 0;
+      .mobile-bar a:focus-visible { outline-offset: -5px; box-shadow: none; }
+      .mobile-bar a.book:focus-visible { outline-color: #fff; }
+      @media (min-width: 861px) {
+        .mobile-bar { display: none; }
+        :global(body) { padding-bottom: 0; }
       }
-      .card-grid {
-        display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-        gap: 12px; margin: 14px 0;
-      }
-      .card {
-        border: 1px solid var(--line); border-radius: 10px; padding: 14px;
-        text-decoration: none; color: var(--ink); display: block; background: #fff;
-      }
-      .card:hover { border-color: var(--navy); }
-      .card h3 { font-size: 16px; margin-bottom: 4px; }
-      .card p { font-size: 13.5px; color: var(--muted); margin: 0; }
-      .tag {
-        display: inline-block; margin-top: 8px; background: var(--navy); color: #fff;
-        font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 20px;
-        letter-spacing: 0.5px;
-      }
-      section.block { padding: 26px 0 6px; }
-      .faq { border-top: 1px solid var(--line); padding: 12px 0; }
-      .faq h3 { font-size: 15.5px; }
-      .faq p { color: var(--muted); margin: 0; font-size: 14.5px; }
     </style>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
     <header class="site">
       <div class="wrap topbar">
         <a class="brand" href="/">
-          <img src="/images/logo.png" alt="The Steam Pros" width="426" height="201" />
+          <Image src={logo} alt="The Steam Pros home" height={62} densities={[1, 2, 3]} format="webp" loading="eager" />
         </a>
         <div class="top-actions">
-          <a class="phone" href={`tel:${BUSINESS.phoneTel}`}>{BUSINESS.phoneDisplay}</a>
-          <a class="btn btn-red" href={BUSINESS.bookingUrl} target="_blank" rel="noopener">Book Online</a>
-          <button class="menu-btn" id="menuBtn" aria-label="Open menu">Menu</button>
+          <a class="phone" href={`tel:${BUSINESS.phoneTel}`}>
+            <span class="sr-only">Call </span>{BUSINESS.phoneDisplay}
+          </a>
+          <a class="btn btn-red" href={BUSINESS.bookingUrl} target="_blank" rel="noopener">
+            Book Online<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+          <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav">
+            Menu
+          </button>
         </div>
       </div>
       <nav class="main" id="mainNav" aria-label="Main">
@@ -208,26 +357,37 @@ const nav = [
             {
               nav.map((item) => (
                 <li class={item.menu ? 'has-menu' : undefined}>
-                  <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>
+                  <a
+                    href={item.href}
+                    class={isActive(item) ? 'active' : undefined}
+                    aria-current={path === item.href ? 'page' : undefined}
+                  >
                     {item.label}
                   </a>
                   {item.menu && (
-                    <div class="dropdown">
+                    <ul class="dropdown">
                       {SERVICES.map((s) => (
-                        <a href={`/services/${s.slug}/`}>{s.name}</a>
+                        <li>
+                          <a
+                            href={`/services/${s.slug}/`}
+                            aria-current={path === `/services/${s.slug}/` ? 'page' : undefined}
+                          >
+                            {s.name}
+                          </a>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   )}
                 </li>
               ))
             }
           </ul>
-          <div class="locale">FERNANDINA BEACH, FLORIDA</div>
+          <p class="locale" style="margin:0;">FERNANDINA BEACH, FLORIDA</p>
         </div>
       </nav>
     </header>
 
-    <main>
+    <main id="main" tabindex="-1">
       <slot />
     </main>
 
@@ -235,7 +395,7 @@ const nav = [
       <div class="wrap">
         <div class="cols">
           <div>
-            <h3>The Steam Pros</h3>
+            <h2>The Steam Pros</h2>
             <ul>
               <li>Local and woman owned. The owner does the cleaning herself.</li>
               <li>IICRC certified. In business over 20 years.</li>
@@ -243,42 +403,70 @@ const nav = [
             </ul>
           </div>
           <div>
-            <h3>Contact</h3>
+            <h2>Contact</h2>
             <ul>
-              <li>{BUSINESS.street}<br />{BUSINESS.city}, {BUSINESS.state} {BUSINESS.zip}</li>
+              <li><address style="font-style:normal;">{BUSINESS.street}<br />{BUSINESS.city}, {BUSINESS.state} {BUSINESS.zip}</address></li>
               <li><a href={`tel:${BUSINESS.phoneTel}`}>{BUSINESS.phoneDisplay}</a></li>
               <li><a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a></li>
             </ul>
           </div>
           <div>
-            <h3>Hours</h3>
+            <h2>Hours</h2>
             <ul>
               {BUSINESS.hours.map((h) => <li>{h.days}: {h.time}</li>)}
             </ul>
           </div>
-          <div>
-            <h3>Services</h3>
+          <nav aria-label="Services">
+            <h2>Services</h2>
             <ul>
               {SERVICES.map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}
             </ul>
-          </div>
+          </nav>
         </div>
-        <div class="fineprint">
+        <p class="fineprint" style="margin:0;">
           Serving {ALL_AREAS.slice(0, 8).join(', ')}, and more. See the full
-          <a href="/service-areas/"> service areas</a> list. © {new Date().getFullYear()} The Steam Pros.
-        </div>
+          <a href="/service-areas/">service areas</a> list. © {new Date().getFullYear()} The Steam Pros.
+        </p>
       </div>
     </footer>
 
-    <div class="mobile-bar">
+    <nav class="mobile-bar" aria-label="Call or book">
       <a href={`tel:${BUSINESS.phoneTel}`}>Call Now</a>
-      <a class="book" href={BUSINESS.bookingUrl} target="_blank" rel="noopener">Book Online</a>
-    </div>
+      <a class="book" href={BUSINESS.bookingUrl} target="_blank" rel="noopener">
+        Book Online<span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    </nav>
 
     <script>
+      // Mobile menu: toggle open/closed and report the state to screen readers.
       const btn = document.getElementById('menuBtn');
       const navEl = document.getElementById('mainNav');
-      btn?.addEventListener('click', () => navEl?.classList.toggle('open'));
+      btn?.addEventListener('click', () => {
+        const open = navEl?.classList.toggle('open') ?? false;
+        btn.setAttribute('aria-expanded', String(open));
+      });
+
+      // Services dropdown: Escape closes it (and closes the mobile menu),
+      // returning focus to the button that opened it.
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        const menu = document.querySelector<HTMLElement>('li.has-menu');
+        if (menu && menu.matches(':hover, :focus-within')) {
+          menu.classList.add('closed');
+          menu.querySelector<HTMLElement>('a')?.focus();
+        }
+        if (navEl?.classList.contains('open')) {
+          navEl.classList.remove('open');
+          btn?.setAttribute('aria-expanded', 'false');
+          btn?.focus();
+        }
+      });
+      document.querySelectorAll('li.has-menu').forEach((li) => {
+        li.addEventListener('mouseleave', () => li.classList.remove('closed'));
+        li.addEventListener('focusout', (e) => {
+          if (!li.contains((e as FocusEvent).relatedTarget as Node)) li.classList.remove('closed');
+        });
+      });
     </script>
   </body>
 </html>

@@ -1,0 +1,42 @@
+---
+// Services overview: the "Services" menu item lands here.
+import Base from '../../layouts/Base.astro';
+import CtaButtons from '../../components/CtaButtons.astro';
+import { SERVICES } from '../../config';
+---
+
+<Base
+  title="Services | The Steam Pros, Fernandina Beach"
+  description="Upholstery, carpet, tile and grout, area rug, pet odor, leather, mattress, and commercial cleaning in Fernandina Beach and Amelia Island, done by the owner herself. IICRC certified."
+>
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Services</h1>
+      <p class="lead">
+        Upholstery, carpet, and tile cleaning in Fernandina Beach. Katrina answers the phone,
+        shows up at your door, and does the work. IICRC certified.
+      </p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2 class="sr-only">All services</h2>
+      <ul class="card-grid">
+        {
+          SERVICES.map((s) => (
+            <li>
+              <a class="card" href={`/services/${s.slug}/`}>
+                <h3 class="card-title">{s.name}</h3>
+                <p>{s.card}</p>
+                {s.offer && <span class="tag">{s.offer}</span>}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="offer-strip">10% off your service right now, on every service above</p>
+      <CtaButtons />
+    </div>
+  </section>
+</Base>

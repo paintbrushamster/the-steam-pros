@@ -1,3 +1,10 @@
+import type { ImageMetadata } from 'astro';
+import upholsteryImg from './assets/images/upholstery-cleaning.jpg';
+import carpetImg from './assets/images/carpet-cleaning.jpg';
+import tileImg from './assets/images/tile-cleaning.jpeg';
+import dogsImg from './assets/images/owner-with-dogs.jpg';
+import vanSunsetImg from './assets/images/owner-van-sunset.jpg';
+
 // The Steam Pros - single source of truth for business facts.
 // Every page, the schema markup, and the footer read from here.
 // Change a fact once, here, and it changes everywhere.
@@ -74,12 +81,11 @@ export interface Service {
   intro: string; // first paragraph, plain facts an AI can quote
   body: string[]; // supporting paragraphs
   faqs: { q: string; a: string }[];
-  image: string; // photo path under /images/
+  image: ImageMetadata; // photo in src/assets/images
   imageAlt: string;
   imagePosition?: string; // CSS object-position for the page photo crop
 }
 
-const IMG = '/images/';
 
 export const SERVICES: Service[] = [
   {
@@ -108,8 +114,8 @@ export const SERVICES: Service[] = [
         a: 'Most pieces are dry in a few hours. Fans and air conditioning speed it up.',
       },
     ],
-    image: IMG + 'upholstery-cleaning.jpg',
-    imageAlt: 'Upholstery being steam cleaned by The Steam Pros',
+    image: upholsteryImg,
+    imageAlt: 'A sofa cushion half cleaned by The Steam Pros, the clean side next to the dirty side',
   },
   {
     slug: 'carpet-cleaning',
@@ -137,7 +143,7 @@ export const SERVICES: Service[] = [
         a: 'Light pieces, yes. Katrina will talk through anything large or fragile when you book.',
       },
     ],
-    image: IMG + 'carpet-cleaning.jpg',
+    image: carpetImg,
     imageAlt: 'Carpet being steam cleaned by The Steam Pros',
   },
   {
@@ -166,7 +172,7 @@ export const SERVICES: Service[] = [
         a: 'Tile showers and bathroom floors are part of the service. The free bathroom offer usually starts there.',
       },
     ],
-    image: IMG + 'tile-cleaning.jpeg',
+    image: tileImg,
     imageAlt: 'Kitchen tile cleaned by The Steam Pros',
   },
   {
@@ -189,7 +195,7 @@ export const SERVICES: Service[] = [
         a: 'Most do, and odor treatment is part of the job where the rug needs it. Katrina will tell you straight if a spot has set for good.',
       },
     ],
-    image: IMG + 'carpet-cleaning.jpg',
+    image: carpetImg,
     imageAlt: 'Rug and carpet steam cleaning by The Steam Pros',
   },
   {
@@ -212,7 +218,7 @@ export const SERVICES: Service[] = [
         a: 'Yes, once the carpet is dry. Katrina will tell you how long to keep paws off a treated room.',
       },
     ],
-    image: IMG + 'owner-with-dogs.jpg',
+    image: dogsImg,
     imageAlt: 'Katrina Bowser of The Steam Pros on a couch with her four dogs',
     imagePosition: 'center 15%',
   },
@@ -236,7 +242,7 @@ export const SERVICES: Service[] = [
         a: 'Yes: offices, churches, and small businesses across the area, including low moisture carpet cleaning.',
       },
     ],
-    image: IMG + 'owner-van-sunset.jpg',
+    image: vanSunsetImg,
     imageAlt: 'Katrina Bowser of The Steam Pros at her cleaning van',
     imagePosition: 'center 35%',
   },

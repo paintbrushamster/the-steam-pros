@@ -2,108 +2,175 @@
 // Home page. Order set by Angela 2026-12-04: Katrina's photo as the header
 // photo, lead with local and woman owned, her quote next, then services.
 import Base from '../layouts/Base.astro';
+import CtaButtons from '../components/CtaButtons.astro';
+import Photo from '../components/Photo.astro';
+import Stars from '../components/Stars.astro';
 import { BUSINESS, SERVICES } from '../config';
+import heroImg from '../assets/images/owner-van-sunset.jpg';
+import upholsteryImg from '../assets/images/upholstery-cleaning.jpg';
+import carpetImg from '../assets/images/carpet-cleaning.jpg';
+import tileImg from '../assets/images/tile-cleaning.jpeg';
 
-const HERO_IMG = '/images/owner-van-sunset.jpg';
+const work = [
+  { src: upholsteryImg, alt: 'Upholstery cleaning in progress: a sofa cushion with one half cleaned' },
+  { src: carpetImg, alt: 'Steam cleaning a carpet' },
+  { src: tileImg, alt: 'Cleaned kitchen tile' },
+];
 ---
 
 <Base
   title="The Steam Pros | Upholstery, Carpet & Tile Cleaning in Fernandina Beach"
   description="Local and woman owned cleaning in Fernandina Beach and Amelia Island. The owner does the cleaning herself. Upholstery, carpet, tile and grout, rugs, and pet odor. IICRC certified. Call 904-763-9993."
 >
-  <section style="position:relative;">
-    <img
-      src={HERO_IMG}
+  <section class="hero" aria-labelledby="hero-title">
+    <Photo
+      src={heroImg}
       alt="Katrina Bowser, owner of The Steam Pros, at her cleaning van"
-      style="width:100%;height:430px;object-fit:cover;object-position:center 30%;display:block;"
+      sizes="(max-width: 420px) 420px, 100vw"
+      class="hero-img"
+      position="58% 30%"
+      eager
     />
-    <div class="wrap" style="position:relative;">
-      <div
-        style="background:#fff;border-radius:12px;padding:22px 24px;max-width:520px;box-shadow:0 10px 28px rgba(10,25,50,.28);margin-top:-120px;position:relative;"
-      >
-        <span class="tag" style="font-size:11px;padding:5px 11px;">LOCAL &amp; WOMAN OWNED</span>
-        <h1 style="font-size:30px;margin-top:10px;">The owner does the cleaning herself.</h1>
-        <p style="color:#3c4c61;">
+    <div class="wrap">
+      <div class="hero-card">
+        <p class="tag hero-tag">LOCAL &amp; WOMAN OWNED</p>
+        <h1 id="hero-title">The owner does the cleaning herself.</h1>
+        <p class="hero-text">
           Upholstery, carpet, and tile cleaning in Fernandina Beach. Katrina answers the phone,
           shows up at your door, and does the work. IICRC certified.
         </p>
-        <div style="display:flex;gap:9px;flex-wrap:wrap;">
-          <a class="btn btn-red" href={BUSINESS.bookingUrl} target="_blank" rel="noopener">Book Online</a>
-          <a class="btn btn-outline" href={`tel:${BUSINESS.phoneTel}`}>Call {BUSINESS.phoneDisplay}</a>
-        </div>
-        <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted);">
-          ★★★★★ {BUSINESS.googleRating} from {BUSINESS.googleReviewCount} Google reviews
+        <CtaButtons />
+        <p class="hero-rating">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          {BUSINESS.googleRating}<span class="sr-only"> stars</span> from {BUSINESS.googleReviewCount} Google reviews
         </p>
       </div>
     </div>
   </section>
 
-  <section style="background:var(--navy);color:#fff;margin-top:34px;">
-    <div class="wrap" style="padding:28px 18px;">
-      <p style="font-size:21px;font-weight:700;line-height:1.4;max-width:820px;">
-        “What I quote is what you pay when I arrive. No bait and switch, ever. And you are 100%
-        satisfied before I leave.”
-      </p>
-      <p style="color:#bcd0ee;margin:0;">Katrina Bowser, owner and operator</p>
-      <div style="margin-top:13px;display:flex;gap:8px;flex-wrap:wrap;">
-        <span style="border:1px solid #5f7ca6;border-radius:20px;padding:4px 11px;font-size:12px;">IICRC Certified</span>
-        <span style="border:1px solid #5f7ca6;border-radius:20px;padding:4px 11px;font-size:12px;">100% Satisfaction Guarantee</span>
-        <span style="border:1px solid #5f7ca6;border-radius:20px;padding:4px 11px;font-size:12px;">20+ Years in Business</span>
-      </div>
+  <section class="block on-dark promise" aria-label="Katrina's promise">
+    <div class="wrap">
+      <figure class="promise-quote">
+        <blockquote>
+          <p>
+            “What I quote is what you pay when I arrive. No bait and switch, ever. And you are 100%
+            satisfied before I leave.”
+          </p>
+        </blockquote>
+        <figcaption>Katrina Bowser, owner and operator</figcaption>
+      </figure>
+      <ul class="badges">
+        <li>IICRC Certified</li>
+        <li>100% Satisfaction Guarantee</li>
+        <li>20+ Years in Business</li>
+      </ul>
     </div>
   </section>
 
-  <section class="block" id="services">
+  <section class="block" id="services" aria-labelledby="services-title">
     <div class="wrap">
-      <h2>What we clean</h2>
-      <div class="card-grid">
+      <div class="section-head">
+        <h2 id="services-title">What we clean</h2>
+      </div>
+      <ul class="card-grid">
         {
           SERVICES.map((s) => (
-            <a class="card" href={`/services/${s.slug}/`}>
-              <h3>{s.name}</h3>
-              <p>{s.card}</p>
-              {s.offer && <span class="tag">{s.offer}</span>}
-            </a>
+            <li>
+              <a class="card" href={`/services/${s.slug}/`}>
+                <h3 class="card-title">{s.name}</h3>
+                <p>{s.card}</p>
+                {s.offer && <span class="tag">{s.offer}</span>}
+              </a>
+            </li>
           ))
         }
-      </div>
-      <div class="offer-strip">10% off your service right now, on every service above</div>
+      </ul>
+      <p class="offer-strip">10% off your service right now, on every service above</p>
     </div>
   </section>
 
-  <section class="block">
+  <section class="block alt" aria-labelledby="work-title">
     <div class="wrap">
-      <h2>Recent work</h2>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
-        <img src="/images/upholstery-cleaning.jpg" alt="Upholstery cleaning in progress" style="width:100%;height:170px;object-fit:cover;border-radius:10px;" />
-        <img src="/images/carpet-cleaning.jpg" alt="Steam cleaning a carpet" style="width:100%;height:170px;object-fit:cover;border-radius:10px;" />
-        <img src="/images/tile-cleaning.jpeg" alt="Cleaned kitchen tile" style="width:100%;height:170px;object-fit:cover;border-radius:10px;" />
+      <div class="section-head">
+        <h2 id="work-title">Recent work</h2>
       </div>
-      <p style="margin-top:12px;"><a href="/before-and-after/">See before and after photos</a></p>
+      <ul class="gallery">
+        {
+          work.map((w) => (
+            <li>
+              <Photo src={w.src} alt={w.alt} sizes="(min-width: 1120px) 360px, (min-width: 600px) 50vw, 100vw" class="photo" />
+            </li>
+          ))
+        }
+      </ul>
+      <p style="margin:20px 0 0;"><a href="/before-and-after/">See before and after photos</a></p>
     </div>
   </section>
 
-  <section class="block">
+  <section class="block" aria-labelledby="reviews-title">
     <div class="wrap">
-      <h2>What customers say</h2>
-      <div style="background:var(--wash);border-radius:10px;padding:16px 18px;margin-bottom:12px;">
-        <div style="color:var(--red);">★★★★★</div>
-        <p style="margin-top:5px;">
-          “In the past the advertised price was never what I ended up having to pay. That was not
-          the case here. He quoted me a price, and the grout looks brand new. I did not realize how
-          dirty it was.”
-        </p>
-        <p style="color:var(--muted);font-size:13px;margin:0;">Kathy S., mother of 4</p>
+      <div class="section-head">
+        <h2 id="reviews-title">What customers say</h2>
       </div>
-      <div style="background:var(--wash);border-radius:10px;padding:16px 18px;">
-        <div style="color:var(--red);">★★★★★</div>
-        <p style="margin-top:5px;">
-          “I have been a Realtor for over 25 years. I knew I could count on them, sometimes at the
-          last moment, to get my listings cleaned, at prices that were fair and done well.”
-        </p>
-        <p style="color:var(--muted);font-size:13px;margin:0;">Theresa Wolken, Realtor</p>
+      <div class="quote-grid">
+        <figure class="quote-card">
+          <Stars />
+          <blockquote>
+            <p>
+              “In the past the advertised price was never what I ended up having to pay. That was
+              not the case here. He quoted me a price, and the grout looks brand new. I did not
+              realize how dirty it was.”
+            </p>
+          </blockquote>
+          <figcaption>Kathy S., mother of 4</figcaption>
+        </figure>
+        <figure class="quote-card">
+          <Stars />
+          <blockquote>
+            <p>
+              “I have been a Realtor for over 25 years. I knew I could count on them, sometimes at
+              the last moment, to get my listings cleaned, at prices that were fair and done well.”
+            </p>
+          </blockquote>
+          <figcaption>Theresa Wolken, Realtor</figcaption>
+        </figure>
       </div>
-      <p style="margin-top:12px;"><a href="/reviews/">Read more reviews</a></p>
+      <p style="margin:20px 0 0;"><a href="/reviews/">Read more reviews</a></p>
+    </div>
+  </section>
+
+  <section class="block on-dark" aria-labelledby="book-title">
+    <div class="wrap">
+      <h2 id="book-title">Ready to book?</h2>
+      <p class="lead" style="color:#e3ebf6;">Pick a time online, or call and Katrina will answer.</p>
+      <CtaButtons light />
     </div>
   </section>
 </Base>
+
+<style>
+  .hero { position: relative; }
+  .hero :global(.hero-img) {
+    display: block; width: 100%; height: clamp(280px, 44vw, 560px); object-fit: cover;
+  }
+  .hero-card {
+    position: relative; margin-top: -90px; max-width: 560px;
+    background: #fff; border-radius: 14px; padding: 26px 26px 22px;
+    box-shadow: 0 12px 32px rgba(10, 25, 50, 0.28);
+  }
+  @media (min-width: 861px) { .hero-card { margin-top: -170px; padding: 30px 32px 26px; } }
+  @media (max-width: 480px) { .hero-card { margin-top: -50px; padding: 22px 18px 18px; } }
+  .hero-tag { margin: 0 0 12px; }
+  .hero-card h1 { margin-bottom: 12px; }
+  .hero-text { font-size: 1.1rem; color: #2a3a52; }
+  .hero-card :global(.cta-row) { margin-top: 18px; }
+  .hero-rating { margin: 16px 0 0; color: var(--muted); font-size: 0.97rem; }
+
+  .promise { margin-top: 52px; }
+  .promise-quote { margin: 0; max-width: 820px; }
+  .promise-quote blockquote { margin: 0; }
+  .promise-quote p { font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.6rem); font-weight: 700; line-height: 1.4; margin: 0 0 12px; }
+  .promise-quote figcaption { color: #c9d8ee; }
+  .badges { list-style: none; margin: 20px 0 0; padding: 0; display: flex; gap: 10px; flex-wrap: wrap; }
+  .badges li { border: 1px solid #7f9cc4; border-radius: 20px; padding: 6px 14px; font-size: 0.94rem; font-weight: 600; }
+</style>

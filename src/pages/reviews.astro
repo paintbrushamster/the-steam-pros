@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import CtaButtons from '../components/CtaButtons.astro';
+import Stars from '../components/Stars.astro';
 import { BUSINESS } from '../config';
 import { TESTIMONIALS } from '../data/testimonials';
 ---
@@ -8,28 +10,35 @@ import { TESTIMONIALS } from '../data/testimonials';
   title="Reviews | The Steam Pros, Fernandina Beach"
   description="The Steam Pros holds 4.9 stars from 100 Google reviews in Fernandina Beach. Read what customers say about upholstery, carpet, and tile cleaning by the owner herself."
 >
-  <section class="block">
+  <section class="page-head">
     <div class="wrap">
       <h1>Reviews</h1>
-      <p style="font-size:17px;max-width:760px;">
+      <p class="lead">
         The Steam Pros holds {BUSINESS.googleRating} stars from {BUSINESS.googleReviewCount} Google
         reviews. Katrina reads every one of them. Leave yours on
-        <a href={BUSINESS.yelpUrl} target="_blank" rel="noopener"> Yelp</a> or Google after your clean,
-        and if you name your town in it, you help the next neighbor find her.
+        <a href={BUSINESS.yelpUrl} target="_blank" rel="noopener">Yelp<span class="sr-only"> (opens in a new tab)</span></a>
+        or Google after your clean, and if you name your town in it, you help the next neighbor find her.
       </p>
-      {
-        TESTIMONIALS.map((r) => (
-          <div style="background:var(--wash);border-radius:10px;padding:16px 18px;margin-bottom:12px;max-width:820px;">
-            <div style="color:var(--red);">★★★★★</div>
-            <p style="margin-top:5px;">“{r.quote}”</p>
-            <p style="color:var(--muted);font-size:13px;margin:0;">{r.name} · {r.date}</p>
-          </div>
-        ))
-      }
-      <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:18px;">
-        <a class="btn btn-red" href={BUSINESS.bookingUrl} target="_blank" rel="noopener">Book Online</a>
-        <a class="btn btn-outline" href={`tel:${BUSINESS.phoneTel}`}>Call {BUSINESS.phoneDisplay}</a>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2 class="sr-only">Customer reviews</h2>
+      <div class="quote-grid">
+        {
+          TESTIMONIALS.map((r) => (
+            <figure class="quote-card">
+              <Stars />
+              <blockquote>
+                <p>“{r.quote}”</p>
+              </blockquote>
+              <figcaption>{r.name} · {r.date}</figcaption>
+            </figure>
+          ))
+        }
       </div>
+      <CtaButtons />
     </div>
   </section>
 </Base>

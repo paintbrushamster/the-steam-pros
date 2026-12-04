@@ -1,7 +1,7 @@
 ---
 // One page per blog post, generated from POSTS in data/posts.ts.
 import Base from '../../layouts/Base.astro';
-import { BUSINESS } from '../../config';
+import CtaButtons from '../../components/CtaButtons.astro';
 import { POSTS, type Post } from '../../data/posts';
 
 export function getStaticPaths() {
@@ -14,22 +14,43 @@ const excerpt = post.paras[0]?.slice(0, 155) ?? post.title;
 ---
 
 <Base title={`${post.title} | The Steam Pros`} description={excerpt}>
-  <section class="block">
-    <div class="wrap" style="max-width:780px;">
-      <p style="color:var(--muted);font-size:13.5px;"><a href="/blog/">Blog</a> · {post.date}</p>
-      <h1>{post.title}</h1>
-      {post.paras.map((para) => <p>{para}</p>)}
-      <div style="background:var(--wash);border-radius:10px;padding:16px 18px;margin-top:22px;">
-        <p style="margin:0 0 10px;">
-          <strong>Need it done for you?</strong> The Steam Pros cleans upholstery, carpet, and tile
-          across Fernandina Beach, Amelia Island, Yulee, and the Beaches. The owner does the work
-          herself, and the price quoted is the price paid.
-        </p>
-        <div style="display:flex;gap:9px;flex-wrap:wrap;">
-          <a class="btn btn-red" href={BUSINESS.bookingUrl} target="_blank" rel="noopener">Book Online</a>
-          <a class="btn btn-outline" href={`tel:${BUSINESS.phoneTel}`}>Call {BUSINESS.phoneDisplay}</a>
+  <article>
+    <header class="page-head">
+      <div class="wrap">
+        <div class="prose">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/blog/">Blog</a> <span aria-hidden="true">·</span> {post.date}
+          </nav>
+          <h1>{post.title}</h1>
+        </div>
+      </div>
+    </header>
+
+    <div class="block">
+      <div class="wrap">
+        <div class="prose post-body">
+          {post.paras.map((para) => <p>{para}</p>)}
         </div>
       </div>
     </div>
-  </section>
+  </article>
+
+  <aside class="block alt" aria-labelledby="need-title">
+    <div class="wrap">
+      <div class="prose">
+        <h2 id="need-title">Need it done for you?</h2>
+        <p>
+          The Steam Pros cleans upholstery, carpet, and tile across Fernandina Beach, Amelia Island,
+          Yulee, and the Beaches. The owner does the work herself, and the price quoted is the price
+          paid.
+        </p>
+      </div>
+      <CtaButtons />
+    </div>
+  </aside>
 </Base>
+
+<style>
+  .post-body { font-size: 1.125rem; line-height: 1.7; }
+  div.block { padding: 40px 0 52px; }
+</style>

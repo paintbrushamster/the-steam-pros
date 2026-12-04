@@ -1,0 +1,19 @@
+---
+// The Book Online + Call pair used at the end of most sections.
+// Book Online opens Housecall Pro in a new tab, and says so to screen readers.
+import { BUSINESS } from '../config';
+
+interface Props {
+  light?: boolean; // white outline button, for dark backgrounds
+}
+const { light = false } = Astro.props;
+---
+
+<div class="cta-row">
+  <a class="btn btn-red" href={BUSINESS.bookingUrl} target="_blank" rel="noopener">
+    Book Online<span class="sr-only"> (opens in a new tab)</span>
+  </a>
+  <a class={light ? 'btn btn-outline-light' : 'btn btn-outline'} href={`tel:${BUSINESS.phoneTel}`}>
+    Call {BUSINESS.phoneDisplay}
+  </a>
+</div>

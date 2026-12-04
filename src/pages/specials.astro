@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { BUSINESS } from '../config';
+import CtaButtons from '../components/CtaButtons.astro';
 
 // The real offers, carried from the old site's Specials page (verified in the scrape).
 const specials = [
@@ -31,27 +31,35 @@ const specials = [
   title="Specials | The Steam Pros, Fernandina Beach"
   description="Current specials at The Steam Pros in Fernandina Beach: 3 rooms of carpet cleaning for $195, a free bathroom with tile cleaning, a free ottoman with couch or loveseat cleaning, and 10% off."
 >
-  <section class="block">
+  <section class="page-head">
     <div class="wrap">
       <h1>Specials</h1>
-      <p style="font-size:17px;max-width:760px;">
+      <p class="lead">
         Real offers, the same ones Katrina has run for years. The price you are quoted is the price
         you pay when she arrives, specials included.
       </p>
-      <div class="card-grid">
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <ul class="card-grid">
         {
           specials.map((s) => (
-            <div class="card">
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-            </div>
+            <li>
+              <div class="card special">
+                <h2 class="card-title">{s.title}</h2>
+                <p>{s.text}</p>
+              </div>
+            </li>
           ))
         }
-      </div>
-      <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:10px;">
-        <a class="btn btn-red" href={BUSINESS.bookingUrl} target="_blank" rel="noopener">Book Online</a>
-        <a class="btn btn-outline" href={`tel:${BUSINESS.phoneTel}`}>Call {BUSINESS.phoneDisplay}</a>
-      </div>
+      </ul>
+      <CtaButtons />
     </div>
   </section>
 </Base>
+
+<style>
+  .special { border-top: 5px solid var(--red); }
+</style>
