@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
 import { BUSINESS, AREAS, LOCATIONS } from '../config';
+import dockImg from '../assets/images/van-at-dock.jpg';
 
 const groups = [
   { title: 'The island', note: 'Where most of the work is. Home base is Fernandina Beach.', areas: AREAS.island },
@@ -16,13 +18,22 @@ const groups = [
   description="The Steam Pros serves Fernandina Beach, Amelia Island, Yulee, North Jacksonville and Oceanway, the Jacksonville Beaches, Ponte Vedra Beach, and St. Marys and Kingsland in Georgia. About 40 minutes in every direction from Heckscher Drive."
 >
   <section class="page-head">
-    <div class="wrap">
-      <h1>Service Areas</h1>
-      <p class="lead">
-        The Steam Pros is based at {BUSINESS.street} in {BUSINESS.city} and serves about 40 minutes
-        in every direction. If your town is on this page, Katrina will come to you. If it is not,
-        call <a href={`tel:${BUSINESS.phoneTel}`}>{BUSINESS.phoneDisplay}</a> and ask. Close counts.
-      </p>
+    <div class="wrap split head-split">
+      <div>
+        <h1>Service Areas</h1>
+        <p class="lead">
+          The Steam Pros is based at {BUSINESS.street} in {BUSINESS.city} and serves about 40 minutes
+          in every direction. If your town is on this page, Katrina will come to you. If it is not,
+          call <a href={`tel:${BUSINESS.phoneTel}`}>{BUSINESS.phoneDisplay}</a> and ask. Close counts.
+        </p>
+      </div>
+      <Photo
+        src={dockImg}
+        alt="The Steam Pros van parked at a dock beside the research ship Odyssey"
+        sizes="(min-width: 1120px) 530px, (min-width: 861px) 46vw, 100vw"
+        class="photo head-photo"
+        eager
+      />
     </div>
   </section>
 
@@ -67,6 +78,8 @@ const groups = [
 </Base>
 
 <style>
+  .head-split { align-items: center; }
+  .page-head :global(.head-photo) { width: 100%; height: auto; box-shadow: 0 10px 26px rgba(10, 25, 50, 0.18); }
   .area-groups { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
   .area-group { border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; background: var(--wash); }
   .area-group h3 { margin-bottom: 4px; }

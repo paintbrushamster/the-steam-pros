@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import CtaButtons from '../components/CtaButtons.astro';
+import Photo from '../components/Photo.astro';
+import vanImg from '../assets/images/van-rear.jpg';
 import { BUSINESS } from '../config';
 
 const formReady = BUSINESS.web3formsKey !== 'REPLACE_WITH_WEB3FORMS_ACCESS_KEY';
@@ -11,9 +13,18 @@ const formReady = BUSINESS.web3formsKey !== 'REPLACE_WITH_WEB3FORMS_ACCESS_KEY';
   description="Contact The Steam Pros in Fernandina Beach. Call 904-763-9993, email TheSteamCleanPros@gmail.com, or send the form. Booking is online through Housecall Pro."
 >
   <section class="page-head">
-    <div class="wrap">
-      <h1>Contact</h1>
-      <p class="lead">The fastest way to reach Katrina is the phone. She answers it herself.</p>
+    <div class="wrap split head-split">
+      <div>
+        <h1>Contact</h1>
+        <p class="lead">The fastest way to reach Katrina is the phone. She answers it herself.</p>
+      </div>
+      <Photo
+        src={vanImg}
+        alt="The Steam Pros van, wrapped with the company logo and phone number"
+        sizes="(min-width: 1120px) 530px, (min-width: 861px) 46vw, 100vw"
+        class="photo head-photo"
+        eager
+      />
     </div>
   </section>
 
@@ -94,6 +105,8 @@ const formReady = BUSINESS.web3formsKey !== 'REPLACE_WITH_WEB3FORMS_ACCESS_KEY';
 </Base>
 
 <style>
+  .head-split { align-items: center; }
+  .page-head :global(.head-photo) { width: 100%; height: auto; box-shadow: 0 10px 26px rgba(10, 25, 50, 0.18); }
   .contact-grid { grid-template-columns: 1fr; max-width: 820px; }
   @media (min-width: 640px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
   .big { font-size: 1.35rem; font-weight: 700; }
