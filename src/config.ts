@@ -78,7 +78,7 @@ export interface Service {
   imageAlt: string;
 }
 
-const IMG = 'https://thesteampros.com/wp-content/uploads/2021/04/';
+const IMG = '/images/';
 
 export const SERVICES: Service[] = [
   {
@@ -107,7 +107,7 @@ export const SERVICES: Service[] = [
         a: 'Most pieces are dry in a few hours. Fans and air conditioning speed it up.',
       },
     ],
-    image: IMG + 'UpholsterycleaningSteamPros.jpg',
+    image: IMG + 'upholstery-cleaning.jpg',
     imageAlt: 'Upholstery being steam cleaned by The Steam Pros',
   },
   {
@@ -136,7 +136,7 @@ export const SERVICES: Service[] = [
         a: 'Light pieces, yes. Katrina will talk through anything large or fragile when you book.',
       },
     ],
-    image: IMG + 'Steamcarpetcleaning.jpg',
+    image: IMG + 'carpet-cleaning.jpg',
     imageAlt: 'Carpet being steam cleaned by The Steam Pros',
   },
   {
@@ -165,7 +165,7 @@ export const SERVICES: Service[] = [
         a: 'Tile showers and bathroom floors are part of the service. The free bathroom offer usually starts there.',
       },
     ],
-    image: IMG + 'kitchen-tile2-sm-300x200-1.jpeg',
+    image: IMG + 'tile-cleaning.jpeg',
     imageAlt: 'Kitchen tile cleaned by The Steam Pros',
   },
   {
@@ -188,7 +188,7 @@ export const SERVICES: Service[] = [
         a: 'Most do, and odor treatment is part of the job where the rug needs it. Katrina will tell you straight if a spot has set for good.',
       },
     ],
-    image: IMG + 'Steamcarpetcleaning.jpg',
+    image: IMG + 'carpet-cleaning.jpg',
     imageAlt: 'Rug and carpet steam cleaning by The Steam Pros',
   },
   {
@@ -211,7 +211,7 @@ export const SERVICES: Service[] = [
         a: 'Yes, once the carpet is dry. Katrina will tell you how long to keep paws off a treated room.',
       },
     ],
-    image: IMG + 'Steamprosvanwithcat.jpg',
+    image: IMG + 'van-cat.jpg',
     imageAlt: 'The Steam Pros van, Pet Odor Removal Specialists',
   },
   {
@@ -234,7 +234,7 @@ export const SERVICES: Service[] = [
         a: 'Yes: offices, churches, and small businesses across the area, including low moisture carpet cleaning.',
       },
     ],
-    image: IMG + 'My-Promise-to-you-2.png',
+    image: IMG + 'katrina-van.png',
     imageAlt: 'Katrina Bowser of The Steam Pros at her cleaning van',
   },
 ];
