@@ -1,4 +1,5 @@
 ---
+import { breadcrumbs } from '../data/seo';
 import Base from '../layouts/Base.astro';
 import CtaButtons from '../components/CtaButtons.astro';
 import Photo from '../components/Photo.astro';
@@ -134,11 +135,13 @@ const pairs: Pair[] = [
     duringAlt: "Cleaning in progress on the sectional, the customer's dog lying on the next seat",
   },
 ];
+const pageSchema = [breadcrumbs(['Before & After', '/before-and-after/'])];
 ---
 
 <Base
+  schema={pageSchema}
   title="Before & After | The Steam Pros, Fernandina Beach"
-  description="Before and after photos from real Steam Pros jobs in Fernandina Beach and Amelia Island: tile and grout, upholstery, dining chairs, rugs, and more, cleaned by the owner herself."
+  description="Before and after photos from real jobs in Fernandina Beach and Amelia Island: sofas, chairs, tile and grout, rugs and a leather sectional."
 >
   <section class="page-head">
     <div class="wrap">

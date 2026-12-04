@@ -5,40 +5,34 @@
 // that reports open/closed, new-tab warnings, and WCAG AA colour contrast.
 import { Image } from 'astro:assets';
 import Lightbox from '../components/Lightbox.astro';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { BUSINESS, SERVICES, ALL_AREAS } from '../config';
+import { abs, businessSchema, ownerSchema, websiteSchema } from '../data/seo';
+import defaultShareImg from '../assets/images/owner-van-sunset.jpg';
 import logo from '../assets/images/logo.png';
 
 interface Props {
   title: string;
   description: string;
+  image?: ImageMetadata; // social share picture; defaults to Katrina at the van
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  schema?: Record<string, unknown>[]; // extra JSON-LD for this page
+  noindex?: boolean;
 }
-const { title, description } = Astro.props;
+const { title, description, image, imageAlt, type = 'website', schema: pageSchema = [], noindex = false } = Astro.props;
 const path = Astro.url.pathname;
+const canonical = abs(path);
+
+// Social share image: a 1200px-wide JPEG made from the page's photo.
+const og = await getImage({ src: image ?? defaultShareImg, width: 1200, format: 'jpg' });
+const ogUrl = abs(og.src);
+const logoUrl = abs((await getImage({ src: logo, width: 512, format: 'png' })).src);
 
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  name: BUSINESS.name,
-  telephone: BUSINESS.phoneDisplay,
-  email: BUSINESS.email,
-  url: 'https://thesteampros.com/',
-  priceRange: '$$',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: BUSINESS.street,
-    addressLocality: BUSINESS.city,
-    addressRegion: BUSINESS.state,
-    postalCode: BUSINESS.zip,
-    addressCountry: 'US',
-  },
-  openingHours: ['Mo-We 09:00-18:00', 'Th 09:30-18:00', 'Fr 09:00-18:00', 'Sa 09:00-13:00'],
-  areaServed: ALL_AREAS,
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: BUSINESS.googleRating,
-    reviewCount: BUSINESS.googleReviewCount,
-  },
-  sameAs: [BUSINESS.facebookUrl, BUSINESS.yelpUrl],
+  '@graph': [businessSchema(logoUrl, ogUrl), ownerSchema, websiteSchema, ...pageSchema],
 };
 
 // section: the URL prefix that keeps the item highlighted on its sub-pages.
@@ -64,6 +58,21 @@ const isActive = (item: (typeof nav)[number]) =>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+    <meta property="og:site_name" content={BUSINESS.name} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content={String(og.attributes.width ?? 1200)} />
+    <meta property="og:image:height" content={String(og.attributes.height ?? '')} />
+    <meta property="og:image:alt" content={imageAlt ?? 'Katrina Bowser, owner of The Steam Pros, at her cleaning van'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <link rel="alternate" type="text/plain" title="Site summary for AI assistants" href="/llms.txt" />
     <meta name="theme-color" content="#12294d" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192" />

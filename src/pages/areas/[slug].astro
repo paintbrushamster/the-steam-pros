@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import CtaButtons from '../../components/CtaButtons.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
 import { LOCATIONS, SERVICES, type LocationPage } from '../../config';
+import { BUSINESS_ID, abs, breadcrumbs } from '../../data/seo';
 
 export function getStaticPaths() {
   return LOCATIONS.map((l) => ({ params: { slug: l.slug }, props: { loc: l } }));
@@ -12,11 +13,24 @@ export function getStaticPaths() {
 
 interface Props { loc: LocationPage }
 const { loc } = Astro.props;
+
+const schema = [
+  {
+    '@type': 'WebPage',
+    '@id': abs(`/areas/${loc.slug}/`),
+    name: loc.headline,
+    description: loc.meta,
+    about: { '@id': BUSINESS_ID },
+    spatialCoverage: { '@type': 'Place', name: `${loc.name}, Florida` },
+  },
+  breadcrumbs(['Service Areas', '/service-areas/'], [loc.name, `/areas/${loc.slug}/`]),
+];
 ---
 
 <Base
-  title={`${loc.headline} | The Steam Pros`}
-  description={loc.intro}
+  title={`${loc.seoTitle} | The Steam Pros`}
+  description={loc.meta}
+  schema={schema}
 >
   <section class="page-head">
     <div class="wrap">

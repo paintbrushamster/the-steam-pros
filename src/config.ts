@@ -80,6 +80,7 @@ export const ALL_AREAS: string[] = [
 export interface Service {
   slug: string;
   name: string;
+  meta: string; // meta description, under 160 characters
   card: string; // one line for cards and menus
   offer?: string; // the real special tied to this service, if any
   intro: string; // first paragraph, plain facts an AI can quote
@@ -94,6 +95,7 @@ export interface Service {
 export const SERVICES: Service[] = [
   {
     slug: 'upholstery-cleaning',
+    meta: 'Upholstery cleaning in Fernandina Beach and Amelia Island by an IICRC certified owner. Sofas, chairs and sectionals cleaned in your home. Free ottoman.',
     name: 'Upholstery Cleaning',
     card: 'Sofas, chairs and sectionals, cleaned right in your living room.',
     offer: 'Book a couch or loveseat cleaning and I’ll clean your ottoman free.',
@@ -124,6 +126,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: 'carpet-cleaning',
+    meta: 'Carpet cleaning in Fernandina Beach: 3 rooms for $195 with free spot treatment and deodorizer. Truck mount hot water extraction, no soapy residue.',
     name: 'Carpet Cleaning',
     card: 'Deep hot water extraction that rinses out what your vacuum leaves behind.',
     offer: '3 rooms of carpet cleaning for $195, with spot treatment and deodorizer free.',
@@ -154,6 +157,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: 'tile-and-grout-cleaning',
+    meta: 'Tile and grout cleaning in Fernandina Beach and Amelia Island. Rotary scrub and extraction, sealing on request, and a free bathroom with your tile job.',
     name: 'Tile & Grout Cleaning',
     card: 'Grout lines back to their real color, sealed if you want.',
     offer: 'Book a tile cleaning and I’ll clean a bathroom free. That’s a $50 value.',
@@ -184,6 +188,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: 'rug-cleaning',
+    meta: 'Area rug cleaning in Fernandina Beach and Amelia Island. Hot water extraction for sand, traffic lanes and pet spots, by an IICRC certified owner.',
     name: 'Area Rug Cleaning',
     card: 'Area rugs cleaned and extracted, traffic lanes and pet spots included.',
     intro:
@@ -207,6 +212,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: 'pet-odor-removal',
+    meta: 'Pet urine and odor removal from carpet and upholstery in Fernandina Beach. Treatment for the fibers and pad, from an owner with six dogs and six cats.',
     name: 'Pet Odor Removal',
     card: 'Odor treated where it lives, down in the fibers and the pad.',
     intro:
@@ -233,6 +239,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: 'leather-and-more',
+    meta: 'Leather furniture, mattress and commercial floor cleaning in Fernandina Beach, plus rental turnovers and listings for realtors and property managers.',
     name: 'Leather, Mattresses & Commercial',
     card: 'Leather furniture, mattresses and commercial floors.',
     intro:
@@ -259,6 +266,8 @@ export const SERVICES: Service[] = [
 
 export interface LocationPage {
   slug: string;
+  seoTitle: string; // <title>, before " | The Steam Pros"
+  meta: string; // meta description, under 160 characters
   name: string;
   headline: string;
   intro: string;
@@ -268,6 +277,8 @@ export interface LocationPage {
 export const LOCATIONS: LocationPage[] = [
   {
     slug: 'fernandina-beach',
+    seoTitle: 'Fernandina Beach Carpet & Upholstery Cleaning',
+    meta: 'Carpet, upholstery, tile and pet odor cleaning in Fernandina Beach by owner Katrina Bowser. IICRC certified, 20+ years, 4.9 stars on Google.',
     name: 'Fernandina Beach',
     headline: 'Carpet, upholstery, and tile cleaning in Fernandina Beach',
     intro:
@@ -279,6 +290,8 @@ export const LOCATIONS: LocationPage[] = [
   },
   {
     slug: 'amelia-island',
+    seoTitle: 'Amelia Island Carpet & Upholstery Cleaning',
+    meta: 'Carpet, upholstery and tile cleaning for Amelia Island homes, second homes and vacation rental turnovers. Owner operated and IICRC certified.',
     name: 'Amelia Island',
     headline: 'Cleaning for Amelia Island homes, second homes, and rentals',
     intro:
@@ -290,6 +303,8 @@ export const LOCATIONS: LocationPage[] = [
   },
   {
     slug: 'yulee',
+    seoTitle: 'Yulee & Wildlight Carpet and Upholstery Cleaning',
+    meta: 'Carpet, upholstery, tile and pet odor cleaning in Yulee and Wildlight, about 20 minutes from the island. New builds and lived-in homes.',
     name: 'Yulee',
     headline: 'Carpet, upholstery, and tile cleaning in Yulee and Wildlight',
     intro:
@@ -301,6 +316,8 @@ export const LOCATIONS: LocationPage[] = [
   },
   {
     slug: 'north-jacksonville',
+    seoTitle: 'Oceanway & North Jacksonville Carpet Cleaning',
+    meta: 'Carpet, upholstery, tile and pet odor cleaning in Oceanway, Heckscher Drive, Black Hammock Island and the Northside of Jacksonville.',
     name: 'North Jacksonville & Oceanway',
     headline: 'Cleaning in Oceanway, Heckscher Drive, and the Northside',
     intro:
@@ -312,6 +329,8 @@ export const LOCATIONS: LocationPage[] = [
   },
   {
     slug: 'jacksonville-beach',
+    seoTitle: 'Jacksonville Beach Carpet & Upholstery Cleaning',
+    meta: 'Carpet, upholstery, tile and rug cleaning in Jacksonville Beach, Neptune Beach, Atlantic Beach and Mayport. The owner does the work herself.',
     name: 'Jacksonville Beach',
     headline: 'Carpet, upholstery, and tile cleaning in Jacksonville Beach',
     intro:
@@ -323,6 +342,8 @@ export const LOCATIONS: LocationPage[] = [
   },
   {
     slug: 'ponte-vedra-beach',
+    seoTitle: 'Ponte Vedra Beach Carpet & Upholstery Cleaning',
+    meta: 'Careful upholstery, wool rug, carpet and tile cleaning for Ponte Vedra Beach homes and second homes. IICRC certified owner, 20+ years.',
     name: 'Ponte Vedra Beach',
     headline: 'Cleaning for Ponte Vedra Beach homes and second homes',
     intro:

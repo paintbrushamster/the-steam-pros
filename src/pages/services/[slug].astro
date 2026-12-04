@@ -5,6 +5,8 @@ import CtaButtons from '../../components/CtaButtons.astro';
 import Photo from '../../components/Photo.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
 import { SERVICES, type Service } from '../../config';
+import { guidesFor } from '../../data/posts';
+import { BUSINESS_ID, abs, breadcrumbs } from '../../data/seo';
 
 export function getStaticPaths() {
   return SERVICES.map((s) => ({ params: { slug: s.slug }, props: { service: s } }));
@@ -12,11 +14,37 @@ export function getStaticPaths() {
 
 interface Props { service: Service }
 const { service } = Astro.props;
+const guides = guidesFor(service.slug);
+
+const schema = [
+  {
+    '@type': 'Service',
+    '@id': abs(`/services/${service.slug}/#service`),
+    name: service.name,
+    serviceType: service.name,
+    description: service.intro,
+    url: abs(`/services/${service.slug}/`),
+    provider: { '@id': BUSINESS_ID },
+    areaServed: ['Fernandina Beach, FL', 'Amelia Island, FL', 'Yulee, FL', 'Jacksonville, FL'],
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: service.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+  breadcrumbs(['Services', '/services/'], [service.name, `/services/${service.slug}/`]),
+];
 ---
 
 <Base
   title={`${service.name} in Fernandina Beach | The Steam Pros`}
-  description={service.intro}
+  description={service.meta}
+  image={service.image}
+  imageAlt={service.imageAlt}
+  schema={schema}
 >
   <section class="page-head">
     <div class="wrap split head-split">
@@ -67,7 +95,27 @@ const { service } = Astro.props;
     </div>
   </section>
 
-  <section class="block" aria-labelledby="other-title">
+  {
+    guides.length > 0 && (
+      <section class="block" aria-labelledby="guides-title">
+        <div class="wrap">
+          <div class="prose">
+            <h2 id="guides-title">From my blog</h2>
+            <ul class="guides">
+              {guides.map((g) => (
+                <li>
+                  <a href={`/blog/${g.slug}/`}>{g.title}</a>
+                  <span class="muted"> {g.summary}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class={guides.length > 0 ? 'block alt' : 'block'} aria-labelledby="other-title">
     <div class="wrap">
       <div class="section-head">
         <h2 id="other-title">Other services</h2>
@@ -82,6 +130,10 @@ const { service } = Astro.props;
 </Base>
 
 <style>
+  .guides { padding-left: 1.2em; }
+  .guides li { margin-bottom: 0.8em; }
+  .guides a { font-weight: 700; }
+  .guides .muted { display: block; }
   .head-split { align-items: center; }
   .page-head :global(.service-photo) {
     width: 100%; max-height: 480px; box-shadow: 0 10px 26px rgba(10, 25, 50, 0.18);

@@ -24,3 +24,21 @@ export interface Post {
 }
 
 export const POSTS: Post[] = [...POSTS_A, ...POSTS_B].sort((a, b) => b.iso.localeCompare(a.iso));
+
+// Which service page each guide belongs with. The guide links to the service,
+// and the service page lists its guides, so search engines and readers can
+// move between the two.
+export const POST_SERVICE: Record<string, string> = {
+  'pet-urine-smell-in-carpet': 'pet-odor-removal',
+  'carpet-care-with-pets': 'pet-odor-removal',
+  'red-juice-and-food-stains-on-carpet': 'carpet-cleaning',
+  'nail-polish-oil-and-hair-gel-on-carpet': 'carpet-cleaning',
+  'carpet-cleaning-hacks-that-backfire': 'carpet-cleaning',
+  'vacuuming-carpet-the-right-way': 'carpet-cleaning',
+  'diy-carpet-cleaning-vs-professional': 'carpet-cleaning',
+  'tile-and-grout-cleaning': 'tile-and-grout-cleaning',
+  'upholstery-cleaning-codes': 'upholstery-cleaning',
+};
+
+export const guidesFor = (serviceSlug: string) =>
+  POSTS.filter((p) => POST_SERVICE[p.slug] === serviceSlug);

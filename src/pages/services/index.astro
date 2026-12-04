@@ -1,14 +1,17 @@
 ---
+import { breadcrumbs } from '../../data/seo';
 // Services overview: the "Services" menu item lands here.
 import Base from '../../layouts/Base.astro';
 import CtaButtons from '../../components/CtaButtons.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
 import { SERVICES } from '../../config';
+const pageSchema = [breadcrumbs(['Services', '/services/'])];
 ---
 
 <Base
-  title="Services | The Steam Pros, Fernandina Beach"
-  description="Upholstery, carpet, tile and grout, area rug, pet odor, leather, mattress, and commercial cleaning in Fernandina Beach and Amelia Island, done by the owner herself. IICRC certified."
+  schema={pageSchema}
+  title="Cleaning Services in Fernandina Beach | The Steam Pros"
+  description="Upholstery, carpet, tile and grout, area rug, pet odor, leather and mattress cleaning in Fernandina Beach and Amelia Island by an IICRC certified owner."
 >
   <section class="page-head">
     <div class="wrap">

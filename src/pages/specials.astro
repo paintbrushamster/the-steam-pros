@@ -1,4 +1,5 @@
 ---
+import { breadcrumbs } from '../data/seo';
 import Base from '../layouts/Base.astro';
 import CtaButtons from '../components/CtaButtons.astro';
 
@@ -25,11 +26,13 @@ const specials = [
     text: '10% off your total service. Mention it when you call or book.',
   },
 ];
+const pageSchema = [breadcrumbs(['Specials', '/specials/'])];
 ---
 
 <Base
+  schema={pageSchema}
   title="Specials | The Steam Pros, Fernandina Beach"
-  description="Current specials at The Steam Pros in Fernandina Beach: 3 rooms of carpet cleaning for $195, a free bathroom with tile cleaning, a free ottoman with couch or loveseat cleaning, and 10% off."
+  description="Specials: 3 rooms of carpet cleaning for $195, a free bathroom with tile cleaning, a free ottoman with a couch cleaning, and 10% off any service."
 >
   <section class="page-head">
     <div class="wrap">

@@ -1,13 +1,16 @@
 ---
+import { BUSINESS_ID, OWNER_ID, abs, breadcrumbs } from '../../data/seo';
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
 import { POSTS } from '../../data/posts';
 import { BLOG_PHOTOS } from '../../data/blog-photos';
+const pageSchema = [{ '@type': 'Blog', url: abs('/blog/'), name: 'The Steam Pros Blog', author: { '@id': OWNER_ID }, publisher: { '@id': BUSINESS_ID }, blogPost: POSTS.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: abs(`/blog/${p.slug}/`), datePublished: p.iso })) }, breadcrumbs(['Blog', '/blog/'])];
 ---
 
 <Base
-  title="Blog | The Steam Pros, Fernandina Beach"
-  description="Straight answers on pet accidents, carpet stains, tile and grout, and upholstery from Katrina Bowser, IICRC certified owner of The Steam Pros in Fernandina Beach. What works, what makes it worse, and when to call a pro."
+  schema={pageSchema}
+  title="Cleaning Tips Blog | The Steam Pros, Fernandina Beach"
+  description="Carpet, upholstery and tile cleaning tips from IICRC certified owner Katrina Bowser: pet accidents, stains, grout, and internet hacks that backfire."
 >
   <section class="page-head">
     <div class="wrap">

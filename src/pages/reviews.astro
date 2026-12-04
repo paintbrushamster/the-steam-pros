@@ -1,4 +1,5 @@
 ---
+import { breadcrumbs } from '../data/seo';
 import Base from '../layouts/Base.astro';
 import CtaButtons from '../components/CtaButtons.astro';
 import GoogleReviewCard from '../components/GoogleReviewCard.astro';
@@ -6,11 +7,13 @@ import Stars from '../components/Stars.astro';
 import { BUSINESS } from '../config';
 import { TESTIMONIALS } from '../data/testimonials';
 import { GOOGLE_REVIEWS, GOOGLE_REVIEWS_URL } from '../data/google-reviews';
+const pageSchema = [breadcrumbs(['Reviews', '/reviews/'])];
 ---
 
 <Base
-  title="Reviews | The Steam Pros, Fernandina Beach"
-  description="The Steam Pros holds 4.9 stars from 100 Google reviews in Fernandina Beach. Read what customers say about upholstery, carpet, and tile cleaning by the owner herself."
+  schema={pageSchema}
+  title="Reviews: 4.9 Stars on Google | The Steam Pros, Fernandina Beach"
+  description="4.9 stars from 100 Google reviews. What Fernandina Beach and Amelia Island customers say about The Steam Pros upholstery, carpet and tile cleaning."
 >
   <section class="page-head">
     <div class="wrap">

@@ -3,8 +3,11 @@
 import Base from '../../layouts/Base.astro';
 import CtaButtons from '../../components/CtaButtons.astro';
 import Photo from '../../components/Photo.astro';
+import { getImage } from 'astro:assets';
 import { BLOG_PHOTOS, type BlogPhoto } from '../../data/blog-photos';
-import { POSTS, type Post } from '../../data/posts';
+import { POSTS, POST_SERVICE, type Post } from '../../data/posts';
+import { SERVICES } from '../../config';
+import { BUSINESS_ID, OWNER_ID, abs, breadcrumbs } from '../../data/seo';
 
 export function getStaticPaths() {
   return POSTS.map((p) => ({ params: { slug: p.slug }, props: { post: p } }));
@@ -42,9 +45,41 @@ body.forEach((ph, i) => {
   if (at !== undefined && !nodes[at].photo) nodes[at].photo = ph;
 });
 const proseSizes = '(min-width: 760px) 700px, calc(100vw - 40px)';
+const service = SERVICES.find((s) => s.slug === POST_SERVICE[post.slug]);
+const url = abs(`/blog/${post.slug}/`);
+const cover = photos ? await getImage({ src: photos.cover.src, width: 1200, format: 'jpg' }) : undefined;
+
+const schema = [
+  {
+    '@type': 'BlogPosting',
+    '@id': `${url}#post`,
+    headline: post.title,
+    description: post.summary,
+    url,
+    mainEntityOfPage: url,
+    datePublished: post.iso,
+    dateModified: post.iso,
+    inLanguage: 'en-US',
+    ...(cover ? { image: abs(cover.src) } : {}),
+    author: { '@id': OWNER_ID },
+    publisher: { '@id': BUSINESS_ID },
+    ...(post.sources?.length
+      ? { citation: post.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })) }
+      : {}),
+    ...(service ? { about: { '@type': 'Service', name: service.name, url: abs(`/services/${service.slug}/`) } } : {}),
+  },
+  breadcrumbs(['Blog', '/blog/'], [post.title, `/blog/${post.slug}/`]),
+];
 ---
 
-<Base title={`${post.title} | The Steam Pros`} description={post.summary}>
+<Base
+  title={post.title.length > 48 ? post.title : `${post.title} | The Steam Pros`}
+  description={post.summary}
+  image={photos?.cover.src}
+  imageAlt={photos?.cover.alt}
+  type="article"
+  schema={schema}
+>
   <article>
     <header class="page-head">
       <div class="wrap">
@@ -109,6 +144,9 @@ const proseSizes = '(min-width: 760px) 700px, calc(100vw - 40px)';
           I clean upholstery, carpet and tile across Fernandina Beach, Amelia Island, Yulee and the
           Beaches. I do every job myself, and the price I quote is the price you pay.
         </p>
+        {service && (
+          <p><a href={`/services/${service.slug}/`}>More about my {service.name.toLowerCase()}</a></p>
+        )}
       </div>
       <CtaButtons />
     </div>

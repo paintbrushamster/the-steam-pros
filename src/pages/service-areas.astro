@@ -1,4 +1,5 @@
 ---
+import { breadcrumbs } from '../data/seo';
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import { BUSINESS, AREAS, LOCATIONS } from '../config';
@@ -11,11 +12,13 @@ const groups = [
   { title: 'The Beaches', note: 'Down Heckscher and A1A along the coast.', areas: AREAS.beaches },
   { title: 'South Georgia edge', note: 'Up I-95, about 35 to 40 minutes.', areas: AREAS.georgia },
 ];
+const pageSchema = [breadcrumbs(['Service Areas', '/service-areas/'])];
 ---
 
 <Base
-  title="Service Areas | The Steam Pros"
-  description="The Steam Pros serves Fernandina Beach, Amelia Island, Yulee, North Jacksonville and Oceanway, the Jacksonville Beaches, Ponte Vedra Beach, and St. Marys and Kingsland in Georgia. About 40 minutes in every direction from Heckscher Drive."
+  schema={pageSchema}
+  title="Service Areas: Fernandina Beach to Ponte Vedra | The Steam Pros"
+  description="Carpet and upholstery cleaning in Fernandina Beach, Amelia Island, Yulee, North Jacksonville, the Beaches, Ponte Vedra Beach and St. Marys, Georgia."
 >
   <section class="page-head">
     <div class="wrap split head-split">

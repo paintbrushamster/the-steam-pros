@@ -1,13 +1,16 @@
 ---
+import { OWNER_ID, abs, breadcrumbs } from '../data/seo';
 import Base from '../layouts/Base.astro';
 import CtaButtons from '../components/CtaButtons.astro';
 import Photo from '../components/Photo.astro';
 import dogsImg from '../assets/images/owner-with-dogs.jpg';
+const pageSchema = [{ '@type': 'AboutPage', url: abs('/my-promise/'), mainEntity: { '@id': OWNER_ID } }, breadcrumbs(['My Promise', '/my-promise/'])];
 ---
 
 <Base
+  schema={pageSchema}
   title="My Promise to You | The Steam Pros, Fernandina Beach"
-  description="Katrina Bowser's promise: she does the work herself, the quoted price is the price you pay, no bait and switch, and you are 100% satisfied before she leaves. IICRC certified."
+  description="My promise: I do every job myself, the price I quote is the price you pay, and you are 100% satisfied before I leave. Katrina Bowser, The Steam Pros."
 >
   <section class="page-head">
     <div class="wrap split promise-head">

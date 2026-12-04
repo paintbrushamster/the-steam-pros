@@ -1,4 +1,5 @@
 ---
+import { BUSINESS_ID, abs, breadcrumbs } from '../data/seo';
 import Base from '../layouts/Base.astro';
 import CtaButtons from '../components/CtaButtons.astro';
 import Photo from '../components/Photo.astro';
@@ -6,9 +7,11 @@ import vanImg from '../assets/images/van-rear.jpg';
 import { BUSINESS } from '../config';
 
 const formReady = BUSINESS.web3formsKey !== 'REPLACE_WITH_WEB3FORMS_ACCESS_KEY';
+const pageSchema = [{ '@type': 'ContactPage', url: abs('/contact/'), about: { '@id': BUSINESS_ID } }, breadcrumbs(['Contact', '/contact/'])];
 ---
 
 <Base
+  schema={pageSchema}
   title="Contact | The Steam Pros, Fernandina Beach"
   description="Contact The Steam Pros in Fernandina Beach. Call 904-763-9993, email TheSteamCleanPros@gmail.com, or send the form. Booking is online through Housecall Pro."
 >

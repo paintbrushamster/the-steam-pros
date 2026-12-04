@@ -1,0 +1,36 @@
+---
+// Shown for any address that doesn't exist, with a real 404 status
+// (wrangler.toml: not_found_handling = "404-page"). Kept out of search.
+import Base from '../layouts/Base.astro';
+import CtaButtons from '../components/CtaButtons.astro';
+import { SERVICES } from '../config';
+---
+
+<Base
+  title="Page Not Found | The Steam Pros"
+  description="This page doesn't exist. Find carpet, upholstery and tile cleaning in Fernandina Beach from The Steam Pros."
+  noindex
+>
+  <section class="page-head">
+    <div class="wrap prose">
+      <h1>That page isn’t here</h1>
+      <p class="lead">
+        The link may be old, or the page moved when I updated the site. Here’s where to go instead.
+      </p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap prose">
+      <h2>Services</h2>
+      <ul>
+        {SERVICES.map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}
+      </ul>
+      <p>
+        Or head to the <a href="/">home page</a>, my <a href="/blog/">cleaning tips</a>, or
+        <a href="/contact/">contact me</a>.
+      </p>
+      <CtaButtons />
+    </div>
+  </section>
+</Base>
