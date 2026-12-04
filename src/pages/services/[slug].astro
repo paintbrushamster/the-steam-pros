@@ -6,6 +6,7 @@ import Photo from '../../components/Photo.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
 import { SERVICES, type Service } from '../../config';
 import { guidesFor } from '../../data/posts';
+import { PRICE_GROUPS } from '../../data/prices';
 import { BUSINESS_ID, abs, breadcrumbs } from '../../data/seo';
 
 export function getStaticPaths() {
@@ -15,6 +16,7 @@ export function getStaticPaths() {
 interface Props { service: Service }
 const { service } = Astro.props;
 const guides = guidesFor(service.slug);
+const priceGroup = PRICE_GROUPS.find((g) => g.service === service.slug);
 
 const schema = [
   {
@@ -75,6 +77,9 @@ const schema = [
       {service.offer && <p class="offer-strip" style="margin:0 0 28px;max-width:68ch;">{service.offer}</p>}
       <div class="prose">
         {service.body.map((para) => <p>{para}</p>)}
+        {priceGroup && (
+          <p><a href={`/prices/#${priceGroup.id}`}>See my {priceGroup.title.toLowerCase()} prices</a></p>
+        )}
       </div>
     </div>
   </section>

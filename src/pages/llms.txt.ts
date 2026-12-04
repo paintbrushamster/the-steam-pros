@@ -4,6 +4,7 @@
 import type { APIRoute } from 'astro';
 import { BUSINESS, SERVICES, LOCATIONS, AREAS } from '../config';
 import { POSTS } from '../data/posts';
+import { PRICE_GROUPS, PRICES_CHECKED, formatPrice } from '../data/prices';
 import { SITE } from '../data/seo';
 
 export const GET: APIRoute = () => {
@@ -30,6 +31,14 @@ export const GET: APIRoute = () => {
     '',
     ...SERVICES.map((s) => `- [${s.name}](${u(`/services/${s.slug}/`)}): ${s.meta}${s.offer ? ` Current offer: ${s.offer}` : ''}`),
     '',
+    `## Prices (as of ${PRICES_CHECKED}; full list at ${u('/prices/')})`,
+    '',
+    ...PRICE_GROUPS.flatMap((g) => [
+      `### ${g.title}`,
+      ...(g.intro ? [g.intro] : []),
+      ...g.items.map((i) => `- ${i.name}: ${formatPrice(i)}${i.note ? ` (${i.note})` : ''}`),
+      '',
+    ]),
     '## Service areas',
     '',
     ...LOCATIONS.map((l) => `- [${l.name}](${u(`/areas/${l.slug}/`)}): ${l.meta}`),

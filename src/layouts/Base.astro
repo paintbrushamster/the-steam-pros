@@ -36,9 +36,10 @@ const schema = {
 };
 
 // section: the URL prefix that keeps the item highlighted on its sub-pages.
+// No Home item: the logo links home, and ten items no longer fit on one line.
 const nav = [
-  { href: '/', label: 'Home' },
   { href: '/services/', label: 'Services', menu: true, section: '/services/' },
+  { href: '/prices/', label: 'Prices' },
   { href: '/reviews/', label: 'Reviews' },
   { href: '/before-and-after/', label: 'Before & After' },
   { href: '/specials/', label: 'Specials' },
@@ -286,6 +287,11 @@ const isActive = (item: (typeof nav)[number]) =>
       nav.main a:hover { color: #fff; text-decoration: underline; }
       nav.main a.active { color: #fff; font-weight: 700; box-shadow: inset 0 -4px 0 var(--red); }
       .locale { font-size: 0.8rem; color: #c9d8ee; letter-spacing: 2px; white-space: nowrap; }
+      /* Mid-size screens: drop the place name and tighten the links so the menu stays on one line. */
+      @media (min-width: 861px) and (max-width: 1199px) {
+        .locale { display: none; }
+        nav.main a { padding: 8px 8px; }
+      }
 
       nav.main ul.dropdown {
         display: none; flex-direction: column; gap: 0; position: absolute; left: 0; top: 100%; z-index: 60;

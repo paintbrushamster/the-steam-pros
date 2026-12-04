@@ -1,0 +1,109 @@
+---
+// Price list, from data/prices.ts (copied from the Housecall Pro booking page).
+import { breadcrumbs, BUSINESS_ID, abs } from '../data/seo';
+import Base from '../layouts/Base.astro';
+import CtaButtons from '../components/CtaButtons.astro';
+import { PRICE_GROUPS, PRICES_CHECKED, formatPrice } from '../data/prices';
+import { SERVICES } from '../config';
+
+const serviceName = (slug?: string) => SERVICES.find((s) => s.slug === slug);
+
+const pageSchema = [
+  {
+    '@type': 'OfferCatalog',
+    name: 'The Steam Pros price list',
+    url: abs('/prices/'),
+    provider: { '@id': BUSINESS_ID },
+    itemListElement: PRICE_GROUPS.map((g) => ({
+      '@type': 'OfferCatalog',
+      name: g.title,
+      itemListElement: g.items.map((i) => ({
+        '@type': 'Offer',
+        name: i.name,
+        price: i.price.toFixed(2),
+        priceCurrency: 'USD',
+        ...(i.unit ? { description: `${formatPrice(i)}${i.note ? `, ${i.note}` : ''}` } : {}),
+        seller: { '@id': BUSINESS_ID },
+      })),
+    })),
+  },
+  breadcrumbs(['Prices', '/prices/']),
+];
+---
+
+<Base
+  schema={pageSchema}
+  title="Prices | The Steam Pros, Fernandina Beach"
+  description="Prices for carpet, upholstery, mattress, rug, tile and grout, and RV cleaning in Fernandina Beach. 3 carpet areas for $195. No added fees."
+>
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Prices</h1>
+      <p class="lead">
+        These are the same prices you see when you book online. The price I quote is the price you
+        pay when I arrive. Check my <a href="/specials/">current specials</a> too.
+      </p>
+      <nav aria-label="Price list sections" class="jump">
+        {PRICE_GROUPS.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap"><div class="prices">
+      {
+        PRICE_GROUPS.map((g) => {
+          const svc = serviceName(g.service);
+          return (
+            <section class="price-group" aria-labelledby={g.id}>
+              <h2 id={g.id}>{g.title}</h2>
+              {g.intro && <p class="muted">{g.intro}</p>}
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Service</th>
+                    <th scope="col" class="num">Price</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {g.items.map((i) => (
+                    <tr>
+                      <th scope="row">
+                        {i.name}
+                        {i.note && <span class="note">{i.note}</span>}
+                      </th>
+                      <td class="num">{formatPrice(i)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {svc && (
+                <p class="small"><a href={`/services/${svc.slug}/`}>About my {svc.name.toLowerCase()}</a></p>
+              )}
+            </section>
+          );
+        })
+      }
+      <p class="muted small">
+        Prices checked {PRICES_CHECKED}. Something not on the list, or a job that doesn’t fit a box?
+        Call or text me and I’ll give you a price.
+      </p>
+      <CtaButtons />
+    </div></div>
+  </section>
+</Base>
+
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; }
+  .jump a { font-weight: 600; }
+  .prices { max-width: 760px; }
+  .price-group { margin-bottom: 44px; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 1rem; }
+  th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); border-bottom: 2px solid var(--navy); }
+  tbody th { font-weight: 600; color: var(--ink); }
+  .num { text-align: right; white-space: nowrap; font-weight: 700; color: var(--navy); }
+  thead .num { color: var(--muted); }
+  .note { display: block; font-weight: 400; font-size: 0.9rem; color: var(--muted); }
+  @media (max-width: 480px) { th, td { padding: 10px 6px; } }
+</style>

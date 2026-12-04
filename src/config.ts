@@ -5,6 +5,7 @@ import tileImg from './assets/images/before-after/tile-porch-1-after.jpg';
 import rugImg from './assets/images/before-after/area-rug-after.jpg';
 import sectionalImg from './assets/images/before-after/sectional-after.jpg';
 import vanImg from './assets/images/van-rear.jpg';
+import dockImg from './assets/images/van-at-dock.jpg';
 import dogsImg from './assets/images/owner-with-dogs.jpg';
 
 // The Steam Pros - single source of truth for business facts.
@@ -272,28 +273,59 @@ export const SERVICES: Service[] = [
   },
   {
     slug: 'commercial-cleaning',
-    meta: 'Commercial carpet, tile and upholstery cleaning in Fernandina Beach for offices, churches, small businesses, vacation rental turnovers and listings.',
+    meta: 'Commercial carpet, tile and upholstery cleaning in Fernandina Beach for offices, storefronts, schools, urgent cares and churches. Off-hours available.',
     name: 'Commercial Cleaning',
-    card: 'Offices, churches, rentals and listings, including low-moisture carpet cleaning.',
+    card: 'Offices, storefronts, schools, urgent cares and churches, with off-hours available.',
     intro:
-      'I clean offices, churches, small businesses, vacation rentals and listings in Fernandina Beach, Amelia Island, Yulee and North Jacksonville. Carpet, tile and grout, and upholstery, with low-moisture cleaning when the carpet has to be back in use fast.',
+      'I clean offices, storefronts, schools, urgent cares and churches in Fernandina Beach, Amelia Island, Yulee and North Jacksonville. Carpet, tile and grout, and upholstery, done by me, and I can work off hours.',
     body: [
-      'A business can’t close for a day while the carpet dries. Low-moisture cleaning gets the floor clean and back in use fast.',
+      'A business can’t close for a day while the carpet dries. My process gets carpet clean and back in use in several hours.',
+      'I can come before you open or after you close, so the cleaning stays out of the way of your customers, patients and students.',
       'Vacation rentals and listings run on a short clock. Realtors and property managers have counted on me for years to get turnovers and listings ready on short notice.',
       'Same promise as every home I clean. I do the work myself, and the price I quote is the price you pay.',
     ],
     faqs: [
       {
-        q: 'Do you clean rental properties and listings?',
-        a: 'Yes. Turnovers and listings are regular work for me. Call 904-763-9993 and I’ll fit the job to your closing or check-in.',
+        q: 'Can you clean after hours?',
+        a: 'Yes. I can work off hours, before you open or after you close. Call 904-763-9993 and we’ll find a time.',
       },
       {
-        q: 'Do you do commercial floors?',
-        a: 'Yes. Offices, churches and small businesses across the area, including low-moisture carpet cleaning.',
+        q: 'How soon can we use the carpet again?',
+        a: 'In several hours. My process gets the carpet clean and back in use the same day.',
+      },
+      {
+        q: 'Do you clean rental properties and listings?',
+        a: 'Yes. Turnovers and listings are regular work for me. Call 904-763-9993 and I’ll fit the job to your closing or check-in.',
       },
     ],
     image: vanImg,
     imageAlt: 'The Steam Pros van, wrapped with the company logo and phone number',
+  },
+  {
+    slug: 'rv-and-boat-cleaning',
+    meta: 'RV and boat upholstery cleaning in Fernandina Beach and Amelia Island, plus RV carpet. RV upholstery from $300, RV carpet from $200. IICRC certified.',
+    name: 'RV & Boat Cleaning',
+    card: 'Upholstery and cushions in RVs and boats, plus RV carpet.',
+    intro:
+      'I clean the upholstery inside RVs and boats in Fernandina Beach, Amelia Island and nearby, and the carpet in RVs. RV upholstery starts at $300 and RV carpet at $200, depending on how much there is.',
+    body: [
+      'Salt air, sunscreen, wet swimsuits and sand get into boat seats and RV couches the same way they get into the furniture at home.',
+      'I check the material first and clean it to what it can take, the same way I treat a sofa in your living room.',
+      'Cars and trucks too. Carpet is $150 and upholstery for up to four seats is $200.',
+      'The price I quote is the price you pay when I arrive. No bait and switch, ever.',
+    ],
+    faqs: [
+      {
+        q: 'How much does RV cleaning cost?',
+        a: 'RV upholstery starts at $300 and RV carpet at $200. The price depends on how much there is, and I’ll quote it before I start.',
+      },
+      {
+        q: 'Do you clean boat upholstery?',
+        a: 'Yes. Call me at 904-763-9993, tell me about the boat, and I’ll give you a price.',
+      },
+    ],
+    image: dockImg,
+    imageAlt: 'The Steam Pros van parked at a dock beside the research ship Odyssey',
   },
 ];
 
