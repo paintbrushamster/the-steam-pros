@@ -1,0 +1,25 @@
+# Rebuilds the site once a day so new Facebook posts show up on the home page.
+# It calls the Cloudflare deploy hook stored in the CF_DEPLOY_HOOK_URL secret.
+# See FACEBOOK-SETUP.md.
+name: Daily rebuild
+
+on:
+  schedule:
+    - cron: '0 11 * * *' # 11:00 UTC, about 6 or 7 a.m. in Fernandina Beach
+  workflow_dispatch: # also lets you run it by hand from the Actions tab
+
+permissions: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger the Cloudflare build
+        env:
+          HOOK: ${{ secrets.CF_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "CF_DEPLOY_HOOK_URL is not set yet. Nothing to do."
+            exit 0
+          fi
+          curl --fail --silent --show-error -X POST "$HOOK"

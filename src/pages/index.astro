@@ -8,6 +8,8 @@ import GoogleReviewCard from '../components/GoogleReviewCard.astro';
 import { GOOGLE_REVIEWS, GOOGLE_REVIEWS_URL } from '../data/google-reviews';
 import ServiceCard from '../components/ServiceCard.astro';
 import { BUSINESS, SERVICES } from '../config';
+import { Image } from 'astro:assets';
+import { getFacebookPosts } from '../data/facebook';
 import heroImg from '../assets/images/owner-van-sunset.jpg';
 import BeforeAfterPair from '../components/BeforeAfterPair.astro';
 import diningBefore from '../assets/images/before-after/dining-chairs-1-before.jpg';
@@ -16,6 +18,9 @@ import cushionBefore from '../assets/images/before-after/white-sofa-cushion-befo
 import cushionAfter from '../assets/images/before-after/white-sofa-cushion-after.jpg';
 import ottomanBefore from '../assets/images/before-after/ottoman-before.jpg';
 import ottomanAfter from '../assets/images/before-after/ottoman-after.jpg';
+
+// Newest Facebook posts, fetched at build time. Empty if there is no token.
+const fbPosts = await getFacebookPosts(3);
 
 // Three of the clearest pairs from the Before & After page.
 const work = [
@@ -130,6 +135,51 @@ const work = [
       </p>
     </div>
   </section>
+
+  {
+    fbPosts.length > 0 && (
+      <section class="block alt" aria-labelledby="fb-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="fb-title">Latest from Facebook</h2>
+            <p>Here’s what I’ve been posting lately.</p>
+          </div>
+          <ul class="card-grid">
+            {fbPosts.map((p) => (
+              <li>
+                <div class={p.image ? 'card has-photo fb-card' : 'card fb-card'}>
+                  {p.image && (
+                    <Image
+                      src={p.image}
+                      alt=""
+                      inferSize
+                      widths={[360, 540, 720]}
+                      sizes="(min-width: 1120px) 360px, (min-width: 600px) 50vw, 100vw"
+                      class="card-photo"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
+                  <div class={p.image ? 'card-body' : undefined}>
+                    <p class="small post-date"><time datetime={p.iso}>{p.date}</time></p>
+                    <p>{p.text}</p>
+                    <p>
+                      <a href={p.url} target="_blank" rel="noopener">
+                        Read on Facebook<span class="sr-only"> (post from {p.date}, opens in a new tab)</span>
+                      </a>
+                    </p>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p style="margin:20px 0 0;">
+            <a href={BUSINESS.facebookUrl} target="_blank" rel="noopener">Follow me on Facebook<span class="sr-only"> (opens in a new tab)</span></a>
+          </p>
+        </div>
+      </section>
+    )
+  }
 
   <section class="block on-dark" aria-labelledby="book-title">
     <div class="wrap">
