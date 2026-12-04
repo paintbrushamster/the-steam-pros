@@ -56,7 +56,8 @@ const nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     <style>
       :root {
@@ -99,8 +100,9 @@ const nav = [
         gap: 12px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px;
       }
       .brand { text-decoration: none; color: #fff; }
-      .brand .name { font-weight: 800; letter-spacing: 1px; font-size: 21px; }
-      .brand .sub { font-size: 11px; color: #bcd0ee; letter-spacing: 2px; }
+      .brand .logo { display: block; background: #fff; border-radius: 8px; padding: 4px 8px; }
+      .brand .logo img { display: block; height: 54px; width: auto; }
+      .brand .sub { font-size: 11px; color: #bcd0ee; letter-spacing: 2px; margin-top: 5px; }
       .top-actions { display: flex; gap: 12px; align-items: center; }
       .top-actions .phone { font-weight: 700; color: #fff; text-decoration: none; font-size: 15px; }
       nav.main { border-top: 1px solid #2c4a75; }
@@ -189,7 +191,7 @@ const nav = [
     <header class="site">
       <div class="wrap topbar">
         <a class="brand" href="/">
-          <div class="name">THE STEAM PROS</div>
+          <span class="logo"><img src="/images/logo.png" alt="The Steam Pros" width="426" height="201" /></span>
           <div class="sub">FERNANDINA BEACH, FLORIDA</div>
         </a>
         <div class="top-actions">
