@@ -12,10 +12,10 @@
 /tile-grout-cleaning/ /services/tile-and-grout-cleaning/ 301
 /rug-cleaning/ /services/rug-cleaning/ 301
 /pet-odor-removal/ /services/pet-odor-removal/ 301
-/leather-cleaning/ /services/leather-and-more/ 301
-/mattress-cleaning/ /services/leather-and-more/ 301
-/commercial-floor-cleaning/ /services/leather-and-more/ 301
-/low-moisture-commercial-carpet-cleaning/ /services/leather-and-more/ 301
+/leather-cleaning/ /services/leather-mattress-and-headboard-cleaning/ 301
+/mattress-cleaning/ /services/leather-mattress-and-headboard-cleaning/ 301
+/commercial-floor-cleaning/ /services/commercial-cleaning/ 301
+/low-moisture-commercial-carpet-cleaning/ /services/commercial-cleaning/ 301
 /o-neil/ /service-areas/ 301
 /oneil/ /service-areas/ 301
 /nassauville/ /service-areas/ 301
@@ -85,3 +85,6 @@
 /blog/how-to-clean-and-sanitize-your-carpet/ /blog/diy-carpet-cleaning-vs-professional/ 301
 /blog/the-importance-of-upholstery-cleaning/ /blog/upholstery-cleaning-codes/ 301
 /blog/upholstery-cleaning-tips/ /blog/upholstery-cleaning-codes/ 301
+
+# Leather, Mattresses & Commercial split into two pages (December 2026)
+/services/leather-and-more/ /services/leather-mattress-and-headboard-cleaning/ 301

@@ -3,7 +3,8 @@ import armchairImg from './assets/images/before-after/striped-armchair-after.jpg
 import carpetImg from './assets/images/carpet-cleaning.jpg';
 import tileImg from './assets/images/before-after/tile-porch-1-after.jpg';
 import rugImg from './assets/images/before-after/area-rug-after.jpg';
-import headboardImg from './assets/images/before-after/headboard-after.jpg';
+import sectionalImg from './assets/images/before-after/sectional-after.jpg';
+import vanImg from './assets/images/van-rear.jpg';
 import dogsImg from './assets/images/owner-with-dogs.jpg';
 
 // The Steam Pros - single source of truth for business facts.
@@ -16,6 +17,8 @@ export const BUSINESS = {
   phoneDisplay: '904-763-9993',
   phoneTel: '+19047639993',
   email: 'TheSteamCleanPros@gmail.com',
+  // Street address: only in the hidden business data for Google (data/seo.ts),
+  // never shown on the page. Customers don't visit.
   street: '95224 Tanglewood Dr',
   city: 'Fernandina Beach',
   state: 'FL',
@@ -238,16 +241,46 @@ export const SERVICES: Service[] = [
     imagePosition: 'center 15%',
   },
   {
-    slug: 'leather-and-more',
-    meta: 'Leather furniture, mattress and commercial floor cleaning in Fernandina Beach, plus rental turnovers and listings for realtors and property managers.',
-    name: 'Leather, Mattresses & Commercial',
-    card: 'Leather furniture, mattresses and commercial floors.',
+    slug: 'leather-mattress-and-headboard-cleaning',
+    meta: 'Leather sofa and sectional, mattress, headboard and ottoman cleaning in Fernandina Beach. If it is upholstered, I can clean it. IICRC certified owner.',
+    name: 'Leather, Mattresses & Headboards',
+    card: 'Leather furniture, mattresses, headboards and anything else upholstered.',
     intro:
-      'Along with upholstery, carpet and tile, I clean leather furniture, mattresses and commercial floors in Fernandina Beach and nearby. One call covers most of the soft surfaces in a home or small business.',
+      'I clean leather furniture, mattresses, headboards and anything else upholstered in Fernandina Beach, Amelia Island and nearby.',
     body: [
       'Leather needs a lighter touch than fabric. I clean it and condition it so it doesn’t dry out and crack in the Florida heat.',
       'Mattresses get a full extraction to pull out what builds up over years of sleeping on them.',
-      'Commercial work covers offices, churches and rental turnovers, including low-moisture cleaning for carpet that has to be back in use fast. Realtors and property managers have counted on me for years to get listings and rentals ready on short notice.',
+      'Headboards, ottomans, dining chairs, benches. If it’s upholstered, call me and ask. I check the material first and clean it to what it can take.',
+      'The price I quote is the price you pay when I arrive. No bait and switch, ever.',
+    ],
+    faqs: [
+      {
+        q: 'Can you clean a leather sectional?',
+        a: 'Yes. I clean the leather and then condition it so it doesn’t dry out and crack in the heat.',
+      },
+      {
+        q: 'Do you clean mattresses?',
+        a: 'Yes. Mattresses get a full extraction to pull out what builds up over years of use.',
+      },
+      {
+        q: 'What else can you clean?',
+        a: 'Headboards, ottomans, dining chairs and most anything upholstered. Call me at 904-763-9993 and tell me what you have.',
+      },
+    ],
+    image: sectionalImg,
+    imageAlt: 'A grey leather sectional after cleaning by The Steam Pros, recliner open',
+  },
+  {
+    slug: 'commercial-cleaning',
+    meta: 'Commercial carpet, tile and upholstery cleaning in Fernandina Beach for offices, churches, small businesses, vacation rental turnovers and listings.',
+    name: 'Commercial Cleaning',
+    card: 'Offices, churches, rentals and listings, including low-moisture carpet cleaning.',
+    intro:
+      'I clean offices, churches, small businesses, vacation rentals and listings in Fernandina Beach, Amelia Island, Yulee and North Jacksonville. Carpet, tile and grout, and upholstery, with low-moisture cleaning when the carpet has to be back in use fast.',
+    body: [
+      'A business can’t close for a day while the carpet dries. Low-moisture cleaning gets the floor clean and back in use fast.',
+      'Vacation rentals and listings run on a short clock. Realtors and property managers have counted on me for years to get turnovers and listings ready on short notice.',
+      'Same promise as every home I clean. I do the work myself, and the price I quote is the price you pay.',
     ],
     faqs: [
       {
@@ -259,8 +292,8 @@ export const SERVICES: Service[] = [
         a: 'Yes. Offices, churches and small businesses across the area, including low-moisture carpet cleaning.',
       },
     ],
-    image: headboardImg,
-    imageAlt: 'A tufted upholstered headboard after cleaning by The Steam Pros',
+    image: vanImg,
+    imageAlt: 'The Steam Pros van, wrapped with the company logo and phone number',
   },
 ];
 
@@ -282,7 +315,7 @@ export const LOCATIONS: LocationPage[] = [
     name: 'Fernandina Beach',
     headline: 'Carpet, upholstery, and tile cleaning in Fernandina Beach',
     intro:
-      'Fernandina Beach is home base. The Steam Pros is at 95224 Tanglewood Dr, and I do every job myself: upholstery, carpet, tile and grout, rugs and pet odor. I’m IICRC certified, I’ve been in business more than 20 years, and I have 4.9 stars from 100 Google reviews.',
+      'Fernandina Beach is home base, and I do every job myself: upholstery, carpet, tile and grout, rugs and pet odor. I’m IICRC certified, I’ve been in business more than 20 years, and I have 4.9 stars from 100 Google reviews.',
     body: [
       'I work all over town, from the historic district to the south end. Year-round homes, condos, and the rentals that turn over every Saturday in season. Sand in the carpet, sunscreen on the sofa, grout going dark in the humidity. I’ve cleaned all of it.',
       'Call me at 904-763-9993. The price I quote is the price you pay when I arrive.',
