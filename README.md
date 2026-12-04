@@ -35,10 +35,10 @@ Build output directory: `dist`.
 2. Images: pages currently load photos from the live WordPress site.
    Before the DNS flip, move the photos into `public/images/` and update
    the paths, so nothing depends on the old hosting.
-3. Blog: the 30 WordPress posts port over in a later pass, with cleaned
-   titles. Not part of this first build.
-4. Reviews: the full testimonial set ports to the Reviews page as each
-   one is confirmed word for word. Two are in.
+3. Blog: done 2026-12-04. 28 posts ported under /blog/ with their text as
+   published; the old addresses redirect to the new ones.
+4. Reviews: done 2026-12-04. All 32 testimonials from the old site are on
+   the Reviews page, word for word.
 
 ## Launch order (do not skip)
 

@@ -1,0 +1,35 @@
+---
+// One page per blog post, generated from POSTS in data/posts.ts.
+import Base from '../../layouts/Base.astro';
+import { BUSINESS } from '../../config';
+import { POSTS, type Post } from '../../data/posts';
+
+export function getStaticPaths() {
+  return POSTS.map((p) => ({ params: { slug: p.slug }, props: { post: p } }));
+}
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const excerpt = post.paras[0]?.slice(0, 155) ?? post.title;
+---
+
+<Base title={`${post.title} | The Steam Pros`} description={excerpt}>
+  <section class="block">
+    <div class="wrap" style="max-width:780px;">
+      <p style="color:var(--muted);font-size:13.5px;"><a href="/blog/">Blog</a> · {post.date}</p>
+      <h1>{post.title}</h1>
+      {post.paras.map((para) => <p>{para}</p>)}
+      <div style="background:var(--wash);border-radius:10px;padding:16px 18px;margin-top:22px;">
+        <p style="margin:0 0 10px;">
+          <strong>Need it done for you?</strong> The Steam Pros cleans upholstery, carpet, and tile
+          across Fernandina Beach, Amelia Island, Yulee, and the Beaches. The owner does the work
+          herself, and the price quoted is the price paid.
+        </p>
+        <div style="display:flex;gap:9px;flex-wrap:wrap;">
+          <a class="btn btn-red" href={BUSINESS.bookingUrl} target="_blank" rel="noopener">Book Online</a>
+          <a class="btn btn-outline" href={`tel:${BUSINESS.phoneTel}`}>Call {BUSINESS.phoneDisplay}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
