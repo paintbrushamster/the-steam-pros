@@ -89,9 +89,10 @@ export const PRICE_GROUPS: PriceGroup[] = [
     id: 'tile-floors',
     title: 'Tile, grout and hard floors',
     service: 'tile-and-grout-cleaning',
+    intro: 'Grout sealing and showers are extra, on top of the cleaning price. I’ll price a shower when you book.',
     items: [
       { name: 'Tile and grout cleaning', price: 0.75, unit: 'per sq ft' },
-      { name: 'Grout or tile sealing', price: 0.35, unit: 'per sq ft' },
+      { name: 'Grout or tile sealing', price: 0.35, unit: 'per sq ft', note: 'extra, added to the cleaning' },
       { name: 'Luxury vinyl plank and laminate tile', price: 0.4, unit: 'per sq ft' },
       { name: 'Hardwood, laminate or concrete', price: 0.35, unit: 'per sq ft', from: true, note: 'free estimate' },
       {

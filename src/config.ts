@@ -113,16 +113,20 @@ export const SERVICES: Service[] = [
     ],
     faqs: [
       {
-        q: 'How much does upholstery cleaning cost in Fernandina Beach?',
-        a: 'It depends on the piece. Book a couch or loveseat cleaning and I’ll clean the ottoman free, and every service is 10% off right now. Call me at 904-763-9993 for an exact quote. The price I quote is the price you pay.',
+        q: 'How much does upholstery cleaning cost?',
+        a: 'A recliner or club chair is $70, a loveseat is $100, a 6 to 9 foot sofa is $135, and a two-piece sectional is $220. Book a couch or loveseat and I clean the ottoman free.',
       },
       {
         q: 'Who does the cleaning?',
-        a: 'I do. I’m Katrina Bowser, I own The Steam Pros, I answer the phone, and I do every job myself. The business is local, woman owned and IICRC certified.',
+        a: 'I do, every time. There’s no crew and no subcontractor. The person who answers your call is the person who shows up at your door.',
       },
       {
         q: 'How long does furniture take to dry?',
-        a: 'Most pieces are dry in a few hours. Fans and air conditioning speed it up.',
+        a: 'Most pieces are dry in a few hours. Running the air conditioning or a fan on it speeds that up.',
+      },
+      {
+        q: 'Can you clean my patio cushions?',
+        a: 'Yes. Outdoor cushions start at $30 each, depending on size, and loose seat cushions are $10.',
       },
     ],
     image: armchairImg,
@@ -145,15 +149,19 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         q: 'How much does carpet cleaning cost?',
-        a: 'Three rooms cost $195, with spot treatment and deodorizer free. Book online and the deodorizer is free on any carpet job. Call me at 904-763-9993 for an exact quote for your home.',
+        a: 'Two areas are $140, three are $195, four are $255, five are $320 and six are $375. Stairs are $75 and a hallway or landing is $35. Spot treatment and deodorizer are always included.',
       },
       {
         q: 'How long does carpet take to dry?',
-        a: 'Most rooms are dry in 4 to 6 hours. Fans and air conditioning help.',
+        a: 'Most rooms are dry in 4 to 6 hours. Keeping the air conditioning or a ceiling fan running helps it along.',
       },
       {
         q: 'Do you move furniture?',
         a: 'I’ll move light pieces. Tell me about anything large or fragile when you book, and we’ll work it out.',
+      },
+      {
+        q: 'Can you protect the carpet after cleaning?',
+        a: 'Yes. Scotchgard is $25 a room, and it helps the carpet hold up against the next spill.',
       },
     ],
     image: carpetImg,
@@ -161,30 +169,34 @@ export const SERVICES: Service[] = [
   },
   {
     slug: 'tile-and-grout-cleaning',
-    meta: 'Tile and grout cleaning in Fernandina Beach and Amelia Island. Rotary scrub and extraction, sealing on request, and a free bathroom with your tile job.',
+    meta: 'Tile and grout cleaning in Fernandina Beach and Amelia Island. Rotary scrub and extraction, a free bathroom with your tile job, and grout sealing extra.',
     name: 'Tile & Grout Cleaning',
-    card: 'Grout lines back to their real color, sealed if you want.',
+    card: 'Grout lines back to their real color. Sealing is available for an extra fee.',
     offer: 'Book a tile cleaning and I’ll clean a bathroom free. That’s a $50 value.',
     intro:
       'I clean tile and grout in Fernandina Beach, Amelia Island, Yulee and nearby. Book a tile cleaning and I’ll clean one bathroom free, a $50 value. Hot water and a rotary tool reach down into the grout lines a mop can’t.',
     body: [
       'Grout is porous. Mop water, humidity and beach sand work down into it, and the lines go dark a shade at a time until the whole floor looks tired.',
       'My rotary tool scrubs the grout with hot water and extracts it in the same pass, so the dirt comes out instead of getting spread around. It’s the most satisfying clean in the house to watch.',
-      'Afterward I can seal the grout so it stays clean longer. Kitchens, bathrooms, showers, entries and whole tile floors, across the island and into North Jacksonville.',
+      'Kitchens, bathrooms, entries and whole tile floors, across the island and into North Jacksonville. Showers and grout sealing are extra, and I’ll price them with the rest of the job.',
       'The price I quote is the price you pay when I arrive. No bait and switch, ever.',
     ],
     faqs: [
       {
         q: 'How much does tile and grout cleaning cost?',
-        a: 'I price it by the area I’m cleaning. Book a tile cleaning and I’ll clean one bathroom free, a $50 value. Call me at 904-763-9993 for an exact quote.',
+        a: 'Cleaning is $0.75 per square foot. Book a tile cleaning and I’ll clean one bathroom free, a $50 value.',
       },
       {
-        q: 'Can you seal the grout afterward?',
-        a: 'Yes. Sealed grout stays cleaner longer. Ask me about it when you book.',
+        q: 'Is grout sealing included?',
+        a: 'No, sealing is an extra $0.35 per square foot on top of the cleaning. Sealed grout soaks up less spill and mop water, so it stays clean longer. The sealer takes about an hour to dry.',
       },
       {
-        q: 'Will it work on my shower?',
-        a: 'Yes. Tile showers and bathroom floors are part of the service, and the free bathroom is usually where I start.',
+        q: 'Do you clean showers?',
+        a: 'Yes, for an extra fee. A shower isn’t part of the floor price or the free bathroom, so tell me about it when you book and I’ll price it.',
+      },
+      {
+        q: 'Do I need to move the furniture first?',
+        a: 'No. I move it out of the way, and when I’m done the room is dry and everything is back in its place.',
       },
     ],
     image: tileImg,
@@ -204,7 +216,11 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         q: 'Can you clean a wool rug?',
-        a: 'Yes. I check the rug first and clean it to what the material can take.',
+        a: 'Yes. Wool, silk and cotton rugs get pre-treated with WoolSafe products and cleaned with the truck mount. I prefer to take them to my facility so they can dry for three days. An 8 x 10 is $150.',
+      },
+      {
+        q: 'Can you clean a rug without taking it away?',
+        a: 'Synthetic rugs, yes. Nylon, polyester and polypropylene rugs get cleaned right where they sit, and an 8 x 10 is $75.',
       },
       {
         q: 'Do pet stains come out of rugs?',
@@ -230,7 +246,11 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         q: 'Can you get pet odor out of carpet for good?',
-        a: 'In most cases, yes. My treatment works on the fibers and the pad where the odor lives. A heavily soiled pad can wick some of it back up as the carpet dries, and if a spot has gone too deep to save, I’ll tell you before you spend anything.',
+        a: 'Most of the time, yes. If a spot has gone too deep to save, I’ll tell you before you spend anything. Sometimes the pad under it needs replacing.',
+      },
+      {
+        q: 'What does the pet treatment cost?',
+        a: 'The pet enzyme treatment is $40, added to your carpet cleaning.',
       },
       {
         q: 'Is the treatment safe around pets and kids?',
@@ -256,16 +276,20 @@ export const SERVICES: Service[] = [
     ],
     faqs: [
       {
-        q: 'Can you clean a leather sectional?',
-        a: 'Yes. I clean the leather and then condition it so it doesn’t dry out and crack in the heat.',
+        q: 'How much does mattress cleaning cost?',
+        a: 'A twin or full is $110, a queen is $135, and a king is $150.',
       },
       {
-        q: 'Do you clean mattresses?',
-        a: 'Yes. Mattresses get a full extraction to pull out what builds up over years of use.',
+        q: 'How much is a headboard?',
+        a: 'A headboard is $150, whatever fabric is on it.',
+      },
+      {
+        q: 'Can you clean a leather sectional?',
+        a: 'Yes. The grey leather sectional on my Before & After page is one I did, with the dog who wouldn’t give up his seat.',
       },
       {
         q: 'What else can you clean?',
-        a: 'Headboards, ottomans, dining chairs and most anything upholstered. Call me at 904-763-9993 and tell me what you have.',
+        a: 'Ottomans, dining chairs, benches and cushions. If it has fabric or leather on it, ask me.',
       },
     ],
     image: sectionalImg,
@@ -287,15 +311,19 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         q: 'Can you clean after hours?',
-        a: 'Yes. I can work off hours, before you open or after you close. Call 904-763-9993 and we’ll find a time.',
+        a: 'Yes. Tell me when you open and close, and I’ll schedule around your customers.',
       },
       {
         q: 'How soon can we use the carpet again?',
-        a: 'In several hours. My process gets the carpet clean and back in use the same day.',
+        a: 'Usually the same day. A clean after closing is dry and ready by the time you open.',
+      },
+      {
+        q: 'Do you clean tile and upholstery at businesses too?',
+        a: 'Yes. Lobby chairs, waiting room seating and tile entries, along with the carpet.',
       },
       {
         q: 'Do you clean rental properties and listings?',
-        a: 'Yes. Turnovers and listings are regular work for me. Call 904-763-9993 and I’ll fit the job to your closing or check-in.',
+        a: 'Yes. Give me your check-in or closing date and I’ll fit the clean to it.',
       },
     ],
     image: vanImg,
@@ -307,21 +335,24 @@ export const SERVICES: Service[] = [
     name: 'RV & Boat Cleaning',
     card: 'Upholstery and cushions in RVs and boats, plus RV carpet.',
     intro:
-      'I clean the upholstery inside RVs and boats in Fernandina Beach, Amelia Island and nearby, and the carpet in RVs. RV upholstery starts at $300 and RV carpet at $200, depending on how much there is.',
+      'I clean the upholstery inside RVs and boats in Fernandina Beach, Amelia Island and nearby, and the carpet in RVs. Cars and trucks too.',
     body: [
       'Salt air, sunscreen, wet swimsuits and sand get into boat seats and RV couches the same way they get into the furniture at home.',
       'I check the material first and clean it to what it can take, the same way I treat a sofa in your living room.',
-      'Cars and trucks too. Carpet is $150 and upholstery for up to four seats is $200.',
       'The price I quote is the price you pay when I arrive. No bait and switch, ever.',
     ],
     faqs: [
       {
         q: 'How much does RV cleaning cost?',
-        a: 'RV upholstery starts at $300 and RV carpet at $200. The price depends on how much there is, and I’ll quote it before I start.',
+        a: 'RV upholstery starts at $300 and RV carpet at $200. Bigger rigs with more seating or carpet cost more, and you’ll have the price before I start.',
       },
       {
         q: 'Do you clean boat upholstery?',
-        a: 'Yes. Call me at 904-763-9993, tell me about the boat, and I’ll give you a price.',
+        a: 'Yes. Boats vary too much for a set price, so call me with the size and how much seating there is, and I’ll give you a price.',
+      },
+      {
+        q: 'Do you clean cars and trucks?',
+        a: 'Yes. Car or truck carpet is $150, and upholstery for up to four seats is $200.',
       },
     ],
     image: dockImg,
