@@ -223,7 +223,7 @@ export const SERVICES: Service[] = [
       },
     ],
     image: dogsImg,
-    imageAlt: 'Katrina Bowser of The Steam Pros with four of her six dogs',
+    imageAlt: 'Katrina Bowser of The Steam Pros on a couch with her four dogs',
     imagePosition: 'center 15%',
   },
   {
