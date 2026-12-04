@@ -25,6 +25,7 @@ const schema = {
   priceRange: '$$',
   address: {
     '@type': 'PostalAddress',
+    streetAddress: BUSINESS.street,
     addressLocality: BUSINESS.city,
     addressRegion: BUSINESS.state,
     postalCode: BUSINESS.zip,
@@ -410,6 +411,7 @@ const isActive = (item: (typeof nav)[number]) =>
           <div>
             <h2>Contact</h2>
             <ul>
+              <li><address style="font-style:normal;">{BUSINESS.street}<br />{BUSINESS.city}, {BUSINESS.state} {BUSINESS.zip}</address></li>
               <li><a href={`tel:${BUSINESS.phoneTel}`}>{BUSINESS.phoneDisplay}</a></li>
               <li><a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a></li>
               <li><a href={BUSINESS.facebookUrl} target="_blank" rel="noopener">Message me on Facebook<span class="sr-only"> (opens in a new tab)</span></a></li>

@@ -16,6 +16,7 @@ export const BUSINESS = {
   phoneDisplay: '904-763-9993',
   phoneTel: '+19047639993',
   email: 'TheSteamCleanPros@gmail.com',
+  street: '95224 Tanglewood Dr',
   city: 'Fernandina Beach',
   state: 'FL',
   zip: '32034',
@@ -270,7 +271,7 @@ export const LOCATIONS: LocationPage[] = [
     name: 'Fernandina Beach',
     headline: 'Carpet, upholstery, and tile cleaning in Fernandina Beach',
     intro:
-      'Fernandina Beach is home base, and I do every job myself: upholstery, carpet, tile and grout, rugs and pet odor. I’m IICRC certified, I’ve been in business more than 20 years, and I have 4.9 stars from 100 Google reviews.',
+      'Fernandina Beach is home base. The Steam Pros is at 95224 Tanglewood Dr, and I do every job myself: upholstery, carpet, tile and grout, rugs and pet odor. I’m IICRC certified, I’ve been in business more than 20 years, and I have 4.9 stars from 100 Google reviews.',
     body: [
       'I work all over town, from the historic district to the south end. Year-round homes, condos, and the rentals that turn over every Saturday in season. Sand in the carpet, sunscreen on the sofa, grout going dark in the humidity. I’ve cleaned all of it.',
       'Call me at 904-763-9993. The price I quote is the price you pay when I arrive.',
