@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
 import { POSTS } from '../../data/posts';
+import { BLOG_PHOTOS } from '../../data/blog-photos';
 ---
 
 <Base
@@ -21,14 +23,28 @@ import { POSTS } from '../../data/posts';
     <div class="wrap">
       <ul class="card-grid">
         {
-          POSTS.map((p) => (
-            <li>
-              <a class="card" href={`/blog/${p.slug}/`}>
-                <h2 class="card-title">{p.title}</h2>
-                <p class="small">{p.date}</p>
-              </a>
-            </li>
-          ))
+          POSTS.map((p, i) => {
+            const photo = BLOG_PHOTOS[p.slug]?.cover;
+            return (
+              <li>
+                <a class={photo ? 'card has-photo' : 'card'} href={`/blog/${p.slug}/`}>
+                  {photo && (
+                    <Photo
+                      src={photo.src}
+                      alt=""
+                      sizes="(min-width: 1120px) 360px, (min-width: 600px) 50vw, 100vw"
+                      class="card-photo"
+                      eager={i < 3}
+                    />
+                  )}
+                  <span class={photo ? 'card-body' : undefined}>
+                    <h2 class="card-title">{p.title}</h2>
+                    <p class="small">{p.date}</p>
+                  </span>
+                </a>
+              </li>
+            );
+          })
         }
       </ul>
     </div>

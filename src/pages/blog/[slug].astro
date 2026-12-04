@@ -2,6 +2,8 @@
 // One page per blog post, generated from POSTS in data/posts.ts.
 import Base from '../../layouts/Base.astro';
 import CtaButtons from '../../components/CtaButtons.astro';
+import Photo from '../../components/Photo.astro';
+import { BLOG_PHOTOS } from '../../data/blog-photos';
 import { POSTS, type Post } from '../../data/posts';
 
 export function getStaticPaths() {
@@ -11,6 +13,17 @@ export function getStaticPaths() {
 interface Props { post: Post }
 const { post } = Astro.props;
 const excerpt = post.paras[0]?.slice(0, 155) ?? post.title;
+
+// The cover goes under the title. Body photos are spread evenly through the
+// text: with n photos, one after every (paragraphs / (n + 1)) paragraphs.
+const photos = BLOG_PHOTOS[post.slug];
+const body = photos?.body ?? [];
+const photoAfter = new Map<number, (typeof body)[number]>();
+body.forEach((ph, i) => {
+  const at = Math.max(1, Math.round((post.paras.length * (i + 1)) / (body.length + 1))) - 1;
+  if (at < post.paras.length - 1 && !photoAfter.has(at)) photoAfter.set(at, ph);
+});
+const proseSizes = '(min-width: 760px) 700px, calc(100vw - 40px)';
 ---
 
 <Base title={`${post.title} | The Steam Pros`} description={excerpt}>
@@ -22,6 +35,9 @@ const excerpt = post.paras[0]?.slice(0, 155) ?? post.title;
             <a href="/blog/">Blog</a> <span aria-hidden="true">·</span> {post.date}
           </nav>
           <h1>{post.title}</h1>
+          {photos && (
+            <Photo src={photos.cover.src} alt={photos.cover.alt} sizes={proseSizes} class="post-cover" eager />
+          )}
         </div>
       </div>
     </header>
@@ -29,7 +45,18 @@ const excerpt = post.paras[0]?.slice(0, 155) ?? post.title;
     <div class="block">
       <div class="wrap">
         <div class="prose post-body">
-          {post.paras.map((para) => <p>{para}</p>)}
+          {
+            post.paras.map((para, i) => (
+              <>
+                <p>{para}</p>
+                {photoAfter.has(i) && (
+                  <figure class="post-photo">
+                    <Photo src={photoAfter.get(i)!.src} alt={photoAfter.get(i)!.alt} sizes={proseSizes} />
+                  </figure>
+                )}
+              </>
+            ))
+          }
         </div>
       </div>
     </div>
@@ -53,4 +80,10 @@ const excerpt = post.paras[0]?.slice(0, 155) ?? post.title;
 <style>
   .post-body { font-size: 1.125rem; line-height: 1.7; }
   div.block { padding: 40px 0 52px; }
+  .page-head :global(.post-cover) {
+    display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+    border-radius: var(--radius); margin-top: 22px; box-shadow: 0 10px 26px rgba(10, 25, 50, 0.18);
+  }
+  .post-photo { margin: 28px 0; }
+  .post-photo :global(img) { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); }
 </style>
