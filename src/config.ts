@@ -95,23 +95,24 @@ export const SERVICES: Service[] = [
   {
     slug: 'upholstery-cleaning',
     name: 'Upholstery Cleaning',
-    card: 'Sofas, chairs, and sectionals, cleaned in your home.',
-    offer: 'Book a couch or loveseat cleaning and your ottoman is cleaned free.',
+    card: 'Sofas, chairs and sectionals, cleaned right in your living room.',
+    offer: 'Book a couch or loveseat cleaning and I’ll clean your ottoman free.',
     intro:
-      'The Steam Pros cleans upholstery in Fernandina Beach, Amelia Island, Yulee, and the surrounding areas. Sofas, loveseats, chairs, and sectionals are cleaned in your home by the owner, Katrina Bowser, who is IICRC certified. Book a couch or loveseat cleaning and the ottoman is cleaned free.',
+      'I clean upholstery in Fernandina Beach, Amelia Island, Yulee and nearby. Sofas, loveseats, chairs and sectionals get cleaned right in your home, by me. I’m IICRC certified, and when you book a couch or loveseat, I clean the ottoman free.',
     body: [
-      'Furniture on the island works hard. Sand comes in on everything, sunscreen and salt air settle into fabric, and humidity keeps it all damp. A professional hot water extraction pulls that out of the fabric instead of pushing it around, and the piece dries clean.',
-      'Katrina checks the fabric first and cleans to what the material can take, from everyday microfiber and cotton blends to the pieces you would rather hand to someone careful. Pet spots and odor get treated as part of the job, not sold back to you as a surprise at the door.',
-      'The price you are quoted is the price you pay when she arrives. No bait and switch, ever, and you are 100% satisfied before she leaves.',
+      'Furniture on the island works hard. Sand comes in on everything, sunscreen and salt air settle into the fabric, and the humidity never takes a day off.',
+      'Before I clean anything, I check the fabric and test a hidden spot. Then I clean each piece to what the material can take, from everyday microfiber to the chair you would only hand to someone careful.',
+      'Pet spots and odor are part of the job. I won’t surprise you with an add-on at the door.',
+      'The price I quote is the price you pay when I arrive. No bait and switch, ever, and you’re 100% satisfied before I leave.',
     ],
     faqs: [
       {
         q: 'How much does upholstery cleaning cost in Fernandina Beach?',
-        a: 'It depends on the piece. Book a couch or loveseat cleaning and the ottoman is cleaned free, and every service is 10% off right now. Call 904-763-9993 for an exact quote. The price you are quoted is the price you pay.',
+        a: 'It depends on the piece. Book a couch or loveseat cleaning and I’ll clean the ottoman free, and every service is 10% off right now. Call me at 904-763-9993 for an exact quote. The price I quote is the price you pay.',
       },
       {
         q: 'Who does the cleaning?',
-        a: 'Katrina Bowser, the owner. She answers the phone, shows up at your door, and does the work herself. The Steam Pros is local, woman owned, and IICRC certified.',
+        a: 'I do. I’m Katrina Bowser, I own The Steam Pros, I answer the phone, and I do every job myself. The business is local, woman owned and IICRC certified.',
       },
       {
         q: 'How long does furniture take to dry?',
@@ -124,27 +125,28 @@ export const SERVICES: Service[] = [
   {
     slug: 'carpet-cleaning',
     name: 'Carpet Cleaning',
-    card: 'Hot water extraction for homes across the island and North Jacksonville.',
+    card: 'Deep hot water extraction that rinses out what your vacuum leaves behind.',
     offer: '3 rooms of carpet cleaning for $195, with spot treatment and deodorizer free.',
     intro:
-      'The Steam Pros cleans carpet in Fernandina Beach, Amelia Island, Yulee, and North Jacksonville. Three rooms of carpet cleaning cost $195, and spot treatment and deodorizer are free with it. The cleaning is hot water extraction, done by the owner, who is IICRC certified.',
+      'I clean carpet in Fernandina Beach, Amelia Island, Yulee and North Jacksonville. Three rooms cost $195, and spot treatment and deodorizer come free with it. I use hot water extraction, the method Shaw recommends for its carpet, and I’m IICRC certified.',
     body: [
-      'Traffic lanes, beach sand ground into the pile, and whatever the dog brought in: hot water extraction lifts it out and the truck mount carries it away. It is the method carpet makers recommend, and it leaves no soapy residue behind to pull dirt back in.',
-      'Homes on Heckscher and in Oceanway deal with river and marsh humidity. Carpet holds that moisture and everything tracked through it. A deep extraction and a proper dry leave the house smelling like a house again.',
-      'The price you are quoted is the price you pay when she arrives. No bait and switch, ever.',
+      'Traffic lanes, beach sand ground into the pile, whatever the dog dragged in. Your vacuum picks up the loose dirt. Hot water extraction rinses out the grime stuck to the fibers and pulls it back out with strong suction.',
+      'Homes on Heckscher and in Oceanway live with river and marsh humidity, and carpet holds onto it along with everything tracked across it. A deep extraction and a proper dry leave the house smelling like a house again.',
+      'The Carpet and Rug Institute recommends a professional deep clean every 12 to 18 months, and Shaw says its carpet needs one at least every 18 months. If it has been longer than that, your carpet is due.',
+      'The price I quote is the price you pay when I arrive. No bait and switch, ever.',
     ],
     faqs: [
       {
         q: 'How much does carpet cleaning cost?',
-        a: 'Three rooms cost $195, with spot treatment and deodorizer free. Book online and the deodorizer is free on any carpet job. Call 904-763-9993 for an exact quote for your home.',
+        a: 'Three rooms cost $195, with spot treatment and deodorizer free. Book online and the deodorizer is free on any carpet job. Call me at 904-763-9993 for an exact quote for your home.',
       },
       {
         q: 'How long does carpet take to dry?',
-        a: 'Most rooms are dry in 4 to 6 hours. Air movement helps.',
+        a: 'Most rooms are dry in 4 to 6 hours. Fans and air conditioning help.',
       },
       {
         q: 'Do you move furniture?',
-        a: 'Light pieces, yes. Katrina will talk through anything large or fragile when you book.',
+        a: 'I’ll move light pieces. Tell me about anything large or fragile when you book, and we’ll work it out.',
       },
     ],
     image: carpetImg,
@@ -153,27 +155,28 @@ export const SERVICES: Service[] = [
   {
     slug: 'tile-and-grout-cleaning',
     name: 'Tile & Grout Cleaning',
-    card: 'Grout lines back to their real color, sealed on request.',
-    offer: 'Book a tile cleaning and a bathroom is cleaned free. That is a $50 value.',
+    card: 'Grout lines back to their real color, sealed if you want.',
+    offer: 'Book a tile cleaning and I’ll clean a bathroom free. That’s a $50 value.',
     intro:
-      'The Steam Pros cleans tile and grout in Fernandina Beach, Amelia Island, Yulee, and the surrounding areas. Book a tile cleaning and one bathroom is cleaned free, a $50 value. Hot steam jets clean the grout lines a mop cannot reach.',
+      'I clean tile and grout in Fernandina Beach, Amelia Island, Yulee and nearby. Book a tile cleaning and I’ll clean one bathroom free, a $50 value. Hot water and a rotary tool reach down into the grout lines a mop can’t.',
     body: [
-      'Grout is porous. Years of mop water, humidity, and beach sand work down into it, and the lines go dark a shade at a time until the whole floor looks tired. The spinner tool blasts the grout with hot steam and extracts it in the same pass, and the lines come back to their real color.',
-      'It is the most satisfying clean in the house to watch. Kitchens, bathrooms, entries, and whole tile floors across the island and into North Jacksonville.',
-      'The price you are quoted is the price you pay when she arrives. No bait and switch, ever.',
+      'Grout is porous. Mop water, humidity and beach sand work down into it, and the lines go dark a shade at a time until the whole floor looks tired.',
+      'My rotary tool scrubs the grout with hot water and extracts it in the same pass, so the dirt comes out instead of getting spread around. It’s the most satisfying clean in the house to watch.',
+      'Afterward I can seal the grout so it stays clean longer. Kitchens, bathrooms, showers, entries and whole tile floors, across the island and into North Jacksonville.',
+      'The price I quote is the price you pay when I arrive. No bait and switch, ever.',
     ],
     faqs: [
       {
         q: 'How much does tile and grout cleaning cost?',
-        a: 'It is priced by the area cleaned. Book a tile cleaning and one bathroom is free, a $50 value. Call 904-763-9993 for an exact quote.',
+        a: 'I price it by the area I’m cleaning. Book a tile cleaning and I’ll clean one bathroom free, a $50 value. Call me at 904-763-9993 for an exact quote.',
       },
       {
         q: 'Can you seal the grout afterward?',
-        a: 'Yes. Sealing keeps the grout cleaner for longer. Ask about it when you book.',
+        a: 'Yes. Sealed grout stays cleaner longer. Ask me about it when you book.',
       },
       {
         q: 'Will it work on my shower?',
-        a: 'Tile showers and bathroom floors are part of the service. The free bathroom offer usually starts there.',
+        a: 'Yes. Tile showers and bathroom floors are part of the service, and the free bathroom is usually where I start.',
       },
     ],
     image: tileImg,
@@ -182,21 +185,21 @@ export const SERVICES: Service[] = [
   {
     slug: 'rug-cleaning',
     name: 'Area Rug Cleaning',
-    card: 'Area rugs cleaned and extracted, traffic lanes and pet work included.',
+    card: 'Area rugs cleaned and extracted, traffic lanes and pet spots included.',
     intro:
-      'The Steam Pros cleans area rugs in Fernandina Beach, Amelia Island, and the surrounding areas. Rugs are cleaned with the same hot water extraction used on carpet, with spot and pet treatment where the rug needs it.',
+      'I clean area rugs in Fernandina Beach, Amelia Island and nearby, with the same hot water extraction I use on carpet, plus spot and pet treatment where the rug needs it.',
     body: [
-      'Area rugs take the worst of a beach house: sand at the door, wet feet, dog traffic. Sand is abrasive and works down to the backing, where a vacuum cannot reach it. Extraction pulls it out before it wears the fibers down.',
-      'Katrina checks the rug material first, wool and blends included, and cleans to what the rug can take.',
+      'Area rugs take the worst of a beach house. Sand at the door, wet feet, dog traffic. Sand is gritty, and it works down toward the backing where a vacuum can’t reach it. Extraction pulls it out before it wears the fibers down.',
+      'I check what the rug is made of first, wool and blends included, and clean it to what it can take. For heirloom and imported rugs, the Carpet and Rug Institute recommends a professional, and I’m glad to take a look at yours.',
     ],
     faqs: [
       {
         q: 'Can you clean a wool rug?',
-        a: 'Yes. The rug is checked first and cleaned to what the material can take.',
+        a: 'Yes. I check the rug first and clean it to what the material can take.',
       },
       {
         q: 'Do pet stains come out of rugs?',
-        a: 'Most do, and odor treatment is part of the job where the rug needs it. Katrina will tell you straight if a spot has set for good.',
+        a: 'Most do, and odor treatment is part of the job when the rug needs it. If a spot has set for good, I’ll tell you straight.',
       },
     ],
     image: rugImg,
@@ -205,21 +208,22 @@ export const SERVICES: Service[] = [
   {
     slug: 'pet-odor-removal',
     name: 'Pet Odor Removal',
-    card: 'Spots and odor removed at the source, not covered up.',
+    card: 'Odor treated where it lives, down in the fibers and the pad.',
     intro:
-      'The Steam Pros removes pet spots and odor from carpet and upholstery in Fernandina Beach, Amelia Island, Yulee, and North Jacksonville. The van carries a Pet Odor Removal Specialists badge for a reason: the treatment goes after the source of the odor, in the pad and the fibers, not a scent sprayed over it.',
+      'I remove pet spots and odor from carpet and upholstery in Fernandina Beach, Amelia Island, Yulee and North Jacksonville. My van says Pet Odor Removal Specialists, and I live with six dogs and six cats, so I take this one personally.',
     body: [
-      'Pet odor lives below the surface. Urine soaks through carpet into the pad, and surface cleaning alone leaves it there to come back on the next humid day, which on the island is most days. The treatment breaks it down where it sits, then extraction removes it.',
-      'Beach dogs are a fact of life here. Sand, salt water, and a wet dog on the sofa are all part of the same job, and Katrina has cleaned up after all of it.',
+      'Urine soaks through carpet into the pad. Cleaning the surface leaves the source behind, and the smell comes back. My treatment goes after the odor in the fibers and the pad, and then extraction rinses it out.',
+      'Before I get there, please skip the steam cleaner and the vinegar. Heat can set a urine stain and its smell for good, and vinegar can invite your pet back to the same spot. Blot up what you can, rinse with cool water, and call me.',
+      'Beach dogs are a fact of life here. Sand, salt water and a wet dog on the sofa are all in a day’s work.',
     ],
     faqs: [
       {
         q: 'Can you get pet odor out of carpet for good?',
-        a: 'In most cases, yes. The treatment works on the pad and fibers where the odor lives. If a spot is beyond saving, Katrina will tell you before you spend anything.',
+        a: 'In most cases, yes. My treatment works on the fibers and the pad where the odor lives. If a spot has gone too deep to save, I’ll tell you before you spend anything.',
       },
       {
         q: 'Is the treatment safe around pets and kids?',
-        a: 'Yes, once the carpet is dry. Katrina will tell you how long to keep paws off a treated room.',
+        a: 'Yes, once the carpet is dry. I’ll tell you how long to keep paws off a treated room.',
       },
     ],
     image: dogsImg,
@@ -229,21 +233,22 @@ export const SERVICES: Service[] = [
   {
     slug: 'leather-and-more',
     name: 'Leather, Mattresses & Commercial',
-    card: 'Leather cleaning, mattress cleaning, and commercial floors.',
+    card: 'Leather furniture, mattresses and commercial floors.',
     intro:
-      'Alongside upholstery, carpet, and tile, The Steam Pros cleans leather furniture, mattresses, and commercial floors in Fernandina Beach and the surrounding areas. One call covers most of the soft surfaces in a home or a small business.',
+      'Along with upholstery, carpet and tile, I clean leather furniture, mattresses and commercial floors in Fernandina Beach and nearby. One call covers most of the soft surfaces in a home or small business.',
     body: [
-      'Leather needs a gentler hand than fabric: cleaned and conditioned so it does not dry or crack in the Florida heat. Mattresses get a full extraction, which matters in a humid climate where dust mites thrive. Commercial work covers offices, churches, and rental turnovers, including low moisture cleaning for carpet that needs to be back in service fast.',
-      'Rental turnovers on the island are a specialty of the schedule. Listings cleaned on short notice, priced fairly, done right. Realtors have counted on Katrina for over 25 years.',
+      'Leather needs a lighter touch than fabric. I clean it and condition it so it doesn’t dry out and crack in the Florida heat.',
+      'Mattresses get a full extraction to pull out what builds up over years of sleeping on them.',
+      'Commercial work covers offices, churches and rental turnovers, including low-moisture cleaning for carpet that has to be back in use fast. Realtors and property managers have counted on me for years to get listings and rentals ready on short notice.',
     ],
     faqs: [
       {
         q: 'Do you clean rental properties and listings?',
-        a: 'Yes. Turnovers and listings are regular work. Call 904-763-9993 and Katrina will fit the schedule to your closing or check-in.',
+        a: 'Yes. Turnovers and listings are regular work for me. Call 904-763-9993 and I’ll fit the job to your closing or check-in.',
       },
       {
         q: 'Do you do commercial floors?',
-        a: 'Yes: offices, churches, and small businesses across the area, including low moisture carpet cleaning.',
+        a: 'Yes. Offices, churches and small businesses across the area, including low-moisture carpet cleaning.',
       },
     ],
     image: headboardImg,
@@ -265,10 +270,10 @@ export const LOCATIONS: LocationPage[] = [
     name: 'Fernandina Beach',
     headline: 'Carpet, upholstery, and tile cleaning in Fernandina Beach',
     intro:
-      'The Steam Pros is based in Fernandina Beach, at 95224 Tanglewood Dr. Katrina Bowser, the owner, does the cleaning herself: upholstery, carpet, tile and grout, rugs, and pet odor. IICRC certified, 4.9 stars from 100 Google reviews, and in business over 20 years.',
+      'Fernandina Beach is home base. The Steam Pros is at 95224 Tanglewood Dr, and I do every job myself: upholstery, carpet, tile and grout, rugs and pet odor. I’m IICRC certified, I’ve been in business more than 20 years, and I have 4.9 stars from 100 Google reviews.',
     body: [
-      'This is home ground. Beach houses and year-round homes from the historic district to the south end, condos, and the rentals that turn over every Saturday in season. Sand in the carpet, sunscreen on the sofa, grout going dark in the humidity: it is the same set of problems all over town, and she has cleaned all of them.',
-      'Call 904-763-9993. The price you are quoted is the price you pay when she arrives.',
+      'I work all over town, from the historic district to the south end. Year-round homes, condos, and the rentals that turn over every Saturday in season. Sand in the carpet, sunscreen on the sofa, grout going dark in the humidity. I’ve cleaned all of it.',
+      'Call me at 904-763-9993. The price I quote is the price you pay when I arrive.',
     ],
   },
   {
@@ -276,9 +281,9 @@ export const LOCATIONS: LocationPage[] = [
     name: 'Amelia Island',
     headline: 'Cleaning for Amelia Island homes, second homes, and rentals',
     intro:
-      'The Steam Pros cleans homes across Amelia Island: full-time homes, second homes, and vacation rentals. Upholstery, carpet, tile and grout, and pet odor, done by the owner herself.',
+      'I clean homes all over Amelia Island: full-time homes, second homes and vacation rentals. Upholstery, carpet, tile and grout, and pet odor, and I do the work myself.',
     body: [
-      'Island houses sit empty part of the year and fill up fast the rest. A second home needs a clean it can trust from a phone call away, and a rental needs a turnover that is done right on a short clock. Katrina handles both, and property managers and realtors on the island have counted on her for years.',
+      'Island houses sit empty part of the year and fill up fast the rest. A second home needs someone you can trust from a phone call away. A rental needs a turnover done right on a short clock. I handle both, and property managers and realtors on the island have counted on me for years.',
       'Salt air and humidity work on fabric and grout whether anyone is home or not. A deep clean before the season and after the last guests keeps the place ahead of it.',
     ],
   },
@@ -287,10 +292,10 @@ export const LOCATIONS: LocationPage[] = [
     name: 'Yulee',
     headline: 'Carpet, upholstery, and tile cleaning in Yulee and Wildlight',
     intro:
-      'The Steam Pros serves Yulee and Wildlight, about 20 minutes from the island. Upholstery, carpet, tile and grout, rugs, and pet odor, cleaned by the owner, who is IICRC certified.',
+      'I serve Yulee and Wildlight, about 20 minutes from the island. Upholstery, carpet, tile and grout, rugs and pet odor, cleaned by me. I’m IICRC certified.',
     body: [
-      'Yulee is growing fast, and new houses fill up with construction dust, new carpet, and then real life: kids, dogs, and red Nassau County dirt at the door. Katrina cleans the new builds after move-in and the lived-in houses after that.',
-      'Same promise as everywhere she works. The price quoted is the price paid, and you are 100% satisfied before she leaves.',
+      'Yulee is growing fast. New houses fill up with construction dust, and then real life moves in: kids, dogs and red Nassau County dirt at the door. I clean new builds after move-in and lived-in houses after that.',
+      'Same promise as everywhere I work. The price I quote is the price you pay, and you’re 100% satisfied before I leave.',
     ],
   },
   {
@@ -298,10 +303,10 @@ export const LOCATIONS: LocationPage[] = [
     name: 'North Jacksonville & Oceanway',
     headline: 'Cleaning in Oceanway, Heckscher Drive, and the Northside',
     intro:
-      'The Steam Pros serves North Jacksonville from the Heckscher Drive corridor: Oceanway, Black Hammock Island, Cedar Point, San Mateo, Highlands, Garden City, and Dinsmore. Upholstery, carpet, tile and grout, and pet odor.',
+      'I serve North Jacksonville from the Heckscher Drive corridor: Oceanway, Black Hammock Island, Cedar Point, San Mateo, Highlands, Garden City and Dinsmore. Upholstery, carpet, tile and grout, and pet odor.',
     body: [
-      'The family lives on Heckscher. The Northside is home turf in the other direction: river and marsh humidity, big lots, dogs that live outside half the day and on the carpet the other half. Katrina knows what Northside houses deal with because hers deals with it too.',
-      'Downtown and the River City Marketplace area are inside the same run, about 20 minutes from the house.',
+      'My family lives on Heckscher, so the Northside is home turf too. River and marsh humidity, big lots, and dogs that spend half the day outside and the other half on the carpet. I know what these houses deal with because mine deals with it too.',
+      'Downtown and the River City Marketplace area are on the same run, about 20 minutes from the house.',
     ],
   },
   {
@@ -309,9 +314,9 @@ export const LOCATIONS: LocationPage[] = [
     name: 'Jacksonville Beach',
     headline: 'Carpet, upholstery, and tile cleaning in Jacksonville Beach',
     intro:
-      'The Steam Pros serves Jacksonville Beach, Neptune Beach, Atlantic Beach, and Mayport, down the coast from Fernandina Beach. Upholstery, carpet, tile and grout, rugs, and pet odor, done by the owner herself.',
+      'I serve Jacksonville Beach, Neptune Beach, Atlantic Beach and Mayport, down the coast from Fernandina Beach. Upholstery, carpet, tile and grout, rugs and pet odor, and I do the work myself.',
     body: [
-      'Beach houses down the coast have the same enemies as the island: sand, salt air, sunscreen, and renters. Katrina runs the Beaches on the same promise as home: quoted price is the price paid, satisfaction guaranteed before she leaves.',
+      'Beach houses down the coast fight the same things the island does. Sand, salt air, sunscreen and renters. I work the Beaches on the same promise as home. The price I quote is the price you pay, and you’re 100% satisfied before I leave.',
       'Mayport and Atlantic Beach are on the way, about 20 to 30 minutes from the house on Heckscher.',
     ],
   },
@@ -320,10 +325,10 @@ export const LOCATIONS: LocationPage[] = [
     name: 'Ponte Vedra Beach',
     headline: 'Cleaning for Ponte Vedra Beach homes and second homes',
     intro:
-      'The Steam Pros serves Ponte Vedra Beach, at the south edge of its service ring. Larger homes, second homes, and rentals get upholstery, carpet, tile and grout, and rug cleaning from an IICRC certified owner-operator with over 20 years in business.',
+      'Ponte Vedra Beach is the south edge of my service area. Larger homes, second homes and rentals get upholstery, carpet, tile and grout, and rug cleaning from an IICRC certified owner with more than 20 years in the business.',
     body: [
-      'Ponte Vedra houses carry good furniture and good rugs, the kind you hand to someone careful. Katrina checks every fabric and fiber first and cleans to what the material can take. Fine upholstery and wool rugs are regular work, not a risk.',
-      'Second homes get a clean that is handled from a phone call, with the same guarantee: you are 100% satisfied, and the price quoted is the price paid.',
+      'Ponte Vedra homes have good furniture and good rugs, the kind you only hand to someone careful. I check every fabric and fiber first and clean to what the material can take. Fine upholstery and wool rugs are regular work for me.',
+      'Second homes get a clean I can arrange with you by phone, with the same guarantee. You’re 100% satisfied, and the price I quote is the price you pay.',
     ],
   },
 ];

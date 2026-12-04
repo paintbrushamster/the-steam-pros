@@ -403,7 +403,7 @@ const isActive = (item: (typeof nav)[number]) =>
           <div>
             <h2>The Steam Pros</h2>
             <ul>
-              <li>Local and woman owned. The owner does the cleaning herself.</li>
+              <li>Local and woman owned. I do every job myself.</li>
               <li>IICRC certified. In business over 20 years.</li>
               <li>{BUSINESS.googleRating} stars from {BUSINESS.googleReviewCount} Google reviews.</li>
             </ul>
@@ -414,6 +414,7 @@ const isActive = (item: (typeof nav)[number]) =>
               <li><address style="font-style:normal;">{BUSINESS.street}<br />{BUSINESS.city}, {BUSINESS.state} {BUSINESS.zip}</address></li>
               <li><a href={`tel:${BUSINESS.phoneTel}`}>{BUSINESS.phoneDisplay}</a></li>
               <li><a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a></li>
+              <li><a href={BUSINESS.facebookUrl} target="_blank" rel="noopener">Message me on Facebook<span class="sr-only"> (opens in a new tab)</span></a></li>
             </ul>
           </div>
           <div>

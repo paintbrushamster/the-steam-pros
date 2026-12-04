@@ -7,14 +7,15 @@ import { BLOG_PHOTOS } from '../../data/blog-photos';
 
 <Base
   title="Blog | The Steam Pros, Fernandina Beach"
-  description="Cleaning know-how from The Steam Pros in Fernandina Beach: carpet care, stain removal, tile and grout, upholstery, and pet odor, from an IICRC certified owner-operator."
+  description="Straight answers on pet accidents, carpet stains, tile and grout, and upholstery from Katrina Bowser, IICRC certified owner of The Steam Pros in Fernandina Beach. What works, what makes it worse, and when to call a pro."
 >
   <section class="page-head">
     <div class="wrap">
       <h1>Blog</h1>
       <p class="lead">
-        What Katrina has learned in 20 years of cleaning other people's houses, written down.
-        Stains, tile, upholstery, pets, and the mistakes that make all of them worse.
+        A lot of the stains I get called about got worse after a tip from the internet. Here is what
+        I've learned in more than 20 years of cleaning carpet, tile and furniture: what works at
+        home, what to skip, and when it's time to call me.
       </p>
     </div>
   </section>
@@ -39,7 +40,8 @@ import { BLOG_PHOTOS } from '../../data/blog-photos';
                   )}
                   <span class={photo ? 'card-body' : undefined}>
                     <h2 class="card-title">{p.title}</h2>
-                    <p class="small">{p.date}</p>
+                    <p>{p.summary}</p>
+                    <p class="small post-date">{p.date}</p>
                   </span>
                 </a>
               </li>

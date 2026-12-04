@@ -16,7 +16,7 @@ const formReady = BUSINESS.web3formsKey !== 'REPLACE_WITH_WEB3FORMS_ACCESS_KEY';
     <div class="wrap split head-split">
       <div>
         <h1>Contact</h1>
-        <p class="lead">The fastest way to reach Katrina is the phone. She answers it herself.</p>
+        <p class="lead">The fastest way to reach me is the phone. I answer it myself.</p>
       </div>
       <Photo
         src={vanImg}
@@ -30,7 +30,7 @@ const formReady = BUSINESS.web3formsKey !== 'REPLACE_WITH_WEB3FORMS_ACCESS_KEY';
 
   <section class="block" aria-labelledby="reach-title">
     <div class="wrap">
-      <h2 id="reach-title" class="sr-only">Ways to reach Katrina</h2>
+      <h2 id="reach-title" class="sr-only">Ways to reach me</h2>
       <ul class="card-grid contact-grid">
         <li>
           <div class="card">
@@ -40,8 +40,9 @@ const formReady = BUSINESS.web3formsKey !== 'REPLACE_WITH_WEB3FORMS_ACCESS_KEY';
         </li>
         <li>
           <div class="card">
-            <h3 class="card-title">Email</h3>
+            <h3 class="card-title">Email or Facebook</h3>
             <p class="email"><a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a></p>
+            <p class="email"><a href={BUSINESS.facebookUrl} target="_blank" rel="noopener">Message me on Facebook<span class="sr-only"> (opens in a new tab)</span></a></p>
           </div>
         </li>
         <li>
@@ -69,7 +70,7 @@ const formReady = BUSINESS.web3formsKey !== 'REPLACE_WITH_WEB3FORMS_ACCESS_KEY';
       <div>
         <h2 id="book-title">Book online</h2>
         <p class="prose">
-          Ready to book? Pick your service and your time, and Katrina gets the booking directly.
+          Pick your service and your time, and the booking comes straight to me.
         </p>
         <CtaButtons />
       </div>
@@ -95,7 +96,7 @@ const formReady = BUSINESS.web3formsKey !== 'REPLACE_WITH_WEB3FORMS_ACCESS_KEY';
           ) : (
             <p class="callout">
               The message form switches on as soon as the form key is added. Until then, call
-              {BUSINESS.phoneDisplay} or email {BUSINESS.email} and Katrina will get right back to you.
+              {BUSINESS.phoneDisplay} or email {BUSINESS.email} and I’ll get right back to you.
             </p>
           )
         }
