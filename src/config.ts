@@ -74,8 +74,9 @@ export interface Service {
   intro: string; // first paragraph, plain facts an AI can quote
   body: string[]; // supporting paragraphs
   faqs: { q: string; a: string }[];
-  image: string; // photo URL (live site until images move into the repo)
+  image: string; // photo path under /images/
   imageAlt: string;
+  imagePosition?: string; // CSS object-position for the page photo crop
 }
 
 const IMG = '/images/';
@@ -211,8 +212,9 @@ export const SERVICES: Service[] = [
         a: 'Yes, once the carpet is dry. Katrina will tell you how long to keep paws off a treated room.',
       },
     ],
-    image: IMG + 'van-cat.jpg',
-    imageAlt: 'The Steam Pros van, Pet Odor Removal Specialists',
+    image: IMG + 'owner-with-dogs.jpg',
+    imageAlt: 'Katrina Bowser of The Steam Pros on a couch with her four dogs',
+    imagePosition: 'center 15%',
   },
   {
     slug: 'leather-and-more',
@@ -234,8 +236,9 @@ export const SERVICES: Service[] = [
         a: 'Yes: offices, churches, and small businesses across the area, including low moisture carpet cleaning.',
       },
     ],
-    image: IMG + 'katrina-van.png',
+    image: IMG + 'owner-van-sunset.jpg',
     imageAlt: 'Katrina Bowser of The Steam Pros at her cleaning van',
+    imagePosition: 'center 35%',
   },
 ];
 

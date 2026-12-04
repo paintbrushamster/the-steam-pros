@@ -3,5 +3,9 @@
 name = "the-steam-pros"
 compatibility_date = "2026-12-01"
 
+# Build the site before every deploy, so dist/ exists on Cloudflare's builder.
+[build]
+command = "npm run build"
+
 [assets]
 directory = "./dist"
