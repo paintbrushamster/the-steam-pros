@@ -224,7 +224,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: 'Do pet stains come out of rugs?',
-        a: 'Most do, and odor treatment is part of the job when the rug needs it. If a spot has set for good, I’ll tell you straight.',
+        a: 'On synthetic rugs, most do. Wool is different. Pet urine can turn wool yellow, and that color is very hard to get out because of how the fiber takes the stain. I still treat the odor, and before I start I’ll tell you what I think will come out and what won’t.',
       },
     ],
     image: rugImg,
