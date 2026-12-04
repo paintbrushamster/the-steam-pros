@@ -1,0 +1,32 @@
+---
+// One Google review: stars, the review word for word, who wrote it and when,
+// and the service they tagged.
+import Stars from './Stars.astro';
+import type { GoogleReview } from '../data/google-reviews';
+
+interface Props { review: GoogleReview }
+const { review: r } = Astro.props;
+---
+
+<figure class="quote-card g-review">
+  <div class="g-top">
+    <Stars />
+    <span class="g-source">Google review</span>
+  </div>
+  <blockquote>
+    <p>“{r.text}”</p>
+  </blockquote>
+  <figcaption>
+    {r.name} · {r.date}
+    {r.service && <span class="g-service">{r.service}</span>}
+  </figcaption>
+</figure>
+
+<style>
+  .g-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .g-source { font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+  .g-service {
+    display: inline-block; margin-left: 6px; padding: 2px 9px; border-radius: 20px;
+    background: var(--wash); border: 1px solid var(--line); font-weight: 600; font-size: 0.82rem; color: var(--navy);
+  }
+</style>

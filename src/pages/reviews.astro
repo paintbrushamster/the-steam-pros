@@ -1,9 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import CtaButtons from '../components/CtaButtons.astro';
+import GoogleReviewCard from '../components/GoogleReviewCard.astro';
 import Stars from '../components/Stars.astro';
 import { BUSINESS } from '../config';
 import { TESTIMONIALS } from '../data/testimonials';
+import { GOOGLE_REVIEWS, GOOGLE_REVIEWS_URL } from '../data/google-reviews';
 ---
 
 <Base
@@ -22,9 +24,27 @@ import { TESTIMONIALS } from '../data/testimonials';
     </div>
   </section>
 
-  <section class="block">
+  <section class="block" aria-labelledby="google-title">
     <div class="wrap">
-      <h2 class="sr-only">Customer reviews</h2>
+      <div class="section-head">
+        <h2 id="google-title">Recent reviews on Google</h2>
+        <p>
+          <span aria-hidden="true">★ </span>{BUSINESS.googleRating}<span class="sr-only"> stars</span>
+          from {BUSINESS.googleReviewCount} reviews.
+          <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener">See them all on Google<span class="sr-only"> (opens in a new tab)</span></a>
+        </p>
+      </div>
+      <div class="quote-grid">
+        {GOOGLE_REVIEWS.map((r) => <GoogleReviewCard review={r} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" aria-labelledby="more-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="more-title">More from our customers</h2>
+      </div>
       <div class="quote-grid">
         {
           TESTIMONIALS.map((r) => (

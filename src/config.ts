@@ -20,9 +20,12 @@ export const BUSINESS = {
   city: 'Fernandina Beach',
   state: 'FL',
   zip: '32034',
+  // Matches the Google Business listing (checked 2026-12-04).
   hours: [
-    { days: 'Monday to Friday', time: '8:00 AM to 5:00 PM' },
-    { days: 'Saturday', time: '8:00 AM to 1:00 PM' },
+    { days: 'Monday to Wednesday', time: '9:00 AM to 6:00 PM' },
+    { days: 'Thursday', time: '9:30 AM to 6:00 PM' },
+    { days: 'Friday', time: '9:00 AM to 6:00 PM' },
+    { days: 'Saturday', time: '9:00 AM to 1:00 PM' },
     { days: 'Sunday', time: 'Closed' },
   ],
   // Booking lives on Housecall Pro. The site only links out to it.
