@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
 import { POSTS } from '../../data/posts';
 import { BLOG_PHOTOS } from '../../data/blog-photos';
-const pageSchema = [{ '@type': 'Blog', url: abs('/blog/'), name: 'The Steam Pros Blog', author: { '@id': OWNER_ID }, publisher: { '@id': BUSINESS_ID }, blogPost: POSTS.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: abs(`/blog/${p.slug}/`), datePublished: p.iso })) }, breadcrumbs(['Blog', '/blog/'])];
+const pageSchema = [{ '@type': 'Blog', url: abs('/blog/'), name: 'The Steam Pros Blog', author: { '@id': OWNER_ID }, publisher: { '@id': BUSINESS_ID }, blogPost: POSTS.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: abs(`/blog/${p.slug}/`), datePublished: `${p.iso}T12:00:00Z` })) }, breadcrumbs(['Blog', '/blog/'])];
 ---
 
 <Base

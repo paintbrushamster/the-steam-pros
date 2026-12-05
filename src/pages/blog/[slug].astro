@@ -57,8 +57,9 @@ const schema = [
     description: post.summary,
     url,
     mainEntityOfPage: url,
-    datePublished: post.iso,
-    dateModified: post.iso,
+    // Noon UTC keeps the same calendar day in Florida and gives Google a timezone.
+    datePublished: `${post.iso}T12:00:00Z`,
+    dateModified: `${post.iso}T12:00:00Z`,
     inLanguage: 'en-US',
     ...(cover ? { image: abs(cover.src) } : {}),
     author: { '@id': OWNER_ID },
