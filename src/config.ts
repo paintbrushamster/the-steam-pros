@@ -281,7 +281,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: 'How much is a headboard?',
-        a: 'A headboard is $150, whatever fabric is on it.',
+        a: 'Headboards start at $150, and the price can vary with the size. Call or text me at 904-763-9993 with the size and I’ll give you a price.',
       },
       {
         q: 'Can you clean a leather sectional?',

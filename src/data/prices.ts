@@ -66,7 +66,7 @@ export const PRICE_GROUPS: PriceGroup[] = [
       { name: 'Mattress, twin or full', price: 110 },
       { name: 'Mattress, queen', price: 135 },
       { name: 'Mattress, king', price: 150 },
-      { name: 'Headboard', price: 150 },
+      { name: 'Headboard', price: 150, from: true, note: 'varies with size' },
     ],
   },
   {
