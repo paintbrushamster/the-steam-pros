@@ -22,6 +22,8 @@ import armchairBefore from '../assets/images/before-after/striped-armchair-befor
 import armchairAfter from '../assets/images/before-after/striped-armchair-after.jpg';
 import rugBefore from '../assets/images/before-after/area-rug-before.jpg';
 import rugAfter from '../assets/images/before-after/area-rug-after.jpg';
+import wovenCarpetBefore from '../assets/images/before-after/woven-carpet-before.jpg';
+import wovenCarpetAfter from '../assets/images/before-after/woven-carpet-after.jpg';
 import patternedRugBefore from '../assets/images/before-after/patterned-rug-before.jpg';
 import patternedRugAfter from '../assets/images/before-after/patterned-rug-after.jpg';
 import rustArmBefore from '../assets/images/before-after/rust-chair-arm-before.jpg';
@@ -93,6 +95,13 @@ const pairs: Pair[] = [
     afterAlt: 'Striped armchair after cleaning',
   },
   {
+    title: 'Stained woven carpet',
+    caption: 'A light woven carpet with brown stains spread across the room, then the same carpet after cleaning.',
+    before: wovenCarpetBefore, after: wovenCarpetAfter,
+    beforeAlt: 'Light woven carpet before cleaning, brown stains spread across it',
+    afterAlt: 'The same light woven carpet after cleaning, the brown stains gone',
+  },
+  {
     title: 'Area rug',
     caption: 'A large light area rug laid flat. The traffic wear in the middle lifts out with extraction.',
     before: rugBefore, after: rugAfter,
@@ -150,7 +159,7 @@ const pageSchema = [breadcrumbs(['Before & After', '/before-and-after/'])];
 <Base
   schema={pageSchema}
   title="Before & After | The Steam Pros, Fernandina Beach"
-  description="Before and after photos from real jobs in Fernandina Beach and Amelia Island: sofas, chairs, tile and grout, rugs and a leather sectional."
+  description="Before and after photos from real jobs in Fernandina Beach and Amelia Island: sofas, chairs, carpet, tile and grout, rugs and a leather sectional."
 >
   <section class="page-head">
     <div class="wrap">

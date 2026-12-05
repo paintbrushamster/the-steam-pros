@@ -2,6 +2,8 @@ import type { ImageMetadata } from 'astro';
 import armchairImg from './assets/images/before-after/striped-armchair-after.jpg';
 import carpetImg from './assets/images/carpet-cleaning.jpg';
 import truckMountImg from './assets/images/van-truck-mount-ibis.jpg';
+import wovenCarpetBefore from './assets/images/before-after/woven-carpet-before.jpg';
+import wovenCarpetAfter from './assets/images/before-after/woven-carpet-after.jpg';
 import tileImg from './assets/images/before-after/tile-porch-1-after.jpg';
 import rugImg from './assets/images/rugs-tiger.jpg';
 import rugsRedCreamImg from './assets/images/rugs-red-and-cream.jpg';
@@ -172,6 +174,13 @@ export const SERVICES: Service[] = [
     ],
     image: carpetImg,
     imageAlt: 'Carpet being steam cleaned by The Steam Pros',
+    beforeAfter: {
+      before: wovenCarpetBefore,
+      after: wovenCarpetAfter,
+      beforeAlt: 'Light woven carpet before cleaning, brown stains spread across it',
+      afterAlt: 'The same light woven carpet after cleaning, the brown stains gone',
+      caption: 'A light woven carpet with brown stains spread across the room, then the same carpet after cleaning.',
+    },
     photos: [
       {
         src: truckMountImg,
