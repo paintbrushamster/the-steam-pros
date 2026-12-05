@@ -3,6 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import CtaButtons from '../../components/CtaButtons.astro';
 import Photo from '../../components/Photo.astro';
+import BeforeAfterPair from '../../components/BeforeAfterPair.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
 import { SERVICES, type Service } from '../../config';
 import { guidesFor } from '../../data/posts';
@@ -81,6 +82,28 @@ const schema = [
           <p><a href={`/prices/#${priceGroup.id}`}>See my {priceGroup.title.toLowerCase()} prices</a></p>
         )}
       </div>
+      {(service.beforeAfter || service.photos) && (
+        <div class="job-photos">
+          {service.beforeAfter && (
+            <div class="job-ba">
+              <ul class="ba-list">
+                <BeforeAfterPair
+                  title="Before and after"
+                  before={service.beforeAfter.before}
+                  after={service.beforeAfter.after}
+                  beforeAlt={service.beforeAfter.beforeAlt}
+                  afterAlt={service.beforeAfter.afterAlt}
+                  sizes="(min-width: 861px) 330px, 50vw"
+                />
+              </ul>
+              <p class="muted small">{service.beforeAfter.caption} <a href="/before-and-after/">More before and after photos</a></p>
+            </div>
+          )}
+          {service.photos?.map((p) => (
+            <Photo src={p.src} alt={p.alt} sizes="(min-width: 861px) 360px, 100vw" class="photo job-photo" />
+          ))}
+        </div>
+      )}
     </div>
   </section>
 
@@ -140,6 +163,11 @@ const schema = [
   .guides a { font-weight: 700; }
   .guides .muted { display: block; }
   .head-split { align-items: center; }
+  .job-photos { display: grid; gap: 20px; margin-top: 32px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
+  .ba-list { margin: 0; padding: 0; }
+  .job-ba .small { margin-top: 8px; }
+  .job-photos :global(.job-photo) { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  @media (max-width: 760px) { .job-photos { grid-template-columns: 1fr; } }
   .page-head :global(.service-photo) {
     width: 100%; max-height: 480px; box-shadow: 0 10px 26px rgba(10, 25, 50, 0.18);
     justify-self: center;

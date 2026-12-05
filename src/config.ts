@@ -2,7 +2,10 @@ import type { ImageMetadata } from 'astro';
 import armchairImg from './assets/images/before-after/striped-armchair-after.jpg';
 import carpetImg from './assets/images/carpet-cleaning.jpg';
 import tileImg from './assets/images/before-after/tile-porch-1-after.jpg';
-import rugImg from './assets/images/before-after/area-rug-after.jpg';
+import rugImg from './assets/images/rugs-tiger.jpg';
+import rugsRedCreamImg from './assets/images/rugs-red-and-cream.jpg';
+import patternedRugBefore from './assets/images/before-after/patterned-rug-before.jpg';
+import patternedRugAfter from './assets/images/before-after/patterned-rug-after.jpg';
 import sectionalImg from './assets/images/before-after/sectional-after.jpg';
 import vanImg from './assets/images/van-rear.jpg';
 import dockImg from './assets/images/van-at-dock.jpg';
@@ -93,6 +96,8 @@ export interface Service {
   image: ImageMetadata; // photo in src/assets/images
   imageAlt: string;
   imagePosition?: string; // CSS object-position for the page photo crop
+  photos?: { src: ImageMetadata; alt: string }[]; // more job photos, shown under the text
+  beforeAfter?: { before: ImageMetadata; after: ImageMetadata; beforeAlt: string; afterAlt: string; caption: string };
 }
 
 
@@ -228,7 +233,17 @@ export const SERVICES: Service[] = [
       },
     ],
     image: rugImg,
-    imageAlt: 'A large light area rug after cleaning by The Steam Pros',
+    imageAlt: 'Four patterned area rugs, one with a red tiger, laid out flat at The Steam Pros',
+    photos: [
+      { src: rugsRedCreamImg, alt: 'Large red and cream patterned area rugs laid out side by side at The Steam Pros' },
+    ],
+    beforeAfter: {
+      before: patternedRugBefore,
+      after: patternedRugAfter,
+      beforeAlt: 'Blue and grey patterned area rug before cleaning, a large brown stain across the middle',
+      afterAlt: 'The same blue and grey patterned rug after cleaning, the brown stain gone',
+      caption: 'A blue and grey patterned rug with a brown stain spread across the middle, then the same rug after cleaning.',
+    },
   },
   {
     slug: 'pet-odor-removal',
