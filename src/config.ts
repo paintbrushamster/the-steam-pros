@@ -1,6 +1,7 @@
 import type { ImageMetadata } from 'astro';
 import armchairImg from './assets/images/before-after/striped-armchair-after.jpg';
 import carpetImg from './assets/images/carpet-cleaning.jpg';
+import truckMountImg from './assets/images/van-truck-mount-ibis.jpg';
 import tileImg from './assets/images/before-after/tile-porch-1-after.jpg';
 import rugImg from './assets/images/rugs-tiger.jpg';
 import rugsRedCreamImg from './assets/images/rugs-red-and-cream.jpg';
@@ -171,6 +172,12 @@ export const SERVICES: Service[] = [
     ],
     image: carpetImg,
     imageAlt: 'Carpet being steam cleaned by The Steam Pros',
+    photos: [
+      {
+        src: truckMountImg,
+        alt: 'The Steam Pros van with its side doors open, showing the truck mount machine inside, while young ibises feed in the grass around the hose',
+      },
+    ],
   },
   {
     slug: 'tile-and-grout-cleaning',
