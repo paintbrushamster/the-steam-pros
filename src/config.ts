@@ -1,7 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import armchairImg from './assets/images/before-after/striped-armchair-after.jpg';
 import carpetImg from './assets/images/carpet-cleaning.jpg';
-import truckMountImg from './assets/images/van-truck-mount-ibis.jpg';
 import wovenCarpetBefore from './assets/images/before-after/woven-carpet-before.jpg';
 import wovenCarpetAfter from './assets/images/before-after/woven-carpet-after.jpg';
 import tileImg from './assets/images/before-after/tile-porch-1-after.jpg';
@@ -181,12 +180,6 @@ export const SERVICES: Service[] = [
       afterAlt: 'The same light woven carpet after cleaning, the brown stains gone',
       caption: 'A light woven carpet with brown stains spread across the room, then the same carpet after cleaning.',
     },
-    photos: [
-      {
-        src: truckMountImg,
-        alt: 'The Steam Pros van with its side doors open, showing the truck mount machine inside, while young ibises feed in the grass around the hose',
-      },
-    ],
   },
   {
     slug: 'tile-and-grout-cleaning',

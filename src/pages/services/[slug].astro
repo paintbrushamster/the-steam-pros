@@ -83,7 +83,7 @@ const schema = [
         )}
       </div>
       {(service.beforeAfter || service.photos) && (
-        <div class:list={["job-photos", { solo: !service.beforeAfter }]}>
+        <div class:list={["job-photos", { solo: !(service.beforeAfter && service.photos?.length) }]}>
           {service.beforeAfter && (
             <div class="job-ba">
               <ul class="ba-list">
@@ -93,7 +93,7 @@ const schema = [
                   after={service.beforeAfter.after}
                   beforeAlt={service.beforeAfter.beforeAlt}
                   afterAlt={service.beforeAfter.afterAlt}
-                  sizes="(min-width: 861px) 330px, 50vw"
+                  sizes="(min-width: 861px) 360px, 50vw"
                 />
               </ul>
               <p class="muted small">{service.beforeAfter.caption} <a href="/before-and-after/">More before and after photos</a></p>

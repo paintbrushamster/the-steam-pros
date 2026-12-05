@@ -3,7 +3,7 @@ import { breadcrumbs } from '../data/seo';
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import { BUSINESS, AREAS, LOCATIONS } from '../config';
-import dockImg from '../assets/images/van-at-dock.jpg';
+import vanIbisImg from '../assets/images/van-truck-mount-ibis.jpg';
 
 const groups = [
   { title: 'The island', note: 'Where most of the work is. Home base is Fernandina Beach.', areas: AREAS.island },
@@ -30,8 +30,8 @@ const pageSchema = [breadcrumbs(['Service Areas', '/service-areas/'])];
         </p>
       </div>
       <Photo
-        src={dockImg}
-        alt="The Steam Pros van parked at a dock beside the research ship Odyssey"
+        src={vanIbisImg}
+        alt="The Steam Pros van with its side doors open, showing the truck mount machine inside, while young ibises feed in the grass around the hose"
         sizes="(min-width: 1120px) 530px, (min-width: 861px) 46vw, 100vw"
         class="photo head-photo"
         eager
